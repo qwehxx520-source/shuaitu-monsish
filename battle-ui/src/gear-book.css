@@ -1,0 +1,212 @@
+.gb {
+  position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column;
+  color: #c8d2df; overflow: hidden;
+  background: #0b0f14 url('/ui/bg/hero-bg.png') center/cover no-repeat;
+}
+.gb-hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-bottom: 1px solid rgba(26,35,46,.55);
+}
+.gb-back {
+  background: none; border: 0; color: #8fa1b5; font-size: 14px;
+  min-width: 56px; min-height: 44px; padding: 10px 14px; margin: -10px 0 -10px -12px;
+  display: inline-flex; align-items: center;
+}
+.gb-title {
+  flex: 1; text-align: center; font-family: 'FZLBJW', serif;
+  font-size: 16px; color: #e2e9f2; letter-spacing: 2px; margin-left: -40px;
+}
+.gb-count { font-size: 12px; color: #6c7b8c; }
+
+.gb-tools { padding: 8px 10px 6px; display: flex; flex-direction: column; gap: 6px; }
+.gb-tabs { display: flex; gap: 6px; overflow-x: auto; }
+.gb-tabs button {
+  flex: 0 0 auto; padding: 5px 12px; font-size: 12px; border-radius: 14px;
+  background: #121a24; border: 1px solid #22303e; color: #93a5b8;
+}
+.gb-tabs button.on { background: #2a2317; border-color: #6b5526; color: #f0c96a; }
+.gb-search {
+  width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 13px;
+  background: #101822; border: 1px solid #22303e; border-radius: 8px; color: #cfd8e3;
+}
+
+.gb-grid {
+  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px;
+  padding: 8px 10px 40px; align-content: start;
+}
+.gb-cell { background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.gb-disc {
+  width: 70px; height: 70px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #243040, #121a24);
+  display: flex; align-items: center; justify-content: center;
+}
+.gb-disc img { width: 100%; height: 100%; object-fit: cover; }
+.gb-disc i { font-size: 11px; color: #6c7b8c; font-style: normal; }
+.gb-name {
+  max-width: 78px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 1px 6px; background: rgba(13,18,25,.85); border-radius: 4px;
+}
+
+.gb-mask { position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 90; display: flex; align-items: flex-end; }
+.gb-sheet {
+  position: relative; width: 100%; max-height: 86vh; overflow: auto;
+  background: #0f151c; border-top: 1px solid #263341; border-radius: 16px 16px 0 0;
+  padding: 18px 16px 26px;
+}
+.gb-x { position: absolute; right: 12px; top: 10px; background: none; border: 0; color: #b94a44; font-size: 22px; }
+.gb-big {
+  width: 190px; height: 190px; margin: 6px auto 10px; border-radius: 12px; overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #243040, #121a24);
+  display: flex; align-items: center; justify-content: center;
+}
+.gb-big img { width: 100%; height: 100%; object-fit: contain; }
+.gb-big i { color: #6c7b8c; font-style: normal; }
+.gb-plate {
+  width: 160px; margin: 0 auto 14px; text-align: center; font-size: 15px; color: #f2ece0;
+  background: rgba(20,16,12,.7); border: 1px solid #6d4a63; border-radius: 4px; padding: 4px 0;
+}
+.gb-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 13px; }
+.gb-rows > div { display: flex; gap: 8px; }
+.gb-rows span { color: #7f8fa2; }
+.gb-rows b { color: #dfe7f0; font-weight: 500; }
+
+/* 品阶切换 */
+.gb-tiers { display: flex; justify-content: center; gap: 8px; margin: -4px 0 14px; }
+.gb-tiers button {
+  padding: 5px 14px; font-size: 12px; border-radius: 14px;
+  background: #121a24; border: 1px solid #22303e; color: #93a5b8;
+}
+.gb-tiers button.on { background: #1b2430; font-weight: 500; }
+
+.gb-disc { position: relative; }
+.gb-lv {
+  position: absolute; right: 2px; bottom: 2px; font-style: normal;
+  font-size: 9px; color: #dfe7f0; background: rgba(10,14,20,.75);
+  border-radius: 3px; padding: 0 3px;
+}
+
+/* 效果区 */
+.gb-h { font-size: 12px; color: #9fb0c4; margin: 12px 0 6px; padding-bottom: 5px; border-bottom: 1px solid #1c2733; }
+.gb-effs { display: flex; flex-direction: column; gap: 6px; }
+.gb-eff {
+  display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap;
+  padding: 7px 10px; background: rgba(18,26,36,.85);
+  border: 1px solid #26333f; border-radius: 8px; font-size: 13px; line-height: 1.5;
+}
+.gb-eff b { color: #e8d8a8; font-weight: 500; flex: none; }
+.gb-eff span { color: #c3cfdd; }
+.gb-eff em { font-style: normal; font-size: 10px; color: #9aa4ae; border: 1px solid #3a4652; border-radius: 3px; padding: 0 4px; }
+.gb-eff.small { padding: 5px 8px; font-size: 12px; }
+.gb-lvbar { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; font-size: 12px; color: #9fb0c4; }
+.gb-lvbar input { flex: 1; accent-color: #c9a25e; }
+.gb-lvbar b { color: #f0e6d2; font-weight: 500; }
+.gb-lvbar em { font-style: normal; color: #7fbf7a; font-size: 11px; }
+.gb-forge { display: flex; flex-direction: column; gap: 5px; }
+.gb-desc { font-size: 13px; line-height: 1.8; color: #b8c4d2; }
+.gb-note { margin-top: 6px; font-size: 11px; color: #7f8d9d; }
+
+/* 可选中词条 + 命令按钮 */
+.gb-eff { text-align: left; cursor: pointer; }
+.gb-eff.on { border-color: #8f7440; background: rgba(48,38,20,.85); }
+.gb-eff.fixed { cursor: default; opacity: .95; }
+.gb-efflv {
+  margin-left: auto; font-style: normal; font-size: 11px; color: #c9a25e;
+  border: 1px solid #4a3c22; border-radius: 4px; padding: 0 5px;
+}
+.gb-cmds { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.gb-cmds button {
+  padding: 7px 16px; font-size: 13px; border-radius: 8px;
+  border: 1px solid #2f3f4f; background: #16202b; color: #cbd6e2;
+}
+.gb-cmds button.primary { border-color: #8f7440; background: #2a2317; color: #f0c96a; }
+.gb-cmds button:disabled { opacity: .45; }
+.gb-cmdhint { font-size: 11px; color: #7f8d9d; margin-left: auto; }
+
+/* 锻造选择 */
+.gb-fpick {
+  width: 20px; height: 20px; flex: none; border-radius: 50%;
+  border: 1px solid #3a4a5a; background: #101821; color: #8fa1b5;
+  font-size: 12px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+}
+.gb-eff.on .gb-fpick { border-color: #8f7440; background: #2a2317; color: #f0c96a; }
+.gb-frange { width: 100%; margin-left: 28px; accent-color: #c9a25e; }
+
+/* 顶部：图 + 右侧保存/预设 */
+.gb-top { position: relative; display: flex; align-items: flex-start; justify-content: center; }
+.gb-side {
+  position: absolute; right: 2px; top: 52px;
+  display: flex; flex-direction: column; gap: 10px; width: 46px;
+}
+.gb-save, .gb-preset {
+  width: 100%; height: 86px; padding: 0; cursor: pointer;
+  border: 1px solid #3a4a5a; background: #16202b; color: #cbd6e2;
+  border-radius: 8px; font-size: 13px;
+  writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 3px;
+  display: flex; align-items: center; justify-content: center;
+}
+.gb-presetlist {
+  position: absolute; right: 52px; top: 100px; min-width: 110px;
+  background: #101821; border: 1px solid #2f3f4f; border-radius: 8px;
+  padding: 6px; display: flex; flex-direction: column; gap: 4px; z-index: 5;
+}
+.gb-presetlist span { font-size: 11px; color: #7f8d9d; padding: 4px 6px; }
+.gb-presetlist button {
+  text-align: left; padding: 6px 8px; font-size: 12px; border-radius: 6px;
+  background: transparent; border: 0; color: #cbd6e2;
+}
+.gb-presetlist button.on { background: #2a2317; color: #f0c96a; }
+
+/* 图鉴 / 宝物库 切换 */
+.gb-views { display: flex; gap: 8px; padding: 8px 12px 0; }
+.gb-views button {
+  flex: 1; padding: 8px 0; font-size: 13px; border-radius: 9px;
+  background: #121a24; border: 1px solid #22303e; color: #93a5b8;
+}
+.gb-views button.on { background: #2a2317; border-color: #6b5526; color: #f0c96a; }
+
+/* 宝物库：已保存预设列表 */
+.gb-lib {
+  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 8px 10px 40px; display: flex; flex-direction: column; gap: 8px;
+}
+.gb-libempty { padding: 48px 22px; text-align: center; color: #7f8d9d; font-size: 13px; line-height: 1.9; }
+.gb-librow {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 10px; background: rgba(18,26,36,.9);
+  border: 1px solid #26333f; border-radius: 10px; color: #cbd6e2;
+}
+.gb-libopen {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  background: none; border: 0; padding: 0; color: inherit; text-align: left;
+}
+.gb-libacts { flex: none; width: 52px; display: flex; flex-direction: column; gap: 5px; }
+.gb-libacts button {
+  padding: 4px 0; font-size: 11px; border-radius: 6px;
+  border: 1px solid #2f3f4f; background: #16202b; color: #9fb0c4;
+}
+.gb-libacts button.danger { border-color: #5a3030; background: #221416; color: #d08880; }
+.gb-libicon {
+  width: 44px; height: 44px; flex: none; border-radius: 8px; overflow: hidden;
+  border: 1px solid #3a4a5a; background: radial-gradient(circle at 50% 40%, #243040, #121a24);
+  display: flex; align-items: center; justify-content: center;
+}
+.gb-libicon img { width: 100%; height: 100%; object-fit: cover; }
+.gb-libicon i { font-size: 9px; color: #6c7b8c; font-style: normal; }
+.gb-libmain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.gb-libname { font-size: 14px; color: #e2e9f2; display: flex; align-items: center; gap: 6px; }
+.gb-libname em {
+  font-style: normal; font-size: 10px; border: 1px solid currentColor;
+  border-radius: 3px; padding: 0 4px; opacity: .9;
+}
+.gb-libpreset { font-size: 11px; color: #8fa1b5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gb-libsum { flex: none; display: flex; flex-direction: column; gap: 2px; font-size: 10px; color: #8b9aab; text-align: right; max-width: 104px; }
+.gb-libsum span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 只读预设标记 */
+.gb-ro {
+  position: absolute; right: 2px; top: 56px; width: 46px; text-align: center;
+  font-size: 11px; color: #c9a25e; border: 1px solid #6b5526; background: #2a2317;
+  border-radius: 6px; padding: 6px 0; line-height: 1.5;
+}
+.gb-roname { text-align: center; font-size: 12px; color: #c9a25e; margin: -8px 0 12px; }

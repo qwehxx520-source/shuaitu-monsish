@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2026 率土模拟器 contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+游戏素材声明
+
+本仓库代码采用 MIT 协议。但以下内容版权归原权利人所有，不在授权范围内：
+
+- 《率土之滨》武将立绘、卡框、名字条、势力/兵种图标：版权归网易（NetEase）
+- 字体 FZLBJW：版权归方正（FounderType）
+- 其它从游戏客户端提取的图片素材
+
+这些素材未包含在本仓库中。使用者须自行获取，并自行承担相应法律责任。
+本项目仅供学习研究，禁止商用。

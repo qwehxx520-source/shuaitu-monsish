@@ -1,0 +1,6830 @@
+[
+ {
+  "id": "tujin",
+  "name": "突进",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.25"
+ },
+ {
+  "id": "zaochuan",
+  "name": "凿穿",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.25"
+ },
+ {
+  "id": "jiagong",
+  "name": "夹攻",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "fangzhen_tuji",
+  "name": "方阵突击",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "confusion"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "shengqi_hengling",
+  "name": "盛气横凌",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "confusion"
+  ],
+  "kinds": [
+   "physical_damage",
+   "morale_branch",
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "xuanwu_fuliu",
+  "name": "玄武洰流",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "cowardice"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "jiuxi_huanglong",
+  "name": "九锡黄龙",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "remove_debuffs",
+   "grant_evasion"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "xianqu_tuji",
+  "name": "先驱突击",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "priorityRounds"
+  ],
+  "statuses": [
+   "command",
+   "combo",
+   "attack_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "zhanbi_duanjin",
+  "name": "战必断金",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "cowardice"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "baiyi_dujiang",
+  "name": "白衣渡江",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat",
+   "delayedOutput"
+  ],
+  "statuses": [
+   "command",
+   "cowardice"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fenji_xiandeng",
+  "name": "奋疾先登",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yinlong_chongzhen",
+  "name": "银龙冲阵",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "qibing_jubei",
+  "name": "奇兵拒北",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "positional_physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "chijie_zhenxi",
+  "name": "持节镇西",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "shenbing_tianjiang",
+  "name": "神兵天降",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "grant_damage_boost"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "dashang_sanjun",
+  "name": "大赏三军",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "grant_damage_boost"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "wenjiu_zhanjiang",
+  "name": "温酒斩将",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "hunshui_moyu",
+  "name": "浑水摸鱼",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "confusion"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "chuangyi_leishen",
+  "name": "疮痍累身",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_reduce",
+   "cover",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "bubu_weiyin",
+  "name": "步步为营",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qingnang_miyao",
+  "name": "青囊秘要",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "cuoshou_buji",
+  "name": "措手不及",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "cowardice"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "biqi_fengmang",
+  "name": "避其锋芒",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "gongyin_bishi",
+  "name": "共饮避世",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qianli_danqi",
+  "name": "千里单骑",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "physical_damage",
+   "heal"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "fanyuan_qiou",
+  "name": "樊渊泅囚",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "hesitation"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "xiaoji",
+  "name": "枭姬",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "shangjiang_panfeng",
+  "name": "上将潘凤",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "confusion"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.8"
+ },
+ {
+  "id": "jiangqing_zhizhu",
+  "name": "将倾之柱",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "xuejian_huangsha",
+  "name": "血溅黄砂",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "dangdi_zhijue",
+  "name": "当敌制决",
+  "type": "command",
+  "main": "Act",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [
+   "battleStartOnce"
+  ],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "biyue",
+  "name": "闭月",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rampage",
+   "defense_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "jinwu_feijiang",
+  "name": "金吾飞将",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "confusion"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "qizuo_guimou",
+  "name": "奇佐鬼谋",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "strategy_buff",
+   "confusion",
+   "rampage",
+   "cowardice",
+   "hesitation"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "mimou_dingshu",
+  "name": "密谋定蜀",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost",
+   "panic",
+   "curse"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "huoshi_fengwei",
+  "name": "火势风威",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "ignite"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "yuanmen_sheji",
+  "name": "辕门射戟",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "pinghe_juwu",
+  "name": "平壑拒吴",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "cowardice"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "jinkui_yaolue",
+  "name": "金匮要略",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status",
+   "grant_first_aid"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "mouyi_hongtu",
+  "name": "谋议宏图",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [
+   "settleOnFirstRound"
+  ],
+  "statuses": [
+   "command",
+   "morale_boost",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "huangyi_liuli",
+  "name": "皇裔流离",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "grant_first_aid"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xiandao_qixing",
+  "name": "献刀七星",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "speed_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "juyi_zhubao",
+  "name": "举义诛暴",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff",
+   "speed_buff",
+   "hurt_control"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "dongru_leizhen",
+  "name": "动如雷震",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "trigger_boost",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "hubao_dujun",
+  "name": "虎豹督军",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "settleOnFirstRound"
+  ],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "lingming_fuchen",
+  "name": "令明负榇",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat",
+   "delayedOutput"
+  ],
+  "statuses": [
+   "command",
+   "split",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "huai_ju_yiqin",
+  "name": "怀橘遗亲",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "diling_huiguang",
+  "name": "帝临回光",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "delayedOutput"
+  ],
+  "statuses": [
+   "command",
+   "siege",
+   "range_buff",
+   "split",
+   "panic"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "lieying_shouxian",
+  "name": "列营守险",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff",
+   "speed_buff",
+   "evade_chance"
+  ],
+  "kinds": [
+   "inflict_status",
+   "morale_branch"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "jiufa_zhongyuan",
+  "name": "九伐中原",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [
+   "AfterActive"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qiaoyin_huandie",
+  "name": "巧音唤蝶",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "burning",
+   "rest"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status",
+   "heal"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "weiwu_zhi_ze",
+  "name": "魏武之泽",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "cowardice_immune",
+   "combo",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "qiangshi",
+  "name": "强势",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost",
+   "hesitation"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "nulang_fadi",
+  "name": "怒浪伐敌",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "zhuge_jinnang",
+  "name": "诸葛锦囊",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [
+   "repeatBonus"
+  ],
+  "statuses": [
+   "active",
+   "damage_reduce",
+   "damage_boost",
+   "priority"
+  ],
+  "kinds": [
+   "inflict_status",
+   "heal"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "budong_rushan",
+  "name": "不动如山",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "remove_debuffs",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jinguo_zhanzhen",
+  "name": "巾帼战阵",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "bailou_duwu",
+  "name": "白楼独舞",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "priorityRounds"
+  ],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "hanyun_kuangye",
+  "name": "汉韵旷野",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shuangyan",
+  "name": "双艳",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rampage"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "nimou",
+  "name": "逆谋",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [
+   "battleStartOnce"
+  ],
+  "statuses": [
+   "command",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xuanwei_zaizhan",
+  "name": "宣威再战",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "hongyan_tieqi",
+  "name": "红颜铁骑",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "attack_buff",
+   "combo"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qiji_rufeng",
+  "name": "其疾如风",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "speed_buff",
+   "combo"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shichou",
+  "name": "世仇",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "siege"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.6"
+ },
+ {
+  "id": "fushi_yehuo",
+  "name": "复誓业火",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "burning"
+  ],
+  "kinds": [
+   "grant_damage_boost",
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.40"
+ },
+ {
+  "id": "mingshi_zaiye",
+  "name": "名士在野",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "inflict_status",
+   "grant_damage_boost"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "weiji_nanyan",
+  "name": "未笄难言",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "sorcery"
+  ],
+  "kinds": [
+   "inflict_status",
+   "grant_damage_boost"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "insight_skill",
+  "name": "洞察",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "insight"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "liaoru_zhizhang",
+  "name": "了如指掌",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "siege"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "chuge_siqi",
+  "name": "楚歌四起",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "panic"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.50"
+ },
+ {
+  "id": "yanfen_jizhen",
+  "name": "焰焚箕轸",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "burning"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.50"
+ },
+ {
+  "id": "changbing_fangzhen",
+  "name": "长兵方阵",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "split"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qishu_zhechong",
+  "name": "奇术折冲",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "sorcery"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.40"
+ },
+ {
+  "id": "weiwu_zhishi",
+  "name": "魏武之世",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff",
+   "speed_buff",
+   "range_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "quhu_tunlang",
+  "name": "驱虎吞狼",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "siege"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "dingjun_yangwei",
+  "name": "定军扬威",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "taunt",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xixiang_wugong",
+  "name": "西乡武功",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "priorityRounds",
+   "delayedOutputs"
+  ],
+  "statuses": [
+   "command",
+   "priority",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "guoshi_wushuang",
+  "name": "国士无双",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "insight"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "huangtian_dangli",
+  "name": "黄天当立",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "sorcery"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "kui_xiangta",
+  "name": "夔吼象踏",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "split"
+  ],
+  "kinds": [
+   "inflict_status",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "liehuo_fenzhou",
+  "name": "烈火焚舟",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "burning"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jiangmen_hunv",
+  "name": "将门虎女",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "siege",
+   "unrest"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "minghui_tongtou",
+  "name": "明慧通透",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "remove_debuffs",
+   "heal"
+  ],
+  "rate": "0.6"
+ },
+ {
+  "id": "xiantu_andu",
+  "name": "险途暗渡",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "unrest"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "qiexin_duozhi",
+  "name": "怯心夺志",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "hesitation"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "dunbing_cuorui",
+  "name": "钝兵挫锐",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "cowardice"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "gongxin",
+  "name": "攻心",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "heal"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "pojia",
+  "name": "破甲",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "defense_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "gongqi_yaohai",
+  "name": "攻其要害",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "zhuiji",
+  "name": "追击",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "qixi",
+  "name": "奇袭",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "yuxue",
+  "name": "浴血",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "unrest"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "zhongshang",
+  "name": "重伤",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "attack_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "sanjun_qichu",
+  "name": "三军齐出",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "split"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yuzhan_yuyong",
+  "name": "愈战愈勇",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shanbing_bugua",
+  "name": "擅兵不寡",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shenmou_yuanlv",
+  "name": "深谋远虑",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "baizhan_jingbing",
+  "name": "百战精兵",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff",
+   "speed_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jianshou_bingfa",
+  "name": "坚守兵法",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "defense_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qianggong_bingfa",
+  "name": "强攻兵法",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "attack_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "suzhan_bingfa",
+  "name": "速战兵法",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "speed_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jianshou_tuji",
+  "name": "坚守突击",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "attack_buff",
+   "defense_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "chengzhu_zaixiong",
+  "name": "成竹在胸",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "wentao_wulue",
+  "name": "文韬武略",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "attack_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jifeng_tuji",
+  "name": "疾风突击",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "attack_buff",
+   "speed_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yunchou_weiwo",
+  "name": "运筹帷幄",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "strategy_buff",
+   "speed_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "suzhan_jianshou",
+  "name": "速战坚守",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "defense_buff",
+   "speed_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "tiebi",
+  "name": "铁壁",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jishi",
+  "name": "击势",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost",
+   "ignore_def"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "bingwu_changshi",
+  "name": "兵无常势",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "random_pick",
+   "heal",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yiji_dangqian",
+  "name": "一骑当千",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "sanshu_qimou",
+  "name": "三术奇谋",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "yaoshu",
+  "name": "妖术",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rampage"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "famou",
+  "name": "伐谋",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "zheji_qianggong",
+  "name": "折戟强攻",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "jijiao_zhishi",
+  "name": "掎角之势",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage",
+   "strategy_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "lianzhong_dingqi",
+  "name": "敛众定气",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "remove_debuffs",
+   "heal"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "chouce_juedao",
+  "name": "筹策绝道",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "strategy_buff",
+   "speed_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "luolei",
+  "name": "落雷",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "confusion"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "mizhen",
+  "name": "迷阵",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rampage"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "xiongbing_podi",
+  "name": "雄兵破敌",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "fengsheng_heli",
+  "name": "风声鹤唳",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "panic",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "weiya_kunjun",
+  "name": "危崖困军",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "jiaozhen",
+  "name": "叫阵",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "taunt",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "zengyuan",
+  "name": "增援",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "shengdong_jixi",
+  "name": "声东击西",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "anfu_junxin",
+  "name": "安抚军心",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "remove_debuffs",
+   "heal"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "zhantie",
+  "name": "斩铁",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "confusion"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.25"
+ },
+ {
+  "id": "qiangzhen",
+  "name": "枪阵",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "shuiyan_qijun",
+  "name": "水淹七军",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "podan",
+  "name": "破胆",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "pohun",
+  "name": "破魂",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rampage"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.25"
+ },
+ {
+  "id": "jianlan",
+  "name": "箭岚",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "chexuan",
+  "name": "车悬",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "lianzhan",
+  "name": "连战",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "combo"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "fubing",
+  "name": "伏兵",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "yanggong",
+  "name": "佯攻",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "cowardice"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "chongfeng",
+  "name": "冲锋",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "physical_damage"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "baozha",
+  "name": "包扎",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "fanji",
+  "name": "反计",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "hesitation"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "benxi",
+  "name": "奔袭",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "jieduan",
+  "name": "截断",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "judun",
+  "name": "拒盾",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "duquan",
+  "name": "毒泉",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "panic"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "youji",
+  "name": "游击",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "unrest"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "kuidi",
+  "name": "溃堤",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "huojian",
+  "name": "火箭",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "burning"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "huoozi",
+  "name": "火辎",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "burning"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "langyan",
+  "name": "狼烟",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "panic"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "yibing",
+  "name": "疑兵",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rampage"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "qiebing",
+  "name": "窃兵",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage",
+   "heal"
+  ],
+  "rate": "0.25"
+ },
+ {
+  "id": "juedao",
+  "name": "绝道",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "luoshi",
+  "name": "落石",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "guibi",
+  "name": "规避",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "grant_evasion"
+  ],
+  "rate": "0.42"
+ },
+ {
+  "id": "shefu",
+  "name": "设伏",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "pojin",
+  "name": "迫近",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "tuibi",
+  "name": "退避",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "xianjing",
+  "name": "陷阱",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "confusion"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "quefu",
+  "name": "雀伏",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "qishe",
+  "name": "齐射",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.25"
+ },
+ {
+  "id": "luanji",
+  "name": "乱击",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "luanzhen",
+  "name": "乱阵",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "jiatu",
+  "name": "假途",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "jieliang",
+  "name": "劫粮",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "guzhen",
+  "name": "固阵",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "jianshou",
+  "name": "坚守",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "fenqi",
+  "name": "奋起",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "weiya",
+  "name": "威压",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "qianggong",
+  "name": "强攻",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.25"
+ },
+ {
+  "id": "jijiu",
+  "name": "急救",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "hengsao",
+  "name": "横扫",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "split"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "kaolao",
+  "name": "犒劳",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "youdi",
+  "name": "诱敌",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "taunt",
+   "attack_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "jinyan",
+  "name": "谨言",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "wankang",
+  "name": "顽抗",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "remove_debuffs",
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "feihong",
+  "name": "飞虹",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.25"
+ },
+ {
+  "id": "wuxin_lianzhan",
+  "name": "无心恋战",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "nanzhi_ruyin",
+  "name": "难知如阴",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [
+   "everyNRounds"
+  ],
+  "statuses": [
+   "command",
+   "trigger_boost",
+   "jump_prep"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "huangtian_yuyin",
+  "name": "黄天余音",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff",
+   "speed_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "muyi_fumeng",
+  "name": "母仪浮梦",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "grant_evasion",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "manghou_fenyong",
+  "name": "盲侯奋勇",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "luoyi_aozhan",
+  "name": "裸衣鏖战",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "taunt",
+   "attack_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qianji_moubian",
+  "name": "千机谋变",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "shenfeng_poqiao",
+  "name": "神锋破巧",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "xingbing_liezhen",
+  "name": "形兵列阵",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce",
+   "priority",
+   "trigger_boost",
+   "range_buff",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "weiyu_choumou",
+  "name": "未雨绸缪",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [
+   "repeatStrategy"
+  ],
+  "statuses": [
+   "active",
+   "repeat_strategy"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "xianchu_liqi",
+  "name": "陷储立齐",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "tongchou_dikai",
+  "name": "同仇敌忾",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "huanshi_xuchi",
+  "name": "缓师徐持",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff",
+   "speed_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "chongzheng_qigu",
+  "name": "重整旗鼓",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "rest"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yuanjun_mice",
+  "name": "援军秘策",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "rest"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yangjing_xurui",
+  "name": "养精蓄锐",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rest"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "xiuzheng",
+  "name": "休整",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rest"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "shoulong",
+  "name": "收拢",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rest"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "heliu",
+  "name": "合流",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "sanjun_zhizhong",
+  "name": "三军之众",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "libing_mousheng",
+  "name": "利兵谋胜",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "heal"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "qingqiu_meihuo",
+  "name": "青丘媚祸",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "rampage",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "sheshen_weizhu",
+  "name": "舍身卫主",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shangshun_fani",
+  "name": "赏顺伐逆",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "Heal",
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [
+   "heal",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yunchou_juesheng",
+  "name": "运筹决胜",
+  "type": "command",
+  "main": "BeforeActive",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "rampage"
+  ],
+  "kinds": [
+   "inflict_status",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qibu_shixian",
+  "name": "七步释嫌",
+  "type": "command",
+  "main": "AllyAct",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "heal",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "moumou_weiwo",
+  "name": "谋谟帷幄",
+  "type": "command",
+  "main": "AllyAct",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "chixi_xingbing",
+  "name": "持玺兴兵",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "attack_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "heal",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "huaide_weiwei",
+  "name": "怀德畏威",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "confusion"
+  ],
+  "kinds": [
+   "physical_damage",
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "qiongzui_mengda",
+  "name": "穷追猛打",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "combo"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "ji_ang",
+  "name": "激昂",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jiji_qihou",
+  "name": "疾击其后",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "yangwei",
+  "name": "扬威",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "huima",
+  "name": "回马",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "kongcheng",
+  "name": "空城",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "grant_evasion"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "gongqi_bubei",
+  "name": "攻其不备",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jianzu_budai",
+  "name": "健卒不殆",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fanji_zhice",
+  "name": "反击之策",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "counter"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yiyou_dailai",
+  "name": "以诱待来",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "taunt"
+  ],
+  "kinds": [
+   "inflict_status",
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xiansheng_duoren",
+  "name": "先声夺人",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [
+   "endRound"
+  ],
+  "statuses": [
+   "passive",
+   "combo",
+   "split"
+  ],
+  "kinds": [
+   "inflict_status",
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fangyuan",
+  "name": "方圆",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shushu",
+  "name": "疏数",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "defense_buff"
+  ],
+  "kinds": [
+   "inflict_status",
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "henge",
+  "name": "衡轭",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "strategy_buff",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fengshi",
+  "name": "锋矢",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yulin",
+  "name": "鱼鳞",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "defense_buff",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "heyi",
+  "name": "鹤翼",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "split",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "bairen",
+  "name": "白刃",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "defense_buff",
+   "attack_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "quanjun_tuji",
+  "name": "全军突击",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "remove_debuffs",
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "sata_ruxing",
+  "name": "飒沓如星",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost",
+   "split"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "luoshou_jian",
+  "name": "落首箭",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "confusion"
+  ],
+  "kinds": [
+   "physical_damage",
+   "positional_physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "changban_zhihou",
+  "name": "长坂之吼",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [
+   "prepareTurns"
+  ],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.75"
+ },
+ {
+  "id": "fenghuo_fuzhou",
+  "name": "烽火覆周",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "hubu_guanyou",
+  "name": "虎步关右",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1.2"
+ },
+ {
+  "id": "huoshou_chongfeng",
+  "name": "火兽冲锋",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "chance_group",
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "wende_jiaofang",
+  "name": "文德椒房",
+  "type": "command",
+  "main": "AfterActive",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "wanjian_qifa",
+  "name": "万箭齐发",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "wenfa",
+  "name": "文伐",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "damage_boost"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "bugong",
+  "name": "不攻",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "cowardice",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shiqiang_cuifeng",
+  "name": "恃强淬锋",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yuangong_mice",
+  "name": "远攻秘策",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "attack_buff",
+   "strategy_buff",
+   "range_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yuangong_zhiche",
+  "name": "远攻之策",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "attack_buff",
+   "range_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yuangong_qilue",
+  "name": "远攻奇略",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "range_buff",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yuangong_qianghua",
+  "name": "远攻强化",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "range_buff",
+   "attack_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jingong",
+  "name": "近攻",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "yuanshe",
+  "name": "远射",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "lianhuan",
+  "name": "连环",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "jianruo_gongmei",
+  "name": "兼弱攻昧",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage",
+   "strategy_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "shiji",
+  "name": "始计",
+  "type": "command",
+  "main": "Act",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [
+   "actRounds"
+  ],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "insight"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "tieji_jinge",
+  "name": "铁戟金戈",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "random_pick",
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "wangfeng_erjiang",
+  "name": "望风而降",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "panic"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "morale_branch",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "jishui_zhiji",
+  "name": "激水之疾",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "morale_branch",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "xuying_daijie",
+  "name": "蓄盈待竭",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "morale_branch",
+   "inflict_status",
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "shengfu_xianzheng",
+  "name": "胜负先征",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost"
+  ],
+  "kinds": [
+   "morale_branch",
+   "inflict_status",
+   "grant_first_aid"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jifeng_ershi",
+  "name": "及锋而试",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "morale_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "leishi_yingji",
+  "name": "垒实迎击",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt",
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "cover"
+  ],
+  "kinds": [
+   "heal",
+   "remove_by_source_skill_type",
+   "grant_evasion",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "baizhan_wuqie",
+  "name": "百战无怯",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "jifeng_xunlei",
+  "name": "疾风迅雷",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterAttack"
+  ],
+  "sched": [
+   "priorityRounds"
+  ],
+  "statuses": [
+   "command",
+   "confusion"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fanji_counter",
+  "name": "反击",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "counter"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "youdi_shenru",
+  "name": "诱敌深入",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "kanpo",
+  "name": "看破",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff"
+  ],
+  "kinds": [
+   "remove_buffs",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "suodi",
+  "name": "索敌",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "remove_buffs",
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "quzhu",
+  "name": "驱逐",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "remove_buffs"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "huoji",
+  "name": "火积",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "remove_buffs"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "yuanhu",
+  "name": "援护",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "grant_cover"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "yihuajiemu",
+  "name": "移花接木",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff",
+   "cover"
+  ],
+  "kinds": [
+   "remove_debuffs",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "yifudangguan",
+  "name": "一夫当关",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "cover",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "wangming_yibo",
+  "name": "亡命一搏",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.25"
+ },
+ {
+  "id": "shanji",
+  "name": "闪击",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "shenxian_bujv",
+  "name": "甚陷不惧",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "trigger_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shengdi_yiqiang",
+  "name": "胜敌益强",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "chengsheng_zhuiji",
+  "name": "乘胜追击",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "shiwu_xudong",
+  "name": "势无虚动",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterAttack"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "ignore_evasion",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yizhibaoyuan",
+  "name": "以直报怨",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jiuzhan_shumou",
+  "name": "久战熟谋",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "chengjian_jixi",
+  "name": "乘间击隙",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "luli_tongxin",
+  "name": "勠力同心",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "mouding_houdong",
+  "name": "谋定后动",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "Prepare",
+   "AfterActive"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "insight",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shengbing_qiuzhan",
+  "name": "胜兵求战",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "jump_prep",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "zhongmou_buxie",
+  "name": "众谋不懈",
+  "type": "command",
+  "main": "BeforeActive",
+  "extras": [
+   "AfterAttack"
+  ],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "chance_group"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fanji_zhence",
+  "name": "反计之策",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "hesitation"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xichu_haizhang",
+  "name": "翕处还张",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "mark_deal_punish"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "daoxing_xianzu",
+  "name": "道行险阻",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "inflict_status",
+   "schedule_strike",
+   "strategy_damage",
+   "physical_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "niaoyun_shanbing",
+  "name": "鸟云山兵",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shimian_maifu",
+  "name": "十面埋伏",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "hezong_lianheng",
+  "name": "合纵连横",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "skill_range_buff",
+   "damage_boost",
+   "siege"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "meiren_ji",
+  "name": "美人计",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [
+   "roundRepeat",
+   "delayedOutputs"
+  ],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "grant_evasion"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jiding_shanyue",
+  "name": "计定山越",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "panic",
+   "siege"
+  ],
+  "kinds": [
+   "inflict_status",
+   "morale_branch",
+   "heal"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "weizhen_heshuo",
+  "name": "威震河朔",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.7"
+ },
+ {
+  "id": "jiangxin_bujie",
+  "name": "匠心不竭",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "delayedOutputs"
+  ],
+  "statuses": [
+   "command",
+   "panic",
+   "burning",
+   "sorcery"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "quanzhu_weiyi",
+  "name": "全主诿异",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "strategy_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "juxian_jueji",
+  "name": "举贤决机",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AttrChange"
+  ],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "heal",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "zhongke_menglie",
+  "name": "忠克猛烈",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "hesitation",
+   "retaliate"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "bawang_dujiang",
+  "name": "霸王渡江",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "hesitation"
+  ],
+  "kinds": [
+   "inflict_status",
+   "chance_group",
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "rengong_jiangjun",
+  "name": "人公将军",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "defense_buff",
+   "counter",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "sishisan_gong",
+  "name": "四世三公",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "qixu_rulin",
+  "name": "其徐如林",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "huiyan_longfeng",
+  "name": "徽言龙凤",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "morale_boost",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "po_huang",
+  "name": "破凰",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "sorcery"
+  ],
+  "kinds": [
+   "detonate_sorcery_marks",
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "qinlue_ruhuo",
+  "name": "侵掠如火",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [
+   "priorityRounds"
+  ],
+  "statuses": [
+   "passive",
+   "trigger_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "sanjun_duoshuai",
+  "name": "三军夺帅",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "attack_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "random_pick",
+   "physical_damage",
+   "inflict_status",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fengling_hushu",
+  "name": "奉令护蜀",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "digong_jiangjun",
+  "name": "地公将军",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "xiling_kejin",
+  "name": "西陵克晋",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "physical_damage",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fufu_linwei",
+  "name": "缚父临危",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost",
+   "ignore_evasion"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "lianhuanji",
+  "name": "连环计",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [],
+  "rate": "0.3"
+ },
+ {
+  "id": "lv_er_fang_ya",
+  "name": "率尔方雅",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost",
+   "hesitation",
+   "confusion",
+   "rampage",
+   "cowardice"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "luanfeng_heming",
+  "name": "鸾凤和鸣",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "control_spread"
+  ],
+  "kinds": [
+   "inflict_status",
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "cijian_changqu",
+  "name": "赐剑长驱",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "hesitation",
+   "cowardice"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jianhao_tianzi",
+  "name": "僭号天子",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "fuboyangsha",
+  "name": "伏波扬砂",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qianmou_yuanji",
+  "name": "潜谋远计",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt",
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "strategy_buff",
+   "defense_buff"
+  ],
+  "kinds": [
+   "heal",
+   "inflict_status",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xinzhan_weishang",
+  "name": "心战为上",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "juyizangfou",
+  "name": "举抑臧否",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "random_pick"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "cihou_dingchao",
+  "name": "辞后定朝",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "remove_by_source_skill_type",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jiangmen_youjiang",
+  "name": "将门有将",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "combo",
+   "split"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "erfu_zhiyong",
+  "name": "二夫之勇",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "xuefen_duanbing",
+  "name": "雪奋短兵",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt",
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "unrest"
+  ],
+  "kinds": [
+   "grant_evasion",
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "manwang_yuzhong",
+  "name": "蛮王御众",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_reduce",
+   "cover"
+  ],
+  "kinds": [
+   "inflict_status",
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "zhiren_daishi",
+  "name": "知人待士",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "chance_group",
+   "heal",
+   "strategy_damage",
+   "physical_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "hujia_lichou",
+  "name": "胡笳离愁",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rest"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "duanshou_henu",
+  "name": "断首何怒",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt",
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yongzhi_gangyi",
+  "name": "勇挚刚毅",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost",
+   "heal_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qimen_dunjia",
+  "name": "奇门遁甲",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [],
+  "rate": "0.65"
+ },
+ {
+  "id": "dingjun_juezhan",
+  "name": "定军绝战",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "1.2"
+ },
+ {
+  "id": "pozhen_qiangxi",
+  "name": "破阵强袭",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "rampage",
+   "damage_boost"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "1.2"
+ },
+ {
+  "id": "wanjun_qushou",
+  "name": "万军取首",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "bingxing_qiaobian",
+  "name": "兵行巧变",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "random_pick",
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "jiezhong_jinzhi",
+  "name": "竭忠尽智",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "cowardice",
+   "damage_reduce",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.45"
+ },
+ {
+  "id": "yinlong_gudan",
+  "name": "银龙孤胆",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "mingqi_xushi",
+  "name": "明其虚实",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "hesitation",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shoujing_quedi",
+  "name": "守静却敌",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "Heal"
+  ],
+  "sched": [
+   "delayedOutputs"
+  ],
+  "statuses": [
+   "command",
+   "heal_boost",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "chidao_congwu",
+  "name": "持刀从武",
+  "type": "passive",
+  "main": "RoundStart",
+  "extras": [
+   "TurnEnd"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "jiyu_fuili",
+  "name": "计谕废立",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "panic",
+   "burning"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "zhonggong_zhuixi",
+  "name": "中宫追玺",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fumin_lide",
+  "name": "抚民励德",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [
+   "actRounds"
+  ],
+  "statuses": [
+   "command",
+   "strategy_buff",
+   "defense_buff",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "pibing_juyi",
+  "name": "疲兵沮意",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "avoid_charge",
+   "burning",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jiangchu_guanxi",
+  "name": "将出关西",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "siege"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "jingguan_leizhong",
+  "name": "京观垒冢",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [
+   "random_pick",
+   "physical_damage",
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "tongjun_weishen",
+  "name": "统军畏慎",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "ignore_def"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "dengfeng_xianzhen",
+  "name": "登锋陷阵",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "insight",
+   "trigger_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "grant_evasion"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "tengjia_tuji",
+  "name": "藤甲突击",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterActive"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "zuoming_jinwu",
+  "name": "佐命晋武",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "MoraleRaise",
+   "RoundEnd"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "shenshi_dingji",
+  "name": "审时定计",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "lianwei_qiongji",
+  "name": "敛微穷极",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "strategy_flux"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xianming_jiangong",
+  "name": "衔命建功",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "DotReceived"
+  ],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yanchu_bike",
+  "name": "言出必克",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "Act"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce",
+   "damage_share"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "yalv_shishi",
+  "name": "雅虑适时",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce",
+   "damage_share"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "tianzi_zhaoling",
+  "name": "天子诏令",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "fangzhen_yansha",
+  "name": "方阵掩杀",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "chizhi_nanchou",
+  "name": "迟智难酬",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "aobing_weizhu",
+  "name": "鏖兵卫主",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "defense_buff",
+   "cover",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jinche_chijie",
+  "name": "锦车持节",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "rampage",
+   "range_buff",
+   "skill_range_buff"
+  ],
+  "kinds": [
+   "random_pick",
+   "inflict_status",
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "zishan_jiangbiao",
+  "name": "自擅江表",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "physical_damage",
+   "heal",
+   "strategy_damage"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "jinyan_zhijian",
+  "name": "尽言直谏",
+  "type": "command",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "jiuchi_roulin",
+  "name": "酒池肉林",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart",
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "heneishize",
+  "name": "河内世泽",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_reduce"
+  ],
+  "kinds": [
+   "conditional",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "sishuiguan",
+  "name": "汜水关",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "unrest"
+  ],
+  "kinds": [
+   "conditional",
+   "inflict_status",
+   "physical_damage"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "taoyuanjieyi",
+  "name": "桃园结义",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "cover"
+  ],
+  "kinds": [
+   "conditional",
+   "heal",
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xiaoxiong",
+  "name": "枭雄",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff",
+   "hesitation",
+   "insight"
+  ],
+  "kinds": [
+   "conditional",
+   "inflict_status",
+   "chance_group"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fengyiting",
+  "name": "凤仪亭",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost",
+   "siege"
+  ],
+  "kinds": [
+   "conditional",
+   "inflict_status",
+   "schedule_strike",
+   "physical_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "renzhonglvbu",
+  "name": "人中吕布",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "range_buff",
+   "damage_boost",
+   "siege"
+  ],
+  "kinds": [
+   "conditional",
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "dingzujiangdong",
+  "name": "鼎足江东",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "rest",
+   "damage_boost"
+  ],
+  "kinds": [
+   "heal",
+   "conditional",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "danqijiuzhu",
+  "name": "单骑救主",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "cowardice_immune",
+   "evasion",
+   "damage_boost"
+  ],
+  "kinds": [
+   "conditional",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "huoshaolianying",
+  "name": "火烧连营",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "siege",
+   "damage_boost",
+   "panic",
+   "burning"
+  ],
+  "kinds": [
+   "inflict_status",
+   "strategy_damage",
+   "conditional"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "weizhen_xiaoyao",
+  "name": "威震逍遥",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "unrest",
+   "damage_boost"
+  ],
+  "kinds": [
+   "conditional",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "dangyangqiao",
+  "name": "当阳桥",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "confusion",
+   "damage_boost",
+   "hesitation",
+   "cowardice"
+  ],
+  "kinds": [
+   "inflict_status",
+   "conditional"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "zhengshi_zhibian",
+  "name": "正始之变",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "hesitation"
+  ],
+  "kinds": [
+   "inflict_status",
+   "conditional",
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "dingjunshan",
+  "name": "定军山",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "Act"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "trigger_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "conditional",
+   "mark_position_snipe"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qiqin_qizong",
+  "name": "七擒七纵",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost",
+   "defense_buff"
+  ],
+  "kinds": [
+   "inflict_status",
+   "conditional"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xitun_duoqi",
+  "name": "袭屯夺气",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "panic"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "lingwu_kongxuan",
+  "name": "令无空悬",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "BeforeActive",
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "damage_boost",
+   "trigger_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "chue_wujin",
+  "name": "除恶务尽",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [
+   "roundRepeat"
+  ],
+  "statuses": [
+   "command",
+   "damage_reduce",
+   "combo"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "birui_zhiqi",
+  "name": "避锐治气",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "heal",
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "hezhong",
+  "name": "合众",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [
+   "priorityRounds"
+  ],
+  "statuses": [
+   "passive"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jizhan",
+  "name": "疾战",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "combo",
+   "cowardice_immune"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "bingjin",
+  "name": "并进",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "cowardice_immune",
+   "split"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "lijun",
+  "name": "励军",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "fanjian",
+  "name": "反间",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [],
+  "rate": "1"
+ },
+ {
+  "id": "wenqi",
+  "name": "文启",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [
+   "priorityRounds"
+  ],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "strategy_damage"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "fenxian",
+  "name": "分险",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "range_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "bingui_shensu",
+  "name": "兵贵神速",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "defense_buff"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "wufeng",
+  "name": "武锋",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "attack_buff",
+   "strategy_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "luedi_zhili",
+  "name": "掠敌之利",
+  "type": "pursuit",
+  "main": "AfterAttack",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "pursuit",
+   "attack_buff"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "jueshui_edi",
+  "name": "绝水遏敌",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "siege"
+  ],
+  "kinds": [
+   "strategy_damage",
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "jihuo_zuogong",
+  "name": "极火佐攻",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "burning",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "0.5"
+ },
+ {
+  "id": "panzhen_shanshou",
+  "name": "磐阵善守",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_reduce",
+   "evasion"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xingbing_zhiji",
+  "name": "形兵之极",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "trigger_boost",
+   "damage_reduce",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "xuanquan_erdong",
+  "name": "悬权而动",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "Act"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "morale_boost",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "jiubian_zhili",
+  "name": "九变之利",
+  "type": "active",
+  "main": "Prepare→Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "defense_buff",
+   "strategy_buff",
+   "damage_boost",
+   "cowardice",
+   "unrest"
+  ],
+  "kinds": [
+   "inflict_status",
+   "physical_damage"
+  ],
+  "rate": "0.4"
+ },
+ {
+  "id": "zhiji_zhibi",
+  "name": "知己知彼",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AfterHurt"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "bingzhe_guidao",
+  "name": "兵者诡道",
+  "type": "passive",
+  "main": "BattleStart",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "passive",
+   "evasion"
+  ],
+  "kinds": [
+   "random_pick",
+   "strategy_damage",
+   "inflict_status",
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "qizheng_zhishi",
+  "name": "奇正之势",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "ignore_def"
+  ],
+  "kinds": [
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.3"
+ },
+ {
+  "id": "jixian_yuanjin",
+  "name": "计险远近",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "ignore_evasion",
+   "attack_buff",
+   "defense_buff",
+   "strategy_buff",
+   "damage_reduce",
+   "damage_boost"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "wubing_zhilie",
+  "name": "五兵之烈",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "damage_boost",
+   "range_buff",
+   "defense_buff"
+  ],
+  "kinds": [
+   "conditional",
+   "remove_buffs",
+   "physical_damage",
+   "inflict_status"
+  ],
+  "rate": "0.35"
+ },
+ {
+  "id": "luoshui_jiaren",
+  "name": "洛水佳人",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "RoundStart"
+  ],
+  "sched": [],
+  "statuses": [
+   "command"
+  ],
+  "kinds": [
+   "heal"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "luanzheng",
+  "name": "乱政",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1.2"
+ },
+ {
+  "id": "jianyi_daohe",
+  "name": "俭仪蹈和",
+  "type": "command",
+  "main": "Prepare",
+  "extras": [
+   "AllyAct"
+  ],
+  "sched": [],
+  "statuses": [
+   "command",
+   "attack_buff",
+   "strategy_buff",
+   "hesitation",
+   "cowardice"
+  ],
+  "kinds": [
+   "inflict_status"
+  ],
+  "rate": "1"
+ },
+ {
+  "id": "guangwu_zhongxing",
+  "name": "光武中兴",
+  "type": "active",
+  "main": "Act",
+  "extras": [],
+  "sched": [],
+  "statuses": [
+   "active",
+   "morale_boost"
+  ],
+  "kinds": [
+   "inflict_status",
+   "heal"
+  ],
+  "rate": "0.45"
+ }
+]

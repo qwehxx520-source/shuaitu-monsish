@@ -1,0 +1,117 @@
+/* ===== 战报封面（1080×2160 等比缩放） ===== */
+.rc-wrap {
+  position: fixed; inset: 0; z-index: 70; overflow: hidden;
+  background: #0b0f15 url('/ui/bg.png') center/cover no-repeat;
+}
+.rc-back { position: absolute; left: 12px; top: 12px; z-index: 3; }
+.rc-page {
+  position: absolute; left: 50%; top: 50%;
+  width: 1080px; height: 2160px; transform-origin: center center;
+}
+.rc-bg { position: absolute; inset: 0; width: 1080px; height: 2160px; }
+.rc-abs { position: absolute; }
+
+/* 血条 */
+.rc-hp { position: relative; height: 42px; }
+.rc-hptrack { position: absolute; inset: 0; background: #24475d; }
+.rc-hp.ally .rc-hptrack { background: #24475d; }
+.rc-hp.enemy .rc-hptrack { background: #60342e; }
+.rc-hptrack::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 22%; background: rgba(20,22,28,.85); }
+.rc-hpfill { position: absolute; left: 2px; top: 2px; bottom: 2px; }
+.rc-hp.ally .rc-hpfill { background: #488ddb; box-shadow: inset 0 1px 0 #7fb6f0; }
+.rc-hp.enemy .rc-hpfill { background: #c65842; box-shadow: inset 0 1px 0 #ef9a86; }
+.rc-hptext {
+  position: absolute; right: 6px; top: -30px; color: #f2f0ec; font-size: 21px;
+  text-shadow: 0 1px 3px #000;
+}
+
+/* 站位标签 */
+.rc-labels { position: absolute; left: 0; width: 1080px; }
+.rc-label {
+  position: absolute; height: 36px; display: flex; align-items: center; justify-content: center;
+  min-width: 120px; padding: 0 32px; box-sizing: border-box;
+  font-size: 23px; color: #e2d4ba;
+  background: rgba(26,22,28,.8); border: 1px solid rgba(150,132,96,.59);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+}
+
+/* 三卡行 */
+.rc-cards { position: absolute; display: flex; gap: 35px; }
+
+.rc-card { position: relative; width: 290px; height: 618px; }
+.rc-art {
+  position: absolute; left: 24px; top: 46px; width: 242px; height: 463px;
+  object-fit: cover; object-position: center;
+}
+.rc-namebar {
+  position: absolute; left: 29px; top: 440px; width: 232px; height: 69px;
+  background: url('/ui/name_bar.png') center/100% 100% no-repeat;
+  box-sizing: border-box;
+}
+.rc-badge { position: absolute; left: 0; top: 26px; width: 40px; height: 40px; border-radius: 50%; }
+.rc-name {
+  position: absolute; left: 0; right: 0; top: 24px; height: 45px; line-height: 45px; text-align: center;
+  font-size: 21px; color: #f5f0e8; text-shadow: 0 1px 2px #000;
+}
+.rc-troop { position: absolute; left: 179px; top: 18px; width: 52px; height: 52px; z-index: 6; }
+.rc-diamond { width: 52px; height: 52px; }
+.rc-ticon { position: absolute; left: 2px; top: 0; width: 48px; height: 52px; object-fit: contain; }
+.rc-cost {
+  position: absolute; right: 4px; bottom: 2px;
+  font-size: 23px; font-weight: 400; color: #cfcabf;
+  text-shadow: 0 0 2px #280e08, 0 0 4px rgba(0,0,0,.8);
+}
+
+.rc-info { position: absolute; left: 24px; top: 509px; width: 242px; height: 76px; }
+.rc-row {
+  position: absolute; left: 10px; right: 10px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 17px; color: #eeeae2; height: 18px;
+}
+.rc-row.r1 { top: 2px; }
+.rc-row.r2 { top: 34px; }
+.rc-loss { color: #e4645c; }
+.rc-div { position: absolute; left: 10px; right: 10px; height: 4px; background: rgba(28,32,36,.86); }
+.rc-div.d1 { top: 23px; }
+.rc-div.d2 { top: 55px; }
+
+.rc-treasure {
+  position: absolute; left: 24px; top: 585px; width: 242px; height: 33px;
+  background: url('/ui/treasure.png') center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: #ffffff; font-size: 13px; line-height: 1; overflow: hidden; text-shadow: 0 1px 2px rgba(0,0,0,.8);
+}
+.rc-treasure b { font-weight: 600; white-space: nowrap; }
+.rc-treasure span {
+  font-size: 10px; padding: 2px 5px; border-radius: 3px;
+  background: rgba(0,0,0,.28); white-space: nowrap;
+}
+.rc-frame { position: absolute; left: 0; top: 0; width: 290px; height: 556px; pointer-events: none; }
+.rc-stars {
+  position: absolute; left: 24px; top: 52px; width: 242px;
+  display: flex; justify-content: center; gap: 4px;
+}
+.rc-stars img { width: 24px; height: 24px; }
+
+/* 士气 */
+.rc-morale { position: absolute; left: 70px; display: flex; align-items: center; gap: 10px; }
+.rc-morale img { width: 34px; height: 34px; }
+.rc-morale span { font-size: 23px; color: #96e678; text-shadow: 0 1px 2px #000; }
+
+/* 印章 */
+.rc-seal {
+  position: absolute; left: 50%; top: 912px; transform: translateX(-50%);
+  height: 225px; width: auto; mix-blend-mode: screen; opacity: .95;
+}
+
+/* 底部按钮 */
+.rc-btns { position: absolute; left: 30px; top: 1985px; display: flex; gap: 20px; }
+.rc-btn {
+  width: 240px; height: 58px; border-radius: 4px; border: 0;
+  background: rgba(236,232,224,.94); color: #24201e; font-size: 22px;
+}
+
+.rc-backpos { position: absolute; z-index: 5; left: 12px; top: 12px; }
+
+/* 阵亡立绘：去色 + 压暗 + 降对比 + 冷色 */
+.rc-art.dead { filter: grayscale(.72) brightness(.74) contrast(.82); }

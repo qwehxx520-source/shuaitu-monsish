@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+.preview.pid
+battle-ui/.preview.pid
+
+# 游戏素材（版权归网易/方正，不入库）
+battle-ui/public/ui/*
+!battle-ui/public/ui/.gitkeep
+素材源/源文件/

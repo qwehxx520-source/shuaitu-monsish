@@ -1,0 +1,21 @@
+{
+  "name": "率土模拟器",
+  "short_name": "率土模拟",
+  "description": "率土之滨风格战斗模拟器：同种子可复现、逐条战报、武将图鉴",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0e13",
+  "theme_color": "#0b0e13",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "手动推演", "url": "/demo.html" },
+    { "name": "武将图鉴", "url": "/gallery.html" }
+  ]
+}

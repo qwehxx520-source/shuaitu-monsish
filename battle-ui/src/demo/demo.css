@@ -1,0 +1,292 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0b0f14;
+  color: #d7dee8;
+  font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 13px;
+}
+
+.dm {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px 10px 14px;
+}
+.dm > * { flex: none; }
+
+/* 顶部 */
+.dm-hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px 12px;
+}
+.dm-title { font-size: 15px; font-weight: 600; letter-spacing: 1px; }
+.dm-round { margin-left: auto; color: #8b97a8; font-size: 12px; }
+.dm-reset {
+  background: #1a2230; color: #9fb0c6; border: 1px solid #2a3648;
+  border-radius: 8px; padding: 5px 10px; font-size: 12px;
+}
+
+/* 棋盘 */
+.dm-board { display: flex; flex-direction: column; gap: 6px; flex: none; min-height: 0; }
+
+.dm-units { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.dm-unit {
+  background: #121924;
+  border: 1px solid #23303f;
+  border-radius: 10px;
+  padding: 6px 8px 4px;
+  min-height: 62px;
+}
+.dm-unit.atk { border-color: #1f4a45; background: #0f1a1c; }
+.dm-unit.def { border-color: #4a2521; background: #1c1211; }
+.dm-unit.dead { opacity: .35; }
+.dm-uname { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.dm-unit.atk .dm-uname { color: #6fd0c0; }
+.dm-unit.def .dm-uname { color: #e0706a; }
+
+.dm-hpbar {
+  height: 5px; border-radius: 3px; background: #1d2733; overflow: hidden;
+}
+.dm-hpbar i {
+  display: block; height: 100%; background: linear-gradient(90deg, #3f8f6f, #5fc08f);
+  transition: width .25s;
+}
+.dm-unit.def .dm-hpbar i { background: linear-gradient(90deg, #8f3f3f, #c05f5f); }
+.dm-hpnum { font-size: 11px; color: #7d8593; margin-top: 3px; }
+.dm-buffs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; min-height: 14px; }
+.dm-buff {
+  font-size: 10px; padding: 1px 5px; border-radius: 4px;
+  background: #1e2a38; color: #8fa6bf;
+}
+
+/* 战法格 */
+.dm-skills { display: flex; flex-direction: column; gap: 6px; }
+.dm-srow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.dm-skill {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  height: 30px; padding: 0 8px; border-radius: 8px; font-size: 12px;
+  background: #131b26; border: 1px solid #24303f; color: #c3cfdd;
+  cursor: pointer;
+}
+.dm-skill.atk { border-color: #1f4a45; }
+.dm-skill.def { border-color: #4a2521; }
+.dm-skill:active { transform: scale(.97); background: #1b2531; }
+.dm-skill:disabled { opacity: .35; }
+.dm-skill.empty { background: #0f151d; border-style: dashed; }
+.dm-sname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dm-stype { font-size: 10px; color: #6d7c8f; flex: none; }
+.dm-sempty { color: #3a4657; }
+
+/* 中间分隔 */
+.dm-mid {
+  display: flex; align-items: center; gap: 10px;
+  margin: 4px 0; color: #55637a; font-size: 11px; letter-spacing: 2px;
+}
+.dm-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #2a3648, transparent); }
+
+/* 操作 */
+.dm-actions { display: flex; gap: 8px; margin: 6px 0 6px; flex: none; }
+.dm-skip {
+  flex: 1; height: 36px; border-radius: 9px; font-size: 13px;
+  background: #182130; border: 1px solid #2b3a4d; color: #a9b8ca;
+}
+
+/* 日志 */
+.dm-log {
+  flex: none;
+  height: 46vh;
+  min-height: 260px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #0d131b; border: 1px solid #1c2530; border-radius: 10px;
+  padding: 8px 0 12px; margin-bottom: 0;
+}
+.dm-ln { padding: 2px 8px; line-height: 1.5; font-size: 12px; }
+.dm-ln.atk { color: #7fc9bb; }
+.dm-ln.def { color: #d0807a; }
+.dm-ln.sys { color: #7d8593; }
+.dm-empty { color: #3f4a5a; text-align: center; padding-top: 40px; font-size: 12px; }
+
+/* 编成页 */
+.dm-setup { flex: 1; overflow-y: auto; padding-bottom: 8px; }
+.dm-cfg { margin-bottom: 12px; }
+.dm-cfgtitle { font-size: 12px; margin: 6px 2px; letter-spacing: 2px; }
+.dm-cfgtitle.atk { color: #6fd0c0; }
+.dm-cfgtitle.def { color: #e0706a; }
+.dm-cfgrow { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.dm-cfgrow select {
+  width: 100%; height: 34px; border-radius: 8px; padding: 0 6px;
+  background: #131b26; color: #c3cfdd; border: 1px solid #24303f; font-size: 12px;
+}
+.dm-go {
+  width: 100%; height: 44px; margin: 8px 0 12px; border-radius: 10px;
+  background: linear-gradient(180deg, #1f4a45, #173a36); color: #a8e6da;
+  border: 1px solid #2c6b62; font-size: 15px; letter-spacing: 2px;
+}
+
+/* 战斗页补充 */
+.dm-unit.active { box-shadow: 0 0 0 1px #c8a06a inset; }
+.dm-act {
+  flex: 1; height: 40px; border-radius: 9px; font-size: 13px;
+  background: #1b2a24; border: 1px solid #2f6a5c; color: #9fe0d0;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.dm-act span { font-size: 10px; color: #5f8d83; }
+.dm-ln.head { margin-top: 8px; color: #c8a06a; font-size: 12px; letter-spacing: 1px; }
+.dm-actions { flex-wrap: wrap; }
+
+/* 被动 / 指挥：自动结算，不可点击 */
+.dm-skill.auto {
+  opacity: .55;
+  background: #101720;
+  border-style: dashed;
+  cursor: default;
+}
+.dm-skill.auto .dm-stype { color: #4d5a6c; }
+
+/* 行动顺序条 */
+.dm-bar {
+  display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px;
+  min-height: 40px; flex: none;
+  touch-action: none;
+  background: #0b0f14;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.dm-chip {
+  flex: none; padding: 5px 10px; border-radius: 8px; font-size: 12px;
+  background: #131b26; border: 1px solid #24303f; color: #8b97a8;
+  white-space: nowrap; user-select: none;
+}
+.dm-chip.atk { border-color: #1f4a45; }
+.dm-chip.def { border-color: #4a2521; }
+.dm-chip.now { background: #1d2a24; border-color: #c8a06a; color: #e8d3ab; }
+.dm-chip.done { opacity: .35; }
+.dm-chip.drag { opacity: .7; transform: scale(1.04); }
+
+.dm-skill.off { opacity: .42; }
+
+/* 日志弹层 */
+.dm-mask {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center; z-index: 20;
+  padding: 16px;
+}
+.dm-modal {
+  width: 100%; max-width: 520px; max-height: 80vh;
+  background: #101720; border: 1px solid #2a3648; border-radius: 12px;
+  padding: 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.dm-mtitle { font-size: 13px; color: #c8a06a; }
+.dm-ta {
+  flex: 1; min-height: 320px; resize: none;
+  background: #0b1118; color: #9fb0c6; border: 1px solid #22303f; border-radius: 8px;
+  padding: 8px; font-size: 11px; line-height: 1.5;
+  font-family: ui-monospace, Menlo, monospace;
+}
+.dm-mrow { display: flex; gap: 8px; justify-content: flex-end; }
+
+.dm-atk {
+  flex: 1; height: 36px; border-radius: 9px; font-size: 13px;
+  background: #241f16; border: 1px solid #6b5a2c; color: #e0c98f;
+}
+.dm-actions { gap: 8px; }
+
+/* ===== 战报页 ===== */
+.dm-report {
+  position: fixed; inset: 0; z-index: 60;
+  background: #0a0f15; color: #c8d2df;
+  display: flex; flex-direction: column;
+}
+.dm-rhd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid #18222e;
+  background: #0d131b;
+}
+.dm-back { background: none; border: 0; color: #8fa1b5; font-size: 14px; padding: 4px 2px; }
+.dm-rtitle { flex: 1; text-align: center; font-size: 15px; color: #dfe7f0; margin-left: -46px; }
+.dm-rround { font-size: 12px; color: #6c7b8c; }
+
+.dm-rbody { flex: 1; overflow: auto; padding: 12px 10px 40px; }
+
+.dm-card {
+  background: #101822; border: 1px solid #1b2733; border-radius: 12px;
+  margin-bottom: 12px; overflow: hidden;
+}
+.dm-card.atk { border-left: 3px solid #3f8f86; }
+.dm-card.def { border-left: 3px solid #a4524c; }
+
+.dm-chead {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; background: #121b26; border-bottom: 1px solid #18222e;
+}
+.dm-ava {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: #0b1017; font-weight: 600;
+}
+.dm-ava.atk { background: #58b3a7; }
+.dm-ava.def { background: #c9706a; }
+.dm-ctitle { font-size: 14px; color: #dbe4ee; }
+
+.dm-clines { padding: 8px 6px 10px; }
+
+.dm-rl {
+  position: relative; font-size: 13px; line-height: 1.75;
+  padding: 1px 8px 1px 0; color: #b9c6d6;
+}
+.dm-rl.atk { color: #c6ddd8; }
+.dm-rl.def { color: #e2c9c6; }
+.dm-rl.sys { color: #8d9caf; }
+
+.dm-dbtn {
+  margin-left: 6px; width: 17px; height: 17px; line-height: 15px;
+  border-radius: 4px; border: 1px solid #2b3a4a; background: #14202c;
+  color: #7f92a6; font-size: 12px; padding: 0; vertical-align: middle;
+}
+
+.dm-detail {
+  margin: 6px 0 8px 10px; padding: 8px 10px;
+  background: #0c131b; border: 1px solid #1a2531; border-radius: 8px;
+}
+.dm-drow {
+  display: flex; justify-content: space-between; gap: 10px;
+  font-size: 12px; line-height: 1.9; color: #93a3b6;
+}
+.dm-dhead { color: #c6d2e0; border-bottom: 1px dashed #1f2c3a; margin-bottom: 2px; }
+.dm-drow b.down { color: #e0706a; font-weight: 500; }
+.dm-drow b.up { color: #6fd0a8; font-weight: 500; }
+
+/* 战报高亮 */
+.dm-rtext .hl-loss { color: #f0837c; }
+.dm-rtext .hl-heal { color: #6fd0a8; }
+.dm-rtext .hl-die { color: #ff5f57; font-weight: 600; }
+.dm-rtext .hl-ctrl { color: #d7a86e; }
+.dm-rtext .hl-dodge { color: #7fb0f0; }
+.dm-chead { cursor: pointer; }
+.dm-caret { color: #5d7086; font-size: 11px; width: 10px; }
+
+/* 用图鉴选择武将/战法 */
+.dm-pickbtn {
+  flex: 1; min-width: 0; padding: 8px 10px; font-size: 13px; text-align: left;
+  color: #cfd8e2; background: #121b24; border: 1px solid #24313f; border-radius: 8px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dm-picker {
+  position: fixed; inset: 0; z-index: 60; background: #0b0e13;
+  display: flex; flex-direction: column; overflow: auto;
+}

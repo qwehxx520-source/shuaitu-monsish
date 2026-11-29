@@ -1,0 +1,582 @@
+[
+    {
+        "groupId": 1,
+        "featureInfo": [
+            {
+                "featureId": 10101,
+                "effectName": "骁锐",
+                "effectDesc": "攻击属性提高#5%~15%#"
+            },
+            {
+                "featureId": 10201,
+                "effectName": "陷阵",
+                "effectDesc": "普通攻击伤害提高#10%~30%#"
+            },
+            {
+                "featureId": 10301,
+                "effectName": "强击",
+                "effectDesc": "前#1~5#回合普通攻击不会触发反击"
+            },
+            {
+                "featureId": 10401,
+                "effectName": "奔袭",
+                "effectDesc": "追击战法发动率提高#3%~9%#"
+            },
+            {
+                "featureId": 10501,
+                "effectName": "坚毅",
+                "effectDesc": "前#2~6#回合免疫混乱及暴走"
+            },
+            {
+                "featureId": 10601,
+                "effectName": "无畏",
+                "effectDesc": "追击战法伤害提高#10%~30%#"
+            }
+        ]
+    },
+    {
+        "groupId": 2,
+        "featureInfo": [
+            {
+                "featureId": 20101,
+                "effectName": "骁锐",
+                "effectDesc": "攻击属性提高#5%~15%#"
+            },
+            {
+                "featureId": 20201,
+                "effectName": "至策",
+                "effectDesc": "主动战法伤害提高#10%~20%#"
+            },
+            {
+                "featureId": 20301,
+                "effectName": "破敌",
+                "effectDesc": "造成的攻击伤害无视目标#10%~20%#的防御属性"
+            },
+            {
+                "featureId": 20401,
+                "effectName": "英勇",
+                "effectDesc": "造成攻击伤害的武将主战法发动率提高#5%~15%#"
+            },
+            {
+                "featureId": 20501,
+                "effectName": "善谋",
+                "effectDesc": "第4,6回合，造成攻击伤害的武将主战法发动率提高#10%~30%#"
+            },
+            {
+                "featureId": 20601,
+                "effectName": "坚忍",
+                "effectDesc": "受到的主动战法伤害降低#10%~20%#"
+            }
+        ]
+    },
+    {
+        "groupId": 3,
+        "featureInfo": [
+            {
+                "featureId": 30101,
+                "effectName": "灵动",
+                "effectDesc": "速度属性提高#10~30#"
+            },
+            {
+                "featureId": 30201,
+                "effectName": "机敏",
+                "effectDesc": "武将主战法发动率提高#3%~9%#"
+            },
+            {
+                "featureId": 30301,
+                "effectName": "清毅",
+                "effectDesc": "第#5~8#回合武将行动时获得洞察状态"
+            },
+            {
+                "featureId": 30401,
+                "effectName": "仁心",
+                "effectDesc": "造成的恢复效果提高#5%~15%#"
+            },
+            {
+                "featureId": 30501,
+                "effectName": "坚忍",
+                "effectDesc": "受到的主动战法伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 30601,
+                "effectName": "艮止",
+                "effectDesc": "自身无法普通攻击，谋略属性提高#10~30#"
+            },
+            {
+                "featureId": 30701,
+                "effectName": "惑言",
+                "effectDesc": "正式回合后武将主战法成功施加的前#1-4#个控制效果(混乱\\暴走\\怯战\\犹豫)增加1回合"
+            }
+        ]
+    },
+    {
+        "groupId": 4,
+        "featureInfo": [
+            {
+                "featureId": 40101,
+                "effectName": "骁锐",
+                "effectDesc": "攻击属性提高#5%~15%#"
+            },
+            {
+                "featureId": 40201,
+                "effectName": "天资",
+                "effectDesc": "谋略属性提高#5%~15%#"
+            },
+            {
+                "featureId": 40301,
+                "effectName": "筹算",
+                "effectDesc": "造成策略伤害的武将主战法发动率提高#5%~15%#"
+            },
+            {
+                "featureId": 40401,
+                "effectName": "识破",
+                "effectDesc": "前#1~4#回合，主动及追击武将主战法造成的伤害无视规避"
+            },
+            {
+                "featureId": 40501,
+                "effectName": "亢厉",
+                "effectDesc": "主动及追击武将主战法伤害提高#10%~30%#"
+            },
+            {
+                "featureId": 40601,
+                "effectName": "英勇",
+                "effectDesc": "造成攻击伤害的武将主战法发动率提高#5%~15%#"
+            }
+        ]
+    },
+    {
+        "groupId": 5,
+        "featureInfo": [
+            {
+                "featureId": 50101,
+                "effectName": "灵动",
+                "effectDesc": "速度属性提高#10~30#"
+            },
+            {
+                "featureId": 50201,
+                "effectName": "天资",
+                "effectDesc": "谋略属性提高#5%~15%#"
+            },
+            {
+                "featureId": 50301,
+                "effectName": "颖悟",
+                "effectDesc": "造成的策略伤害无视目标#10%~20%#的谋略属性"
+            },
+            {
+                "featureId": 50401,
+                "effectName": "驱火",
+                "effectDesc": "燃烧及火攻伤害提高#10%~30%#"
+            },
+            {
+                "featureId": 50501,
+                "effectName": "炫惑",
+                "effectDesc": "恐慌及妖术伤害提高#10%~30%#"
+            },
+            {
+                "featureId": 50601,
+                "effectName": "筹算",
+                "effectDesc": "造成策略伤害的武将主战法发动率提高#5%~15%#"
+            }
+        ]
+    },
+    {
+        "groupId": 6,
+        "featureInfo": [
+            {
+                "featureId": 60101,
+                "effectName": "熟虑",
+                "effectDesc": "需要准备的主动武将主战法发动率提升#6%~20%#"
+            },
+            {
+                "featureId": 60201,
+                "effectName": "天资",
+                "effectDesc": "谋略属性提高#5%~15%#"
+            },
+            {
+                "featureId": 60301,
+                "effectName": "亢厉",
+                "effectDesc": "主动及追击武将主战法伤害提高#10%~30%#"
+            },
+            {
+                "featureId": 60401,
+                "effectName": "至策",
+                "effectDesc": "主动战法伤害提高#10%~20%#"
+            },
+            {
+                "featureId": 60501,
+                "effectName": "骁锐",
+                "effectDesc": "攻击属性提高#5%~15%#"
+            },
+            {
+                "featureId": 60601,
+                "effectName": "击虚",
+                "effectDesc": "正式回合后，目标每存在一种持续性伤害或控制效果，自身对其造成的伤害提升#3%~9%#，最多可计算5种"
+            }
+        ]
+    },
+    {
+        "groupId": 7,
+        "featureInfo": [
+            {
+                "featureId": 70101,
+                "effectName": "机敏",
+                "effectDesc": "武将主战法发动率提高#3%~9%#"
+            },
+            {
+                "featureId": 70201,
+                "effectName": "灵动",
+                "effectDesc": "速度属性提高#10~30#"
+            },
+            {
+                "featureId": 70301,
+                "effectName": "坚忍",
+                "effectDesc": "受到的主动战法伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 70401,
+                "effectName": "沉稳",
+                "effectDesc": "受到的指挥战法伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 70501,
+                "effectName": "稳固",
+                "effectDesc": "防御属性提升#10%~20%#"
+            },
+            {
+                "featureId": 70601,
+                "effectName": "强韧",
+                "effectDesc": "受到的普通攻击伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 70701,
+                "effectName": "清毅",
+                "effectDesc": "第#5~8#回合武将行动时获得洞察状态"
+            }
+        ]
+    },
+    {
+        "groupId": 8,
+        "featureInfo": [
+            {
+                "featureId": 80101,
+                "effectName": "稳固",
+                "effectDesc": "防御属性提升#10%~20%#"
+            },
+            {
+                "featureId": 80201,
+                "effectName": "机敏",
+                "effectDesc": "武将主战法发动率提高#3%~9%#"
+            },
+            {
+                "featureId": 80301,
+                "effectName": "不屈",
+                "effectDesc": "每次受到伤害后，本回合受到所有伤害降低#3%-9%#，该效果可叠加"
+            },
+            {
+                "featureId": 80401,
+                "effectName": "济世",
+                "effectDesc": "主战法每造成一次恢复效果，效果目标下一次受到伤害减少#5%~15%#，该效果可叠加"
+            },
+            {
+                "featureId": 80501,
+                "effectName": "威势",
+                "effectDesc": "受到初始统率值低于自身武将的所有伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 80601,
+                "effectName": "艮止",
+                "effectDesc": "自身无法普通攻击，谋略属性提高#10~30#"
+            },
+            {
+                "featureId": 80701,
+                "effectName": "惑言",
+                "effectDesc": "正式回合后武将主战法成功施加的前#1-4#个控制效果(混乱\\暴走\\怯战\\犹豫)增加1回合"
+            }
+        ]
+    },
+    {
+        "groupId": 9,
+        "featureInfo": [
+            {
+                "featureId": 90101,
+                "effectName": "稳固",
+                "effectDesc": "防御属性提升#10%~20%#"
+            },
+            {
+                "featureId": 90201,
+                "effectName": "机敏",
+                "effectDesc": "武将主战法发动率提高#3%~9%#"
+            },
+            {
+                "featureId": 90301,
+                "effectName": "不屈",
+                "effectDesc": "每次受到伤害后，本回合受到所有伤害降低#3%-9%#，该效果可叠加"
+            },
+            {
+                "featureId": 90401,
+                "effectName": "济世",
+                "effectDesc": "主战法每造成一次恢复效果，效果目标下一次受到伤害减少#5%~15%#，该效果可叠加"
+            },
+            {
+                "featureId": 90501,
+                "effectName": "威势",
+                "effectDesc": "受到初始统率值低于自身武将的所有伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 90601,
+                "effectName": "灵动",
+                "effectDesc": "速度属性提高#10~30#"
+            },
+            {
+                "featureId": 90701,
+                "effectName": "惑言",
+                "effectDesc": "正式回合后武将主战法成功施加的前#1-4#个控制效果(混乱\\暴走\\怯战\\犹豫)增加1回合"
+            }
+        ]
+    },
+    {
+        "groupId": 10,
+        "featureInfo": [
+            {
+                "featureId": 100101,
+                "effectName": "骁锐",
+                "effectDesc": "攻击属性提高#5%~15%#"
+            },
+            {
+                "featureId": 100201,
+                "effectName": "天资",
+                "effectDesc": "谋略属性提高#5%~15%#"
+            },
+            {
+                "featureId": 100301,
+                "effectName": "奔袭",
+                "effectDesc": "追击战法发动率提高#3%~9%#"
+            },
+            {
+                "featureId": 100401,
+                "effectName": "坚毅",
+                "effectDesc": "前#2~6#回合免疫混乱及暴走"
+            },
+            {
+                "featureId": 100501,
+                "effectName": "选锋",
+                "effectDesc": "普通攻击后，自身下一次造成策略伤害提高#10%~30%#"
+            },
+            {
+                "featureId": 100601,
+                "effectName": "蓄锐",
+                "effectDesc": "每2次普通攻击后，自身造成追击战法伤害增加#5%~15%#，可叠加"
+            }
+        ]
+    },
+    {
+        "groupId": 11,
+        "featureInfo": [
+            {
+                "featureId": 110101,
+                "effectName": "济世",
+                "effectDesc": "主战法每造成一次恢复效果，效果目标下一次受到伤害减少#5%~15%#，该效果可叠加"
+            },
+            {
+                "featureId": 110201,
+                "effectName": "坚忍",
+                "effectDesc": "受到的主动战法伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 110301,
+                "effectName": "不屈",
+                "effectDesc": "每次受到伤害后，本回合受到所有伤害降低#3%-9%#，该效果可叠加"
+            },
+            {
+                "featureId": 110401,
+                "effectName": "不懈",
+                "effectDesc": "自身每低于初始兵力15%，受到的恢复效果提升#3%~9%#"
+            },
+            {
+                "featureId": 110501,
+                "effectName": "威势",
+                "effectDesc": "受到初始统率值低于自身武将的所有伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 110601,
+                "effectName": "戒备",
+                "effectDesc": "前2回合受到的所有伤害降低#10%~30%#"
+            }
+        ]
+    },
+    {
+        "groupId": 12,
+        "featureInfo": [
+            {
+                "featureId": 120101,
+                "effectName": "商盈",
+                "effectDesc": "自身政策提供的势力税收加成额外提升#10%~30%#"
+            },
+            {
+                "featureId": 120201,
+                "effectName": "税丰",
+                "effectDesc": "每有2名商业类武将施政，自身政策提供的税收加成额外提升#3%~9%#"
+            },
+            {
+                "featureId": 120301,
+                "effectName": "富庶",
+                "effectDesc": "每有1名商业类武将施政，势力税收提升#50~150#"
+            },
+            {
+                "featureId": 120401,
+                "effectName": "采伐",
+                "effectDesc": "自身政策为势力直接提供的木材、铁矿产量加成提升#5%~15%#"
+            },
+            {
+                "featureId": 120501,
+                "effectName": "植垦",
+                "effectDesc": "自身政策为势力直接提供的石料、粮草产量加成提升#5%~15%#"
+            },
+            {
+                "featureId": 120601,
+                "effectName": "取衡",
+                "effectDesc": "每有一位农桑类武将施政，四项资源中产量最少的资源产量提升#50~150#"
+            }
+        ]
+    },
+    {
+        "groupId": 13,
+        "featureInfo": [
+            {
+                "featureId": 130101,
+                "effectName": "天资",
+                "effectDesc": "谋略属性提高#5%~15%#"
+            },
+            {
+                "featureId": 130201,
+                "effectName": "戒备",
+                "effectDesc": "前2回合受到的所有伤害降低#10%~30%#"
+            },
+            {
+                "featureId": 130301,
+                "effectName": "机敏",
+                "effectDesc": "武将主战法发动率提高#3%~9%#"
+            },
+            {
+                "featureId": 130401,
+                "effectName": "熟虑",
+                "effectDesc": "需要准备的主动武将主战法发动率提升#6%~20%#"
+            },
+            {
+                "featureId": 130501,
+                "effectName": "坚忍",
+                "effectDesc": "受到的主动战法伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 130601,
+                "effectName": "仁心",
+                "effectDesc": "造成的恢复效果提高#5%~15%#"
+            }
+        ]
+    },
+    {
+        "groupId": 14,
+        "featureInfo": [
+            {
+                "featureId": 140101,
+                "effectName": "骁锐",
+                "effectDesc": "攻击属性提高#5%~15%#"
+            },
+            {
+                "featureId": 140201,
+                "effectName": "奔袭",
+                "effectDesc": "追击战法发动率提高#3%~9%#"
+            },
+            {
+                "featureId": 140301,
+                "effectName": "蓄锐",
+                "effectDesc": "每2次普通攻击后，自身造成追击战法伤害增加#5%~15%#，可叠加"
+            },
+            {
+                "featureId": 140401,
+                "effectName": "破敌",
+                "effectDesc": "造成的攻击伤害无视目标#10%~20%#的防御属性"
+            },
+            {
+                "featureId": 140501,
+                "effectName": "无畏",
+                "effectDesc": "追击战法伤害提高#10%~30%#"
+            },
+            {
+                "featureId": 140601,
+                "effectName": "坚毅",
+                "effectDesc": "前#2~6#回合免疫混乱及暴走"
+            }
+        ]
+    },
+    {
+        "groupId": 15,
+        "featureInfo": [
+            {
+                "featureId": 150101,
+                "effectName": "骁锐",
+                "effectDesc": "攻击属性提高#5%~15%#"
+            },
+            {
+                "featureId": 150201,
+                "effectName": "坚忍",
+                "effectDesc": "受到的主动战法伤害降低#10%~20%#"
+            },
+            {
+                "featureId": 150301,
+                "effectName": "天资",
+                "effectDesc": "谋略属性提高#5%~15%#"
+            },
+            {
+                "featureId": 150401,
+                "effectName": "不懈",
+                "effectDesc": "自身每低于初始兵力15%，受到的恢复效果提升#3%~9%#"
+            },
+            {
+                "featureId": 150501,
+                "effectName": "清毅",
+                "effectDesc": "第#5~8#回合武将行动时获得洞察状态"
+            },
+            {
+                "featureId": 150601,
+                "effectName": "善战",
+                "effectDesc": "每造成一次攻击或策略伤害，自身攻击或策略伤害提高#2%#，可叠加#3~7#次"
+            }
+        ]
+    },
+    {
+        "groupId": 16,
+        "featureInfo": [
+            {
+                "featureId": 160101,
+                "effectName": "骁锐",
+                "effectDesc": "攻击属性提高#5%~15%#"
+            },
+            {
+                "featureId": 160201,
+                "effectName": "破敌",
+                "effectDesc": "造成的攻击伤害无视目标#10%~20%#的防御属性"
+            },
+            {
+                "featureId": 160301,
+                "effectName": "陷阵",
+                "effectDesc": "普通攻击伤害提高#10%~30%#"
+            },
+            {
+                "featureId": 160401,
+                "effectName": "强击",
+                "effectDesc": "前#1~5#回合普通攻击不会触发反击"
+            },
+            {
+                "featureId": 160501,
+                "effectName": "清毅",
+                "effectDesc": "第#5~8#回合武将行动时获得洞察状态"
+            },
+            {
+                "featureId": 160601,
+                "effectName": "藏锋",
+                "effectDesc": "若本回合未进行普通攻击，下回合的首次普通攻击无视目标#10%~30%#的防御属性"
+            }
+        ]
+    }
+]

@@ -1,0 +1,110 @@
+{
+  "output": "战报页.png",
+  "canvas": [
+    1080,
+    2160
+  ],
+  "seal_height": 225,
+  "seal_y": 912,
+  "buttons": [
+    "战报",
+    "统计",
+    "阵容详情"
+  ],
+  "enemy": {
+    "hp": "8961/28600",
+    "hp_ratio": 0.15,
+    "hp_side": "blue",
+    "morale": "士气高昂",
+    "cards": [
+      {
+        "hero": "h814.jpg",
+        "name": "刘徽",
+        "faction": "晋",
+        "troop": "infantry_06_s",
+        "cost": 3,
+        "stars": 4,
+        "awake": 0,
+        "bp": 0,
+        "loss": 4491,
+        "lv": 44,
+        "plus": 42475
+      },
+      {
+        "hero": "lvmeng.jpg",
+        "name": "吕蒙",
+        "faction": "吴",
+        "troop": "archer_05_s",
+        "cost": 4,
+        "stars": 4,
+        "awake": 0,
+        "bp": 270,
+        "loss": 7135,
+        "lv": 44,
+        "plus": 42475
+      },
+      {
+        "hero": "h783.jpg",
+        "name": "黄盖",
+        "faction": "吴",
+        "troop": "archer_05_s",
+        "cost": 2,
+        "stars": 4,
+        "awake": 0,
+        "bp": 2347,
+        "loss": 4776,
+        "lv": 44,
+        "plus": 42475
+      }
+    ]
+  },
+  "ally": {
+    "hp": "2617/27300",
+    "hp_ratio": 0.09,
+    "hp_side": "red",
+    "morale": "士气高昂",
+    "cards": [
+      {
+        "hero": "h683.jpg",
+        "name": "曹彰",
+        "faction": "魏",
+        "troop": "sowar_03_s",
+        "cost": 2,
+        "stars": 4,
+        "awake": 0,
+        "bp": 7565,
+        "loss": 1467,
+        "lv": 44,
+        "plus": 42475
+      },
+      {
+        "hero": "h29.jpg",
+        "name": "张春华",
+        "faction": "魏",
+        "troop": "archer_05_s",
+        "cost": 3,
+        "stars": 4,
+        "awake": 0,
+        "bp": 1396,
+        "loss": 6461,
+        "lv": 44,
+        "plus": 42475
+      },
+      {
+        "hero": "lvmeng.jpg",
+        "name": "吕蒙",
+        "faction": "吴",
+        "troop": "archer_05_s",
+        "cost": 4,
+        "stars": 4,
+        "awake": 0,
+        "bp": 0,
+        "loss": 4300,
+        "lv": 44,
+        "plus": 42475
+      }
+    ]
+  },
+  "result": "win",
+  "result_bg_y": 880
+}
