@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-游戏素材声明
-
-本仓库代码采用 MIT 协议。但以下内容版权归原权利人所有，不在授权范围内：
-
-- 《率土之滨》武将立绘、卡框、名字条、势力/兵种图标：版权归网易（NetEase）
-- 字体 FZLBJW：版权归方正（FounderType）
-- 其它从游戏客户端提取的图片素材
-
-这些素材未包含在本仓库中。使用者须自行获取，并自行承担相应法律责任。
-本项目仅供学习研究，禁止商用。

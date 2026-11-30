@@ -71,4 +71,5 @@ battle-ui/public/ui/    素材目录（空，需自备）
 
 ## 许可
 
-代码 MIT。素材不在授权范围内，详见 [LICENSE](LICENSE)。
+- **代码**：MIT（见 [LICENSE](LICENSE)）
+- **名称、文案、立绘、图标、字体、数据表**：版权归权利人，不适用 MIT（见 [NOTICE.md](NOTICE.md)）
