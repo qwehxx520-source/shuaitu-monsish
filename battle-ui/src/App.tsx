@@ -123,11 +123,25 @@ function UnitCard({ cfg, slot, team, mine, onClick }:
 export default function App() {
   const [mode, setMode] = useState<Team>('atk')
   const [ours, setOurs] = useState<UnitCfg[]>(DEFAULT_OURS)
-  const [foes, setFoes] = useState<UnitCfg[]>(DEFAULT_FOES)
+  const [foes, setFoes] = useState<UnitCfg[]>(() => {
+    // 敌方开局取「豹纹刀」队伍（存在时）
+    try {
+      const p = loadPresets().find(x => x.name.trim() === '豹纹刀')
+      if (p && p.units.length >= 3) {
+        const ordered = p.side === 'def' ? p.units : [...p.units].reverse()
+        return cloneUnits(ordered.slice(0, 3))
+      }
+    } catch { /* 忽略 */ }
+    return DEFAULT_FOES
+  })
   const [n, setN] = useState(5000)
   const [moraleAtk, setMoraleAtk] = useState(120)
   const [moraleDef, setMoraleDef] = useState(120)
   const [res, setRes] = useState<SimResult | null>(null)
+  const [iterateId, setIterateId] = useState<string>('')
+  const [activePresetId, setActivePresetId] = useState<string>(() => {
+    try { return localStorage.getItem('stzb.activePreset') || '' } catch { return '' }
+  })
   const [presets, setPresets] = useState<TeamPreset[]>(() => {
     const list = loadPresets()
     // 老版本预设名用的是武将名，迁移成「队伍N」
@@ -234,9 +248,30 @@ export default function App() {
   const applyPreset = (p: TeamPreset, side: 'atk' | 'def') => {
     const atkOrder = p.side === 'def' ? [...p.units].reverse() : p.units
     const units = side === 'def' ? [...atkOrder].reverse() : atkOrder
-    if (side === 'atk') setOurs(cloneUnits(units))
-    else setFoes(cloneUnits(units))
+    if (side === 'atk') {
+      setOurs(cloneUnits(units))
+      setActivePresetId(p.id)
+      try { localStorage.setItem('stzb.activePreset', p.id) } catch { /* 忽略 */ }
+    } else setFoes(cloneUnits(units))
     setRes(null)
+  }
+  /** 迭代页：选某一代作为家族代表（仅影响队伍展示） */
+  const setRepresentative = (p: TeamPreset, ts: number) => {
+    setPresets(prev => {
+      const next = prev.map(x => (x.id === p.id ? { ...x, repTs: ts === x.ts ? undefined : ts } : x))
+      savePresets(next); return next
+    })
+  }
+  /** 删除某一代历史 */
+  const deleteGeneration = (p: TeamPreset, ts: number) => {
+    setPresets(prev => {
+      const next = prev.map(x => {
+        if (x.id !== p.id) return x
+        const hist = (x.history ?? []).filter(h => h.ts !== ts)
+        return { ...x, history: hist, prevUnits: undefined, prevTs: undefined, repTs: x.repTs === ts ? undefined : x.repTs }
+      })
+      savePresets(next); return next
+    })
   }
   const renamePreset = (id: string, name: string) =>
     setPresets(prev => { const next = prev.map(p => (p.id === id ? { ...p, name } : p)); savePresets(next); return next })
@@ -282,9 +317,16 @@ export default function App() {
     if (editingPresetId) {
       // 修改已有队伍：覆盖原队伍内容，保留名称
       setPresets(prev => {
-        const next = prev.map(p => p.id === editingPresetId
-          ? { ...p, units: cloneUnits(units), ts: Date.now() }
-          : p)
+        const next = prev.map(p => {
+          if (p.id !== editingPresetId) return p
+          const oldHist = p.history ?? (p.prevUnits ? [{ units: p.prevUnits, ts: p.prevTs ?? p.ts }] : [])
+          return {
+            ...p,
+            prevUnits: cloneUnits(p.units), prevTs: p.ts,
+            history: [...oldHist, { units: cloneUnits(p.units), ts: p.ts }],
+            units: cloneUnits(units), ts: Date.now(),
+          }
+        })
         savePresets(next)
         return next
       })
@@ -497,7 +539,12 @@ export default function App() {
 
       {view === 'team' && (
         <TeamView
-          ours={ours} foes={foes} presets={presets}
+          ours={ours} foes={foes} presets={presets} activeId={activePresetId}
+          onSetRepresentative={setRepresentative}
+          onDeleteGeneration={deleteGeneration}
+          iterateId={iterateId}
+          onOpenIterate={id => setIterateId(id)}
+          onCloseIterate={() => setIterateId('')}
           onSavePreset={addPreset}
           onDeletePreset={deletePreset}
           onRenamePreset={renamePreset}

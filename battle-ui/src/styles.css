@@ -445,12 +445,6 @@ body {
   display: flex; flex-direction: column;
   max-width: 440px; margin: 0 auto;
 }
-@font-face {
-  font-family: 'FZLBJW';
-  src: url('/ui/fonts/fzlbjw-v2.woff2') format('woff2');
-  font-display: swap;
-}
-
 .rp-hd {
   display: flex; align-items: center;
   padding: 6px 14px 10px; border-bottom: 1px solid rgba(27,34,45,.7);
@@ -468,7 +462,7 @@ body {
 .rp-nav-sep { width: 1px; height: 10px; background: rgba(120,140,165,.35); margin: 0 6px; flex: none; }
 .rp-nav-item button {
   border: 0; background: transparent; color: #b9c6d8;
-  font-family: 'FZLBJW', serif; font-size: 12px; letter-spacing: 0;
+  font-family: 'Noto Serif SC', serif; font-size: 12px; letter-spacing: 0;
   padding: 4px 2px; min-width: 18px; min-height: 26px; line-height: 1;
 }
 .rp-nav-item button:active { color: #f0c96a; }
@@ -483,7 +477,7 @@ body {
 .rp-back::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
 .rp-back:active { transform: scale(.94); }
 .rp-title {
-  flex: 1; text-align: center; font-family: 'FZLBJW', serif;
+  flex: 1; text-align: center; font-family: 'Noto Serif SC', serif;
   font-size: 18px; color: #f2ece0; letter-spacing: 2px;
   margin-top: -2px;
 }

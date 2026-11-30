@@ -239,7 +239,7 @@ export function HeroDetail({ hero, onClose, onPickHero, unit, onSave, onChangeHe
     return info ? list.map((p, pi) => ({ id, info, p, pi })) : []
   }), [gearPresets])
   const [traitPicking, setTraitPicking] = useState(false)
-  const [chizhong, setChizhong] = useState(false)
+  const [chizhong, setChizhong] = useState(init?.traitId === 'chushi_chizhong')
   const [traitId, setTraitId] = useState<string | undefined>(init?.traitId)
   const [diliAlloc, setDiliAlloc] = useState<[number, number, number, number]>(
     (init?.traitAlloc ? [...init.traitAlloc] : [0, 0, 0, 0]) as [number, number, number, number],
@@ -315,7 +315,7 @@ export function HeroDetail({ hero, onClose, onPickHero, unit, onSave, onChangeHe
       learned = [arr[0] ?? null, arr[1] ?? null]
     } catch { /* 忽略 */ }
     onSave?.({
-      heroId: hero.id, level, red, points, skills, traitId,
+      heroId: hero.id, level, red, points, skills, traitId: chizhong ? 'chushi_chizhong' : traitId,
       traitAlloc: traitId === 'dili' ? diliAlloc : undefined,
       traitOption, traitValue,
       troop: troopName !== baseTroopName ? troopName : undefined,

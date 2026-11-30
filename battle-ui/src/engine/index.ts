@@ -1,4 +1,5 @@
 import { troopByName, TROOP_RANGE_DELTA } from '../troops'
+import { chizhongBonus } from '../traitGrowth'
 import { HEROES, calcTroops, isFemaleHero, type UnitCfg } from '../data'
 import { ENGINE_SKILLS } from './skilldata'
 
@@ -60,9 +61,10 @@ function build(cfgs: UnitCfg[], side: 'atk' | 'def', morale = 100, role: 'atk' |
     // 精进：指定属性 = 基础值 × 5%
     const JIN = ['atk', 'def', 'strategy', 'speed']
     const jingjinIdx = cfg.traitId === 'jingjin' ? JIN.indexOf(cfg.traitOption ?? '') : -1
+    const coreVal = (i: number) => Math.round(baseArr[i] + growthArr[i] * t + (cfg.points[i] ?? 0))
     const val = (i: number) => {
       // 基础属性 = 1级属性 + 成长 ×(等级-1) + 自由点（砥砺为额外加成，不计入基础值）
-      const basic = h.base[i] + h.growth[i] * t + (cfg.points[i] ?? 0)
+      const basic = baseArr[i] + growthArr[i] * t + (cfg.points[i] ?? 0)
       let v = Math.round(basic + (extra[i] ?? 0))
       // 精进固定 5%，基础属性（等级/加点）变化后随之重算
       if (i === jingjinIdx) v += Math.round(basic * 0.05)
@@ -83,6 +85,10 @@ function build(cfgs: UnitCfg[], side: 'atk' | 'def', morale = 100, role: 'atk' |
     }
     // 纵横：阵营改为指定阵营，参与阵营加成统计
     const faction = cfg.traitId === 'zongheng' && cfg.traitOption ? cfg.traitOption : h.faction
+    // 出师·持重：基础与成长属性提升（按武将+主战法查表）
+    const cz = cfg.traitId === 'chushi_chizhong' ? chizhongBonus(h.name, h.main) : undefined
+    const baseArr = [0, 1, 2, 3].map(i => h.base[i] + (cz && i < 3 ? cz.base[i] : 0))
+    const growthArr = [0, 1, 2, 3].map(i => h.growth[i] + (cz && i < 3 ? cz.growth[i] : 0))
     // 兵种转换：已转换则用新兵种的兵系与攻击距离修正
     const picked = cfg.troop ? troopByName(cfg.troop) : undefined
     const rangeDelta = 0
@@ -107,7 +113,7 @@ function build(cfgs: UnitCfg[], side: 'atk' | 'def', morale = 100, role: 'atk' |
       push('铁意', `【${h.name}】【铁意】使【${h.name}】受到攻击伤害降低6%`)
       push('铁意', `【${h.name}】【铁意】使【${h.name}】受到策略攻击伤害降低6%`)
     }
-    if (has('守备')) push('守备', `【${h.name}】【守备】使【${h.name}】受到的所有伤害降低6%`)
+    if (has('守备')) push('守备', `【${h.name}】【守备】使【${h.name}】受到的所有伤害降低6%${role === 'def' ? '，作为防守方额外降低10%' : ''}`)
     if (has('披甲')) push('披甲', `【${h.name}】【披甲】使【${h.name}】受到的主动战法伤害降低12%`)
     if (has('长柄')) push('长柄', `【${h.name}】【长柄】使【${h.name}】造成所有伤害提高8%`)
     if (has('列阵')) push('列阵', `【${h.name}】【列阵】使【${h.name}】主动战法伤害提高10%`)
@@ -138,6 +144,8 @@ function build(cfgs: UnitCfg[], side: 'atk' | 'def', morale = 100, role: 'atk' |
     if (has('散射')) push('散射', `【${h.name}】【散射】使【${h.name}】首次普通攻击同时攻击附近敌军（伤害率40%）`)
     if (has('挫锐')) push('挫锐', `【${h.name}】【挫锐】使【${h.name}】对兵力最高敌军造成的所有伤害提高18%`)
     if (has('疾射')) push('疾射', `【${h.name}】【疾射】使【${h.name}】首回合普通攻击后对目标附近敌军造成伤害（伤害率50%）`)
+    if (has('固守')) push('固守', `【${h.name}】【固守】使【${h.name}】在建筑领地且为防守方时受到的所有伤害降低15%`)
+    if (has('金戈')) push('金戈', `【${h.name}】【金戈】使【${h.name}】作为进攻方时前4回合每回合首次攻击伤害提高25%`)
     if (has('点燃')) push('点燃', `【${h.name}】【点燃】使【${h.name}】普通攻击后额外触发1次目标身上的燃烧效果`)
     if (has('兴仁')) push('兴仁', `【${h.name}】【兴仁】使【${h.name}】受到恢复效果后，下回合受到伤害降低6%，可叠加3层`)
     if (has('绝援')) push('绝援', `【${h.name}】【绝援】使【${h.name}】普通攻击后有20%几率令目标无法恢复兵力，持续1回合`)
@@ -172,11 +180,13 @@ function build(cfgs: UnitCfg[], side: 'atk' | 'def', morale = 100, role: 'atk' |
       def: val(1),
       strategy: val(2),
       speed: val(3),
+      core: { atk: coreVal(0), def: coreVal(1), strategy: coreVal(2), speed: coreVal(3) },
       range: Math.max(1, h.range + rangeTraitDelta),
       faction,
       troop: picked?.family ?? h.troop ?? '',
       troopName: picked?.name ?? ({ infantry: '步兵', cavalry: '骑兵', archer: '弓兵' } as Record<string, string>)[h.troop ?? ''] ?? '',
       troopTraits: traitNames,
+      role,
       terrain,
       traitLog,
       skills: cfg.skills.map(id => engineSkill(id)).filter((s): s is NonNullable<typeof s> => !!s),

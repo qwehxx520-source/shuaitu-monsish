@@ -8,7 +8,7 @@
   padding: 12px 14px; border-bottom: 1px solid rgba(26,35,46,.55);
 }
 .tv-title {
-  flex: 1; text-align: center; font-family: 'FZLBJW', serif;
+  flex: 1; text-align: center; font-family: 'Noto Serif SC', serif;
   font-size: 17px; color: #e2e9f2; letter-spacing: 2px;
 }
 .tv-config {
@@ -128,7 +128,7 @@
 .tv-cfgpanel { padding: 16px 14px 40px; }
 .tv-cfghd { display: flex; align-items: center; margin-bottom: 14px; }
 .tv-cfghd span {
-  flex: 1; text-align: center; font-family: 'FZLBJW', serif;
+  flex: 1; text-align: center; font-family: 'Noto Serif SC', serif;
   font-size: 18px; color: #e2e9f2; letter-spacing: 3px;
 }
 .tv-cfghd button { background: none; border: 0; color: #c1504a; font-size: 24px; line-height: 1; }
@@ -284,3 +284,127 @@
 
 /* 修改按钮 */
 .tv-edit { color: #c9a25e; }
+
+/* 长按展开：修改 / 迭代 */
+.tv-team.expanded { box-shadow: 0 0 0 1px #6b5526 inset; }
+.tv-iter { color: #9fd0f5; }
+.tv-iter:disabled { opacity: .4; }
+.tv-hint { font-size: 10px; color: #6f7f90; margin-top: 4px; }
+
+/* 迭代弹层（居中） */
+.tv-mask {
+  position: fixed; inset: 0; z-index: 60; display: flex;
+  align-items: center; justify-content: center;
+  background: rgba(4,6,9,.72); padding: 24px;
+}
+.tv-dialog {
+  width: 100%; max-width: 320px; background: #101821;
+  border: 1px solid #2b3a4a; border-radius: 14px; padding: 16px;
+}
+.tv-dlg-h { font-size: 14px; color: #e8c98a; text-align: center; }
+.tv-dlg-sub { font-size: 12px; color: #93a5b8; text-align: center; margin-top: 4px; }
+.tv-dlg-list { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 4px; }
+.tv-dlg-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; background: #16202b; border: 1px solid #26333f; border-radius: 8px;
+}
+.tv-dlg-pos { font-size: 12px; color: #9fb0c4; width: 32px; }
+.tv-dlg-name { font-size: 13px; color: #e6eef7; flex: 1; }
+.tv-dlg-meta { font-size: 11px; color: #7f8fa2; }
+.tv-dlg-foot { display: flex; justify-content: center; margin-top: 12px; }
+.tv-dlg-foot button {
+  padding: 7px 26px; border-radius: 8px; font-size: 13px;
+  border: 1px solid #2b3a4a; background: #16202b; color: #cbd6e2;
+}
+
+/* 长按后：修改 / 迭代 放第二行 */
+.tv-teamfoot.second { margin-top: 6px; border-top: 1px dashed #26333f; padding-top: 6px; justify-content: center; gap: 26px; }
+
+/* 迭代对比：两张卡相邻 + 箭头 */
+.tv-cmp { display: flex; align-items: flex-start; justify-content: center; gap: 2px; margin: 12px 0 4px; }
+.tv-cmpwrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tv-cmptag { font-size: 11px; color: #9fb0c4; text-align: center; margin-bottom: 4px; }
+.tv-team.tv-static { width: 208px; margin: 0; padding: 8px; }
+.tv-team.tv-static .tv-avas { gap: 4px; }
+.tv-cmparrow { flex: none; color: #c9a25e; font-size: 18px; padding: 0 4px; }
+
+.tv-dialog.wide { max-width: min(92vw, 560px); }
+
+/* 迭代：全屏页，两卡竖直居中 */
+.tv-iterpage {
+  position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column;
+  background: #0b0f14 url('/ui/bg/hero-bg.png') center/cover no-repeat;
+}
+.tv-itercount { font-size: 12px; color: #8fa1b5; }
+.tv-iterbody {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2px; padding: 12px 16px 40px;
+}
+.tv-iterbody .tv-team.tv-static { width: 190px; }
+
+/* 迭代页底部三个操作 */
+.tv-iterfoot {
+  display: flex; justify-content: center; gap: 20px;
+  padding: 8px 0 2px;
+}
+.tv-iterfoot button {
+  background: none; border: 0; font-size: 14px; padding: 6px 4px;
+}
+
+/* 选中态：高亮描边 */
+.tv-team.selected {
+  border-color: #c9a25e;
+  box-shadow: inset 0 0 0 2px rgba(201, 162, 94, .55), 0 0 14px rgba(201, 162, 94, .18);
+}
+.tv-team { position: relative; cursor: pointer; }
+.tv-activebadge {
+  position: absolute; right: 10px; top: 8px;
+  font-size: 11px; color: #f0d9a8; background: #221c12;
+  border: 1px solid #5b4620; border-radius: 10px; padding: 1px 8px;
+}
+
+/* 长按菜单 */
+.tv-menu {
+  width: 100%; background: #121922; border-radius: 16px 16px 0 0;
+  padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+}
+.tv-menu button {
+  display: block; width: 100%; margin-top: 8px; padding: 13px;
+  font-size: 15px; color: #dbe4ee; background: #17212c;
+  border: 1px solid #24313f; border-radius: 10px;
+}
+.tv-menu button.danger { color: #e0706a; }
+.tv-menu button:disabled { color: #5c6a79; }
+
+.tv-repbadge {
+  font-style: normal; font-size: 10px; color: #f0d9a8;
+  background: #221c12; border: 1px solid #5b4620; border-radius: 8px;
+  padding: 0 6px; margin-left: 6px;
+}
+
+/* 长按浮动菜单（贴近系统样式） */
+.ctx-backdrop { position: fixed; inset: 0; z-index: 70; background: transparent; }
+.ctx-menu {
+  position: fixed; z-index: 71; padding: 6px;
+  background: #2a2a2a; border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06) inset;
+}
+.ctx-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 10px 14px; border: 0; background: transparent;
+  color: #ececec; font-size: 15px; border-radius: 10px; text-align: left;
+}
+.ctx-item:active { background: #3a3a3a; }
+.ctx-item.danger { color: #ff6b6b; }
+.ctx-item:disabled { color: #6b6b6b; }
+.ctx-ico { width: 20px; text-align: center; font-size: 15px; }
+
+/* 迭代页取景框：可拖动 + 双指缩放 */
+.iter-vp {
+  position: relative; flex: 1; overflow: hidden;
+  touch-action: none; cursor: grab;
+  border-top: 1px solid rgba(255,255,255,.18);
+}
+.iter-vp:active { cursor: grabbing; }
+.iter-canvas { transform-origin: 0 0; will-change: transform; }

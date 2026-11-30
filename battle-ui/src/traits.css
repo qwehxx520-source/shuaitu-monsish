@@ -1,9 +1,3 @@
-@font-face {
-  font-family: 'FZLBJW-Trait';
-  src: url('/ui/fonts/fzlbjw-traits.woff2') format('woff2');
-  font-display: swap;
-}
-
 .tb, .tb * { box-sizing: border-box; }
 .tb { min-height: 100%; background: #0f1319; color: #d5dde7; padding-bottom: 30px; }
 .tb-hd {
@@ -22,7 +16,7 @@
 .tb-card img { width: calc(100% - 26px); display: block; border-radius: 5px; }
 .tb-vlabel {
   writing-mode: vertical-rl; text-orientation: upright;
-  font-family: 'FZLBJW-Trait', 'FZLBJW', serif;
+  font-family: 'Noto Serif SC', serif;
   font-size: 14px; line-height: 1.1; letter-spacing: 0.5px;
   color: #d9c08a; flex: 0 0 auto;
 }

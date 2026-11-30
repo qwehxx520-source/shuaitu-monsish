@@ -8,6 +8,13 @@ export interface TeamPreset {
   /** 存的是哪一侧：atk 顺序=大营/中军/前锋，def 顺序=前锋/中军/大营 */
   side?: 'atk' | 'def'
   ts: number
+  /** 被「修改」覆盖前的旧阵容（保留最近一次，兼容旧数据） */
+  prevUnits?: UnitCfg[]
+  prevTs?: number
+  /** 全部历史版本，旧 → 新 */
+  history?: { units: UnitCfg[]; ts: number }[]
+  /** 家族代表：选中的那一代的 ts（不填 = 当前阵容） */
+  repTs?: number
 }
 
 const KEY = 'stzb.team.presets.v1'

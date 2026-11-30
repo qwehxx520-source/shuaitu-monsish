@@ -109,6 +109,21 @@ export const SKILL_PATCHES: Record<string, SkillPatch> = {
   xuefen_duanbing: { timingShift: 'turn' },
   duanshou_henu: { timingShift: 'turn' },
 
+  // 敛众定气：数据漏了「50% 几率免疫围困 2 回合」
+  lianzhong_dingqi: {
+    extra: [{ kind: 'inflict_status', chance: 0.5, status: { type: 'siege_immune', duration: 2 } }],
+  },
+
+  // 胜负先征：每回合自身行动时（不是回合开始）
+  shengfu_xianzheng: {
+    timingShift: 'turn',
+  },
+
+  // 逆谋：数据只写了减伤，漏了「造成攻击伤害时恢复伤害值 50%」
+  nimou: {
+    healOnDamage: { healRate: 50, selfOnly: true },
+  },
+
   // 血溅黄砂：数据只写了增伤，漏了「使自身犹豫」
   xuejian_huangsha: {
     // 自残式犹豫：无法发动主动战法，且不可被移除
@@ -141,9 +156,6 @@ export const SKILL_PATCHES: Record<string, SkillPatch> = {
   // 裸衣鏖战：数据缺「攻击 -15% 永久」，补在攻击最高的敌军身上；触发时机为「行动时」
   luoyi_aozhan: {
     timingShift: 'turn',
-    extra: [
-      { kind: 'inflict_status', targetPick: 'highest_attack_enemy', status: { type: 'attack_buff', amount: -15, duration: 999 } },
-    ],
   },
 
   // 舍身卫主：前 3 回合由携带者承担敌军对友军的攻击伤害
@@ -222,11 +234,11 @@ export const SKILL_PATCHES: Record<string, SkillPatch> = {
     },
   },
 
-  // 枭雄：准备回合挂犹豫；之后每回合行动开始时 90% 获得洞察
+  // 枭雄：准备回合挂「自残式犹豫」；之后每回合行动开始时 90% 获得洞察
   xiaoxiong: {
     suppressRoundStart: true,
     output: [
-      { kind: 'inflict_status', target: 'self', status: { type: 'hesitation', duration: 4 } },
+      { kind: 'inflict_status', target: 'self', status: { type: 'self_hesitation', duration: 4 } },
     ],
     onTurnStart: {
       rate: 0.9,

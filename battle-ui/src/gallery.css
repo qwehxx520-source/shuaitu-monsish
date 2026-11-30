@@ -1,9 +1,3 @@
-@font-face {
-  font-family: 'FZLBJW';
-  src: url('/ui/fonts/fzlbjw-v2.woff2') format('woff2');
-  font-display: swap;
-}
-
 .gl, .gl * { box-sizing: border-box; }
 .gl {
   position: fixed; inset: 0; z-index: 80;
@@ -57,7 +51,7 @@
 .gl-name {
   position: absolute; left: 2.07cqw; top: 28.1cqw; width: 17.36cqw;
   display: flex; flex-direction: column; align-items: center;
-  font-family: 'FZLBJW', 'Noto Serif SC', serif;
+  font-family: 'Noto Serif SC', serif;
   font-size: 12.4cqw; line-height: 23.1cqw;
   color: #f6f1e6; pointer-events: none;
   text-shadow: 0 0 1px #000, 1px 0 0 #2b1f16, -1px 0 0 #2b1f16, 0 1px 0 #2b1f16, 0 -1px 0 #2b1f16;
@@ -96,7 +90,7 @@
 .gl-detail > * { flex-shrink: 0; }
 .gl-dhead { display: flex; gap: 12px; }
 .gl-dhead > img { width: 86px; height: 120px; object-fit: cover; border-radius: 8px; }
-.gl-dname { font-family: 'FZLBJW', serif; font-size: 19px; color: #eef2f7; }
+.gl-dname { font-family: 'Noto Serif SC', serif; font-size: 19px; color: #eef2f7; }
 .gl-dmeta { font-size: 12px; color: #8c9aab; margin-top: 4px; }
 .gl-dmain { display: flex; align-items: center; margin-top: 8px; }
 .gl-dmain .gl-kindsym { width: 22px; height: 22px; object-fit: contain; }
@@ -112,7 +106,7 @@
 .gd-tabs { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 12px 0 4px; }
 .gd-tabs button {
   padding: 4px 2px; font-size: 15px; color: #7f8d9d; background: none; border: 0;
-  font-family: 'FZLBJW', serif; letter-spacing: 1px;
+  font-family: 'Noto Serif SC', serif; letter-spacing: 1px;
 }
 .gd-tabs button.on { color: #f0e6d2; }
 .gd-tabsep { width: 1px; height: 15px; background: #3a4654; }

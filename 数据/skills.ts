@@ -7543,6 +7543,7 @@ export const SKILL_REGISTRY: Record<string, Skill> = {
       {
         kind: 'inflict_status',
         lockedSide: 'enemy',
+        oneOfStatus: true,
         status: [
           { type: 'hesitation', duration: 1 },
           { type: 'confusion', duration: 1 },
