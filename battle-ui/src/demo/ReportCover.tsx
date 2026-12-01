@@ -11,6 +11,7 @@ export interface CardVM {
   troopIcon?: string
   cost: number
   range: number
+  variant?: string
   stars: number
   awake: number
   bp: number
@@ -57,6 +58,9 @@ function Card({ c, side }: { c: CardVM; side: 'ally' | 'enemy' }) {
         className={'rc-art' + (c.bp <= 0 ? ' dead' : '')} src={sources[idx]} alt=""
         onError={() => setIdx(i => Math.min(i + 1, sources.length - 1))}
       />
+      {c.variant && (
+        <img className="rc-variant" src={`/ui/mark/badge_${c.variant.toLowerCase()}.png`} alt={c.variant} />
+      )}
       {/* 名字条 */}
       <div className="rc-namebar">
         <img className="rc-badge" src={`/ui/badges/${FACTION_ICON[c.faction] ?? '群'}.png`} alt="" />

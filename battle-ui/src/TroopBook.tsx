@@ -11,7 +11,7 @@ const TABS: { key: 'all' | TroopFamily; label: string }[] = [
   { key: 'archer', label: '弓兵系' },
 ]
 
-export default function TroopBook({ onClose }: { onClose: () => void }) {
+export default function TroopBook({ onClose, embedded }: { onClose?: () => void; embedded?: boolean }) {
   const [tab, setTab] = useState<'all' | TroopFamily>('all')
   const [q, setQ] = useState('')
   const [sel, setSel] = useState<Troop | null>(null)
@@ -25,11 +25,13 @@ export default function TroopBook({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="tb">
-      <header className="tb-hd">
-        <BackButton onClick={onClose} />
-        <span className="tb-title">兵种图鉴</span>
-        <span className="tb-count">{list.length} / {TROOPS.length}</span>
-      </header>
+      {!embedded && (
+        <header className="tb-hd">
+          <BackButton onClick={() => onClose?.()} />
+          <span className="tb-title">兵种图鉴</span>
+          <span className="tb-count">{list.length} / {TROOPS.length}</span>
+        </header>
+      )}
 
       <div className="tb-tabs">
         {TABS.map(t => (

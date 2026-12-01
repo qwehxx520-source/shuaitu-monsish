@@ -26,6 +26,8 @@ export interface SimResult {
   result: 'win' | 'lose' | 'draw'
   /** 样例对局的统计：普攻次数/伤害、各战法释放次数/伤害/治疗、跨武将伤害 */
   stats: import('./battle').BattleStats
+  /** 样例战报的结构化事件（用于导出/换格式） */
+  events: import('./events').BattleEvent[]
   /** 本次运行实际使用的阵容（快照，便于核对战报是否过期） */
   lineup: { side: 'atk' | 'def'; name: string; skills: string[] }[]
   final: { name: string; side: 'atk' | 'def'; pos: number; hp: number; maxHp: number; alive: boolean; morale: number; wounded: number }[]
@@ -269,6 +271,7 @@ export async function simulate(
   ]
 
   return {
+    events: sample.events,
     lineup,
     n, winRate, ci, draws: draw, ms: performance.now() - t0,
     log: sample.log, groups: sample.groups, sides: nameOf, rounds, final: sample.final, seed: base, stats: sample.stats,

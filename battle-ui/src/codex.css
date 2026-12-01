@@ -1,0 +1,29 @@
+.cx, .cx * { box-sizing: border-box; }
+.cx {
+  position: fixed; inset: 0; z-index: 95;
+  display: flex; flex-direction: column; overflow: hidden;
+  color: #d5dde7; background: #0b0f14 url('/ui/bg/skill-bg.png') center/cover no-repeat;
+}
+
+.cx-hd {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-bottom: 1px solid rgba(26,35,46,.55);
+}
+.cx-title { font-size: 17px; letter-spacing: 2px; }
+.cx-sp { margin-left: auto; min-width: 32px; }
+
+.cx-tabs {
+  flex: 0 0 auto; display: flex; gap: 8px; padding: 10px 14px;
+  border-bottom: 1px solid rgba(26,35,46,.55);
+}
+.cx-tabs button {
+  flex: 1; padding: 8px 0; font-size: 13px; font-family: inherit;
+  color: #93a3b5; background: #131b24; border: 1px solid #223040; border-radius: 10px;
+}
+.cx-tabs button.on { color: #f0d9a8; border-color: #8f7440; background: #221c12; }
+
+.cx-body { flex: 1; min-height: 0; overflow: auto; }
+/* 子图鉴在合并页里不再各自铺满屏幕 */
+.cx-body .sb, .cx-body .tb { position: static; inset: auto; z-index: auto; }
+.cx-body .sb, .cx-body .tb, .cx-body .tr { background: transparent; min-height: 0; }
+.cx-body .tr { position: static; }

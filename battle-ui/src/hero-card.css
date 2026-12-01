@@ -1,0 +1,111 @@
+/* 270×160 小横卡（主界面阵容） */
+.hx-cols { display: flex; align-items: stretch; gap: 6px; }
+.hx-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+.hx {
+  display: block; width: 100%; padding: 0; border: 0; background: none;
+  text-align: left; color: inherit; font: inherit; cursor: pointer;
+}
+.hx-pos {
+  display: block; font-size: 9px; line-height: 1.2; color: #6c7b8c;
+  margin: 0 0 3px 2px; letter-spacing: .5px;
+}
+.hx.mine .hx-pos { color: #b9a273; }
+
+.hx-card {
+  position: relative; display: block; width: 100%; aspect-ratio: 270 / 160;
+  container-type: inline-size; overflow: hidden; border-radius: 5px;
+  background: #0b0f14;
+}
+.hx.mine .hx-card { box-shadow: 0 0 0 1px rgba(240, 201, 106, .35), 0 4px 14px -8px #000; }
+
+.hx-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 18%; }
+.hx-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .22) 0%, rgba(0, 0, 0, 0) 30%, rgba(4, 5, 6, .45) 72%, rgba(4, 5, 6, .88) 100%),
+    radial-gradient(120% 90% at 70% 30%, rgba(255, 220, 170, .07), rgba(0, 0, 0, 0) 60%);
+}
+.hx-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.hx-strip {
+  position: absolute; left: 1.48%; top: 2.5%; width: 10.37%; height: 95%;
+  overflow: hidden; border-right: 1px solid rgba(150, 128, 82, .45);
+}
+.hx-strip img { display: block; width: 100%; height: 100%; }
+
+.hx-name {
+  position: absolute; left: 1.48%; top: 2.5%; width: 10.37%; height: 95%;
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 5.2cqw; box-sizing: border-box;
+  font-family: 'FZLBJW', 'Noto Serif SC', serif;
+  color: #e4ded0;
+  text-shadow: 0 0 1px #000, 1px 0 0 #140f0a, -1px 0 0 #140f0a, 0 1px 0 #140f0a, 0 -1px 0 #140f0a;
+  pointer-events: none;
+}
+.hx-name i { font-style: normal; display: block; }
+
+.hx-stars { position: absolute; right: 2.6%; top: 8.1%; display: flex; gap: .18cqw; }
+.hx-stars img { width: 5.93cqw; height: 5.93cqw; display: block; }
+
+.hx-lv {
+  position: absolute; left: 13.33%; bottom: 3.1%;
+  font-family: 'DejaVu Serif', 'Noto Serif', serif; font-size: 7.04cqw; line-height: 1;
+  color: #efeae0; white-space: nowrap;
+  text-shadow: 1px 1px 0 #0a0806, -1px 0 0 #0a0806, 0 -1px 0 #0a0806;
+}
+.hx-cost {
+  position: absolute; left: 58.1%; bottom: 3.1%; display: flex; align-items: center; gap: .4cqw;
+}
+.hx-cost img { width: 11.48cqw; height: auto; display: block; }
+.hx-cost b {
+  font-family: 'DejaVu Serif', 'Noto Serif', serif; font-weight: 400;
+  font-size: 7.04cqw; line-height: 1; color: #f0ece2;
+  text-shadow: 1px 1px 0 #0a0806, -1px 0 0 #0a0806, 0 -1px 0 #0a0806;
+}
+
+.hx-troop { position: absolute; left: 82.2%; top: 75%; width: 11.85cqw; height: 11.85cqw; }
+.hx-dia { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hx-sym {
+  position: absolute; left: 50%; top: 50%; width: 21cqw; height: auto;
+  transform: translate(-50%, -50%); object-fit: contain;
+}
+.hx-troop b {
+  position: absolute; right: -22%; bottom: 2%;
+  font-family: 'DejaVu Serif', 'Noto Serif', serif; font-weight: 400;
+  font-size: 6.3cqw; line-height: 1; color: #f0ece2;
+  text-shadow: 1px 1px 0 #0a0806, -1px 0 0 #0a0806, 0 -1px 0 #0a0806;
+}
+
+/* 空位：只有「无」图和外框，点了进选将 */
+.hx.hx-none { cursor: pointer; }
+.hx.hx-none .hx-card { opacity: .96; }
+.hx-art-none { object-position: 50% 12%; }
+
+/* 长按拖拽换位 */
+.hx-slot { position: relative; }
+.hx-slot.drag-src { opacity: .38; }
+.hx-slot.drop-on .hx-card {
+  box-shadow: 0 0 0 2px rgba(240, 201, 106, .95), 0 0 16px rgba(240, 201, 106, .45);
+}
+.hx-slot.drop-on .hx-card::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: rgba(240, 201, 106, .12);
+}
+.hx-slot.drop-bad .hx-card { opacity: .5; }
+body.hero-dragging { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+.hx-ghost {
+  position: fixed; z-index: 999; width: 126px; transform: translate(-50%, -50%);
+  pointer-events: none; opacity: .92;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .7));
+}
+.hx-ghost img {
+  width: 100%; aspect-ratio: 270 / 160; object-fit: cover; object-position: 70% 18%;
+  border-radius: 6px; border: 1px solid rgba(240, 201, 106, .8);
+}
+.hx-ghost b {
+  display: block; margin-top: 2px; text-align: center; font-size: 11px; font-weight: 500;
+  color: #f2e7cf; text-shadow: 0 1px 3px #000;
+}
+.hx-ghost.bad { opacity: .5; }
+.hx-ghost.bad img { border-color: rgba(200, 90, 84, .9); }

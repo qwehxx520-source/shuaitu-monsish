@@ -1,3 +1,9 @@
+@font-face {
+  font-family: 'FZLBJW';
+  src: url('/ui/fonts/fzlbjw-v2.woff2') format('woff2');
+  font-display: swap;
+}
+
 .gl, .gl * { box-sizing: border-box; }
 .gl {
   position: fixed; inset: 0; z-index: 80;
@@ -51,7 +57,7 @@
 .gl-name {
   position: absolute; left: 2.07cqw; top: 28.1cqw; width: 17.36cqw;
   display: flex; flex-direction: column; align-items: center;
-  font-family: 'Noto Serif SC', serif;
+  font-family: 'FZLBJW', 'Noto Serif SC', serif;
   font-size: 12.4cqw; line-height: 23.1cqw;
   color: #f6f1e6; pointer-events: none;
   text-shadow: 0 0 1px #000, 1px 0 0 #2b1f16, -1px 0 0 #2b1f16, 0 1px 0 #2b1f16, 0 -1px 0 #2b1f16;
@@ -90,7 +96,7 @@
 .gl-detail > * { flex-shrink: 0; }
 .gl-dhead { display: flex; gap: 12px; }
 .gl-dhead > img { width: 86px; height: 120px; object-fit: cover; border-radius: 8px; }
-.gl-dname { font-family: 'Noto Serif SC', serif; font-size: 19px; color: #eef2f7; }
+.gl-dname { font-family: 'FZLBJW', serif; font-size: 19px; color: #eef2f7; }
 .gl-dmeta { font-size: 12px; color: #8c9aab; margin-top: 4px; }
 .gl-dmain { display: flex; align-items: center; margin-top: 8px; }
 .gl-dmain .gl-kindsym { width: 22px; height: 22px; object-fit: contain; }
@@ -106,7 +112,7 @@
 .gd-tabs { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 12px 0 4px; }
 .gd-tabs button {
   padding: 4px 2px; font-size: 15px; color: #7f8d9d; background: none; border: 0;
-  font-family: 'Noto Serif SC', serif; letter-spacing: 1px;
+  font-family: 'FZLBJW', serif; letter-spacing: 1px;
 }
 .gd-tabs button.on { color: #f0e6d2; }
 .gd-tabsep { width: 1px; height: 15px; background: #3a4654; }
@@ -228,33 +234,33 @@
   width: 100%; max-width: 520px; height: 100%; overflow: auto;
   background: #0f1319; display: flex; flex-direction: column;
 }
-.gd-traitpanel .tb { flex: 1; }
+.gd-traitpanel .tr { flex: 1; }
 .gd-traitclear {
   position: sticky; bottom: 0; margin: 0 12px 16px; padding: 10px;
   border-radius: 10px; border: 1px solid #2b3a4a; background: #182230; color: #cbd6e2; font-size: 13px;
 }
-.tb-card.pick { position: relative; }
-.tb-card.pick::after {
+.tr-card.pick { position: relative; }
+.tr-card.pick::after {
   content: '选择'; position: absolute; right: 6px; top: 6px;
   font-size: 10px; padding: 1px 6px; border-radius: 8px;
   background: #221c12cc; color: #f0d9a8; border: 1px solid #5b4620;
 }
 
 /* 特性详情窗：叉号 / 应用 / 卸下 */
-.tb-sheet { position: relative; }
-.tb-x {
+.tr-sheet { position: relative; }
+.tr-x {
   position: absolute; right: 10px; top: 6px;
   width: 30px; height: 30px; border: 0; background: transparent;
   color: #93a3b5; font-size: 20px; line-height: 1;
 }
-.tb-acts { display: flex; gap: 10px; margin-top: 16px; }
-.tb-acts button { flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; }
-.tb-apply { border: 1px solid #8f7440; background: #221c12; color: #f0d9a8; }
-.tb-apply:disabled { border-color: #2b3a4a; background: #182230; color: #5c6a79; }
-.tb-remove { border: 1px solid #2b3a4a; background: #182230; color: #cbd6e2; }
-.tb-remove:disabled { color: #5c6a79; }
+.tr-acts { display: flex; gap: 10px; margin-top: 16px; }
+.tr-acts button { flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; }
+.tr-apply { border: 1px solid #8f7440; background: #221c12; color: #f0d9a8; }
+.tr-apply:disabled { border-color: #2b3a4a; background: #182230; color: #5c6a79; }
+.tr-remove { border: 1px solid #2b3a4a; background: #182230; color: #cbd6e2; }
+.tr-remove:disabled { color: #5c6a79; }
 .gd-traitname { font-size: 12px; color: #c9a86a; margin-left: 6px; }
-.tb-card.on { outline: 2px solid #8f7440; outline-offset: -2px; border-radius: 6px; }
+.tr-card.on { outline: 2px solid #8f7440; outline-offset: -2px; border-radius: 6px; }
 
 /* 详情页编辑模式：换人 / 保存 / 属性点分配 */
 .gd-editbar {
@@ -344,3 +350,6 @@
 .gd-tpmain span { font-size: 11px; color: #8fa1b5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gd-tpsum { flex: none; display: flex; flex-direction: column; gap: 2px; text-align: right; font-size: 10px; color: #8b9aab; max-width: 120px; }
 .gd-tpclear { width: 100%; margin-top: 12px; padding: 9px; border-radius: 8px; border: 1px solid #5a3030; background: #221416; color: #d08880; font-size: 13px; }
+
+/* 武将详情：宝物小卡 */
+.gd-slot.grant.has { padding: 0; width: 64px; display: block; }

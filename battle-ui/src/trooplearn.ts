@@ -1,4 +1,4 @@
-/** 武将可学兵种（自动生成，勿手改）
+/** 武将可学兵种（自动生成，勿手改；来源见 文档/武将可学兵种.md）
  *  base = 基础兵种；learn = 可转的两个二级兵种；codes = 官方 hero_type_availible
  *  src: table=旧项目已核对的 161 将，official=官方表按 id 补，inferred=同名卡推断
  */

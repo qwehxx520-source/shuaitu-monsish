@@ -13,7 +13,7 @@ const treasureText = (u: UnitCfg) => {
 }
 const heroNames = (units: UnitCfg[]) => units.map(u => heroName(u.heroId))
 
-type MenuItem = { label: string; icon?: 'trash' | 'iter' | 'cancel'; danger?: boolean; disabled?: boolean; onPick: () => void }
+type MenuItem = { label: string; icon?: 'trash' | 'iter' | 'edit' | 'cancel'; danger?: boolean; disabled?: boolean; onPick: () => void }
 
 function ContextMenu({ x, y, items, onClose }: { x: number; y: number; items: MenuItem[]; onClose: () => void }) {
   const W = 168, H = items.length * 44 + 12
@@ -26,7 +26,7 @@ function ContextMenu({ x, y, items, onClose }: { x: number; y: number; items: Me
         {items.map((it, i) => (
           <button key={i} className={'ctx-item' + (it.danger ? ' danger' : '')} disabled={it.disabled}
             onClick={() => { if (!it.disabled) { it.onPick(); onClose() } }}>
-            <span className="ctx-ico">{it.icon === 'trash' ? '🗑' : it.icon === 'iter' ? '↻' : '×'}</span>
+            <span className="ctx-ico">{it.icon === 'trash' ? '🗑' : it.icon === 'iter' ? '↻' : it.icon === 'edit' ? '✎' : '×'}</span>
             <span>{it.label}</span>
           </button>
         ))}
@@ -266,6 +266,7 @@ export default function TeamView({
           x={teamMenu.x} y={teamMenu.y}
           onClose={() => setTeamMenu(null)}
           items={[
+            { label: '修改', icon: 'edit', onPick: () => onEditPreset(teamMenu.preset) },
             { label: '迭代', icon: 'iter', disabled: gensOf(teamMenu.preset).length < 2,
               onPick: () => openIterate(teamMenu.preset) },
             { label: '删除队伍', icon: 'trash', danger: true, onPick: () => onDeletePreset(teamMenu.preset.id) },

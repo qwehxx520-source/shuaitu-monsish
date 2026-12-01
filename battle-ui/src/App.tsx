@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  HEROES, heroById,
-  FACTION_COLOR, POS_LABEL,
-  DEFAULT_OURS, DEFAULT_FOES,
+  HEROES, POS_LABEL,
+  DEFAULT_OURS, DEFAULT_FOES, EMPTY_UNIT,
   type Team, type UnitCfg, type SkillType, type Hero,
 } from './data'
 import ReportCover, { type TeamVM } from './demo/ReportCover'
@@ -11,13 +10,18 @@ import Gallery from './Gallery'
 import Traits from './Traits'
 import StatsPanel from './StatsPanel'
 import SkillBook from './SkillBook'
+import Codex from './Codex'
+import Guide from './Guide'
 import TroopBook from './TroopBook'
 import GearBook from './GearBook'
+import HeroCard270 from './HeroCard270'
+import { useHeroDrag } from './heroDrag'
+import Portrait from './Portrait'
 import BackButton from './BackButton'
 import TeamView from './TeamView'
 import TeamConfig from './TeamConfig'
 import { loadPresets, savePresets, cloneUnits, type TeamPreset } from './presets'
-import { troopByName, TROOP_RANGE_DELTA } from './troops'
+import { troopByName } from './troops'
 import './team-view.css'
 import { simulate, simulateOnce, resultOf, type SimResult } from './engine'
 import type { LogLine } from './engine/battle'
@@ -37,15 +41,19 @@ const ATTR_LABEL = ['攻击', '防御', '谋略', '速度']
 const ROUND_CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八']
 
 
-type View = 'edit' | 'report' | 'cover' | 'herobook' | 'traitbook' | 'stats' | 'book' | 'troopbook' | 'gearbook' | 'team' | 'config' | 'skillpick'
+type View = 'edit' | 'report' | 'cover' | 'herobook' | 'traitbook' | 'stats' | 'book' | 'troopbook' | 'gearbook' | 'team' | 'config' | 'skillpick' | 'guide'
 
-function Avatar({ id, size = 30 }: { id: string; size?: number }) {
-  const h = heroById(id)
-  return (
-    <span className="ava" style={{ width: size, height: size, fontSize: size * 0.44, '--fc': FACTION_COLOR[h.faction] } as React.CSSProperties}>
-      {h.name.replace(/^XP|^SP/, '')[0]}
-    </span>
-  )
+/** 固定缩进：0=阶段/行动，1=发动与判定，2=效果与数值 */
+function indentOf(text: string): number {
+  // 0：阶段/标题/行动分隔（不带【武将】或明确是行动节点）
+  if (!text.startsWith('【')) return 0
+  if (/行动开始|行动结束|回合开始|回合结束/.test(text)) return 0
+  // 宝物行统一层级（文案里可能含「普通攻击」「追击战法」等词，避免被误判到 1 级）
+  if (text.includes('的宝物·')) return 2
+  // 1：发动、判定、普攻
+  if (/发动|普通攻击|当前发动率|当前生效几率|没有发动|没有生效|攻击距离内没有目标|没有效果可以移除|已存在/.test(text)) return 1
+  // 2：效果与数值
+  return 2
 }
 
 function RLine({ line, allyNames, foeNames, subject, groupSide }: {
@@ -70,7 +78,7 @@ function RLine({ line, allyNames, foeNames, subject, groupSide }: {
   const d = line.detail
   return (
     <div className="rp-ln"
-      style={{ paddingLeft: 10 + (line.indent ?? 0) * 14 }}>
+      style={{ paddingLeft: 10 + indentOf(line.text) * 14 }}>
       <div className="rp-txt">
         {parts.map((pt, k) => {
           if (!pt.startsWith('【')) return <span key={k}>{pt}</span>
@@ -106,20 +114,6 @@ function RLine({ line, allyNames, foeNames, subject, groupSide }: {
   )
 }
 
-function UnitCard({ cfg, slot, team, mine, onClick }:
-  { cfg: UnitCfg; slot: number; team: Team; mine: boolean; onClick: () => void }) {
-  const h = heroById(cfg.heroId)
-  return (
-    <button className={'card' + (mine ? ' mine' : '')} onClick={onClick}
-      style={{ '--fc': FACTION_COLOR[h.faction] } as React.CSSProperties}>
-      <span className="pos">{POS_LABEL[team][slot]}</span>
-      <Avatar id={cfg.heroId} />
-      <span className="nm">{h.name.replace(/＆.*/, '')}</span>
-      <span className="lv">{cfg.level}级 · 红{cfg.red}</span>
-    </button>
-  )
-}
-
 export default function App() {
   const [mode, setMode] = useState<Team>('atk')
   const [ours, setOurs] = useState<UnitCfg[]>(DEFAULT_OURS)
@@ -134,7 +128,7 @@ export default function App() {
     } catch { /* 忽略 */ }
     return DEFAULT_FOES
   })
-  const [n, setN] = useState(5000)
+  const [n, setN] = useState(1000)
   const [moraleAtk, setMoraleAtk] = useState(120)
   const [moraleDef, setMoraleDef] = useState(120)
   const [res, setRes] = useState<SimResult | null>(null)
@@ -167,19 +161,31 @@ export default function App() {
   // 让系统返回键按「战法 → 武将配置 → 选武将 → 关闭」逐层退出
   const depthRef = useRef(0)
   const stackRef = useRef<View[]>([])
-  /** popOnce 自己已经改过视图，等它触发的 popstate 到了只同步深度、别再改视图 */
-  const skipPopRef = useRef(false)
+  /** popOnce 里主动 history.back() 待消化的次数：对应的 popstate 只消账、不再改视图 */
+  const pendingBackRef = useRef(0)
+
+  /** 某个视图被弹出后，清理它专属的临时状态，避免下次误弹详情/误入选将 */
+  const clearTransientsFor = (dropped: View[]) => {
+    if (dropped.includes('edit')) setEditing(null)
+    if (dropped.includes('herobook')) setPickFor(null)
+    if (dropped.includes('skillpick')) setSkillPick(null)
+  }
 
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
-      // 这次 popstate 是 popOnce 自己 back() 出来的，视图已经改过
-      if (skipPopRef.current) {
-        skipPopRef.current = false
+      // 这次 popstate 是 popOnce 自己 back() 出来的，视图已经改过，只消账
+      if (pendingBackRef.current > 0) {
+        pendingBackRef.current--
         depthRef.current = stackRef.current.length
         return
       }
+      // 真实系统返回：按目标深度精确截断栈（而不是每次只退一层）
       const target = (e.state as { depth?: number } | null)?.depth ?? 0
-      if (target < stackRef.current.length) stackRef.current.pop()
+      if (stackRef.current.length > target) {
+        const dropped = stackRef.current.slice(target)
+        stackRef.current.length = target
+        clearTransientsFor(dropped)
+      }
       depthRef.current = stackRef.current.length
       setView(stackRef.current[stackRef.current.length - 1] ?? null)
     }
@@ -201,10 +207,18 @@ export default function App() {
   /** 立即更新界面，同时让浏览器历史后退一步（系统返回键仍可用） */
   const popOnce = () => {
     if (stackRef.current.length > 0) {
+      const popped = stackRef.current[stackRef.current.length - 1]
       stackRef.current.pop()
+      clearTransientsFor([popped])
       setView(stackRef.current[stackRef.current.length - 1] ?? null)
-      skipPopRef.current = true
-      try { history.back() } catch { skipPopRef.current = false }
+      pendingBackRef.current++
+      try {
+        history.back()
+        // 兜底：back 到历史边界时不会触发 popstate，超时清掉挂账，避免吞掉下一次返回
+        window.setTimeout(() => { if (pendingBackRef.current > 0) pendingBackRef.current = 0 }, 250)
+      } catch {
+        pendingBackRef.current--
+      }
     } else {
       setView(null)
     }
@@ -212,8 +226,37 @@ export default function App() {
 
   const againIdx = useRef(0)
 
+  /** 长按拖动武将：目标为空则移过去，有人则互换（仅限同一队内） */
+  const heroDrag = useHeroDrag(
+    s => (s.team === 'atk' ? ours[s.slot] : foes[s.slot])?.heroId ?? '',
+    (from, to) => {
+      const setter = from.team === 'atk' ? setOurs : setFoes
+      setter(prev => {
+        const next = [...prev]
+        while (next.length < 3) next.push({ ...EMPTY_UNIT, points: [0, 0, 0, 0], skills: [null, null, null] })
+        const a = next[from.slot]
+        next[from.slot] = next[to.slot]
+        next[to.slot] = a
+        return next
+      })
+      setRes(null)
+    },
+  )
+  const slotClass = (team: Team, slot: number) => {
+    const cls = ['hx-slot']
+    const d = heroDrag.drag
+    const o = heroDrag.over
+    if (d && d.from.team === team && d.from.slot === slot) cls.push('drag-src')
+    if (o && o.team === team && o.slot === slot) cls.push(d && d.from.team === team ? 'drop-on' : 'drop-bad')
+    return cls.join(' ')
+  }
+  const dragHero = heroDrag.drag ? HEROES.find(h => h.id === heroDrag.drag!.heroId) : undefined
+
+  const ourCount = ours.filter(u => u.heroId).length
+  const ready = ourCount >= 3 && foes.filter(u => u.heroId).length >= 3
+
   const run = async (useSeed?: number) => {
-    if (busy) return
+    if (busy || !ready) return
     setBusy(true)
     try {
       const r = await simulate(ours, foes, n, mode, useSeed, moraleAtk, moraleDef, terrain)
@@ -246,7 +289,10 @@ export default function App() {
     })
   /** 把预设套到我方/敌方；预设按存的时候的站位存，套用前先归一成大营/中军/前锋 */
   const applyPreset = (p: TeamPreset, side: 'atk' | 'def') => {
-    const atkOrder = p.side === 'def' ? [...p.units].reverse() : p.units
+    // 有「家族代表」时优先用那一代的阵容，而不是最新的
+    const rep = p.repTs ? (p.history ?? []).find(h => h.ts === p.repTs) : undefined
+    const source = rep ? rep.units : p.units
+    const atkOrder = p.side === 'def' ? [...source].reverse() : source
     const units = side === 'def' ? [...atkOrder].reverse() : atkOrder
     if (side === 'atk') {
       setOurs(cloneUnits(units))
@@ -281,7 +327,9 @@ export default function App() {
   const startConfig = () => { setDraft([null, null, null]); setEditingPresetId(null); push('config') }
   /** 修改已有队伍：把它的三名武将载入配置页 */
   const editPreset = (p: TeamPreset) => {
-    const units = p.units.slice(0, 3).map(u => cloneUnits([u])[0])
+    const rep = p.repTs ? (p.history ?? []).find(h => h.ts === p.repTs) : undefined
+    const source = rep ? rep.units : p.units
+    const units = source.slice(0, 3).map(u => cloneUnits([u])[0])
     while (units.length < 3) units.push(null as unknown as UnitCfg)
     setDraft(units as (UnitCfg | null)[])
     setEditingPresetId(p.id)
@@ -294,8 +342,15 @@ export default function App() {
     if (pickFor?.kind === 'draft') {
       setDraft(d => { const next = [...d]; next[pickFor.slot] = fresh; return next })
     } else if (pickFor?.kind === 'unit') {
-      if (pickFor.team === 'atk') setOurs(prev => prev.map((u, i) => (i === pickFor.slot ? fresh : u)))
-      else setFoes(prev => prev.map((u, i) => (i === pickFor.slot ? fresh : u)))
+      const slot = pickFor.slot
+      const fill = (prev: UnitCfg[]) => {
+        const next = [...prev]
+        while (next.length < 3) next.push({ ...EMPTY_UNIT, points: [0, 0, 0, 0], skills: [null, null, null] })
+        next[slot] = fresh
+        return next
+      }
+      if (pickFor.team === 'atk') setOurs(fill)
+      else setFoes(fill)
       setRes(null)
     }
     setPickFor(null)
@@ -358,10 +413,9 @@ export default function App() {
 
           <div className="nav-row">
             <button onClick={() => push('herobook')}>武将</button>
-            <button onClick={() => push('book')}>战法</button>
-          <button onClick={() => push('troopbook')}>兵种</button>
+            <button onClick={() => push('book')}>图鉴</button>
             <button onClick={() => push('gearbook')}>宝物</button>
-            <button onClick={() => push('traitbook')}>特性</button>
+            <button onClick={() => push('guide')}>指南</button>
           </div>
         </div>
 
@@ -416,16 +470,24 @@ export default function App() {
       </div>
 
       <section className="field">
-        <div className="line">
-          <div className="half">
-            {ours.map((c, i) => (
-              <UnitCard key={i} cfg={c} slot={i} team="atk" mine onClick={() => openUnit('atk', i)} />
+        <div className="hx-cols">
+          <div className="hx-col">
+            {[0, 1, 2].map(i => (
+              <div key={'a' + i} data-hxslot={`atk-${i}`} className={slotClass('atk', i)} {...heroDrag.handlers({ team: 'atk', slot: i })}>
+                <HeroCard270 cfg={ours[i]} pos={POS_LABEL.atk[i]} mine
+                  onClick={() => { if (heroDrag.takeClickSuppress()) return; openUnit('atk', i) }}
+                  onPick={() => { setPickFor({ kind: 'unit', team: 'atk', slot: i }); push('herobook') }} />
+              </div>
             ))}
           </div>
           <div className="front"><span>前锋线</span></div>
-          <div className="half">
-            {foes.map((c, i) => (
-              <UnitCard key={i} cfg={c} slot={i} team="def" mine={false} onClick={() => openUnit('def', i)} />
+          <div className="hx-col">
+            {[2, 1, 0].map(i => (
+              <div key={'d' + i} data-hxslot={`def-${i}`} className={slotClass('def', i)} {...heroDrag.handlers({ team: 'def', slot: i })}>
+                <HeroCard270 cfg={foes[i]} pos={POS_LABEL.def[i]} mine={false}
+                  onClick={() => { if (heroDrag.takeClickSuppress()) return; openUnit('def', i) }}
+                  onPick={() => { setPickFor({ kind: 'unit', team: 'def', slot: i }); push('herobook') }} />
+              </div>
             ))}
           </div>
         </div>
@@ -438,7 +500,7 @@ export default function App() {
             <button key={s.v} className={n === s.v ? 'on' : ''} onClick={() => setN(s.v)}>{s.label}</button>
           ))}
         </div>
-        <button className={'run' + (busy ? ' busy' : '')} onClick={() => run()} disabled={busy}>
+        <button className={'run' + (busy ? ' busy' : '')} onClick={() => run()} disabled={busy || !ready}>
           {busy ? '推演中…' : '开始模拟'}
         </button>
       </section>
@@ -478,7 +540,7 @@ export default function App() {
         <div className="empty">
           <div className="empty-i">⚔</div>
           <p>点击武将配置红度、等级与战法</p>
-          <p className="dim">当前参战 {ours.length} 人</p>
+          <p className="dim">当前参战 {ourCount} 人</p>
         </div>
       )}
 
@@ -501,22 +563,17 @@ export default function App() {
         )
       })()}
 
-      {view === 'book' && <SkillBook onClose={() => popOnce()} />}
-      {view === 'traitbook' && (
-        <div className="sheet-bg" onClick={() => popOnce()}>
-          <div className="sheet tall" onClick={e => e.stopPropagation()}>
-            <Traits onClose={() => popOnce()} />
-          </div>
-        </div>
-      )}
+      {view === 'book' && <Codex onClose={() => popOnce()} initialTab="skill" />}
+      {view === 'troopbook' && <Codex onClose={() => popOnce()} initialTab="troop" />}
+      {view === 'traitbook' && <Codex onClose={() => popOnce()} initialTab="trait" />}
       {view === 'stats' && res && <StatsPanel res={res} ours={ours} foes={foes} onClose={() => popOnce()} />}
-      {view === 'troopbook' && <TroopBook onClose={() => popOnce()} />}
       {view === 'herobook' && (
         pickFor !== null
           ? <Gallery onPick={chooseHero} onClose={() => { setPickFor(null); popOnce() }} />
           : <Gallery onClose={() => popOnce()} />
       )}
       {view === 'gearbook' && <GearBook onClose={() => popOnce()} />}
+      {view === 'guide' && <Guide onClose={() => popOnce()} />}
       {view === 'config' && (
         <TeamConfig
           draft={draft}
@@ -529,10 +586,11 @@ export default function App() {
       )}
 
       {view === 'skillpick' && skillPick && draft[skillPick.slot] && (
-        <SkillBook
+        <Codex
           title="选择战法"
+          initialTab="skill"
           onClose={() => popOnce()}
-          onPick={sk => { setDraftSkill(skillPick.slot, skillPick.idx, sk.id); popOnce() }}
+          skillPick={sk => { setDraftSkill(skillPick.slot, skillPick.idx, sk.id); popOnce() }}
           disabledIds={(draft[skillPick.slot]!.skills.filter((x, j) => !!x && j !== skillPick.idx) as string[])}
         />
       )}
@@ -676,6 +734,20 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* 长按拖拽：跟随手指的武将浮层 */}
+      {heroDrag.drag && (() => {
+        const valid = !heroDrag.over || heroDrag.over.team === heroDrag.drag.from.team
+        return (
+          <div
+            className={'hx-ghost' + (valid ? '' : ' bad')}
+            style={{ left: heroDrag.drag.x, top: heroDrag.drag.y }}
+          >
+            <Portrait id={heroDrag.drag.heroId} />
+            <b>{dragHero?.name ?? ''}</b>
+          </div>
+        )
+      })()}
     </div>
   )
 }

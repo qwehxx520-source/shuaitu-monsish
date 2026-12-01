@@ -53,9 +53,11 @@ const byId = new Map(skillDefs.map(s => [s.id, s]))
 
 const heroDefs = heroes.map(h => {
   const main = byId.get(h.mainSkillId)
+  const vm = /^(SP|XP)\s*(.+)$/.exec(h.name || '')
   return {
     id: h.id,
-    name: h.name,
+    name: vm ? vm[2] : h.name,
+    variant: vm ? vm[1] : undefined,
     faction: h.faction,
     cost: h.cost ?? 0,
     range: h.attackRange ?? 1,

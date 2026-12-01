@@ -4,7 +4,7 @@
   `_NN.png`   白色 = 未进阶
   `_NN_s.png` 上色 = 进阶
 
-图标 ↔ 兵种对照见代码内映射表。
+图标 ↔ 兵种对照、特性内容见 `文档/兵种图标与特性对照.md`（2026-11-28 调研）。
 */
 
 export type TroopKind = 'infantry' | 'sowar' | 'archer'

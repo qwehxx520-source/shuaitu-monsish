@@ -26,6 +26,8 @@ export interface Hero {
   mainId: string
   mainKind: SkillType
   troop?: string
+  /** SP / XP 变体标记（名字里已去掉前缀） */
+  variant?: 'SP' | 'XP'
 }
 
 /** 一个上阵单位：武将 + 红度 + 等级 + 3 个战法（首个锁主战法） */
@@ -130,11 +132,11 @@ export function mainSkillOf(heroId: string): SkillDef {
   return skillById(h.mainId) ?? { id: h.mainId, name: h.main, type: h.mainKind, desc: '武将主战法，固定携带。' }
 }
 
-export const DEFAULT_OURS: UnitCfg[] = [
-  { heroId: '0024', level: 50, red: 1, points: [6, 0, 0, 4], skills: ['yinlong_gudan', 'xianqu_tuji', 'dashang_sanjun'] },
-  { heroId: '0108', level: 50, red: 0, points: [0, 0, 0, 0], skills: ['huangyi_liuli', 'biqi_fengmang', 'wenjiu_zhanjiang'] },
-  { heroId: '0027', level: 48, red: 2, points: [15, 5, 0, 0], skills: ['xuejian_huangsha', 'xiansheng_duoren', 'wenjiu_zhanjiang'] },
-]
+/** 空位占位：heroId 为空，卡面显示「无」 */
+export const EMPTY_UNIT: UnitCfg = { heroId: '', level: 50, red: 0, points: [0, 0, 0, 0], skills: [null, null, null] }
+
+/** 我方默认空阵容，点卡自己选将 */
+export const DEFAULT_OURS: UnitCfg[] = []
 
 export const DEFAULT_FOES: UnitCfg[] = [
   { heroId: '0078', level: 49, red: 0, points: [0, 0, 0, 0], skills: ['hubu_guanyou', 'wenjiu_zhanjiang', 'bubu_weiyin'] },

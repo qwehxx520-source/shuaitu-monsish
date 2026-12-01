@@ -115,3 +115,10 @@
 
 /* 阵亡立绘：去色 + 压暗 + 降对比 + 冷色 */
 .rc-art.dead { filter: grayscale(.72) brightness(.74) contrast(.82); }
+
+/* SP/XP 徽标：立绘右下角 */
+.rc-variant {
+  position: absolute; left: 232px; top: 468px;
+  width: 34px; height: 34px; z-index: 5;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.75));
+}

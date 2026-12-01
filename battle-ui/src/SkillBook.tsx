@@ -21,8 +21,10 @@ export interface SkillPickItem {
   type: string
 }
 
-export default function SkillBook({ onClose, onPick, items, disabledIds, title }: {
-  onClose: () => void
+export default function SkillBook({ onClose, onPick, items, disabledIds, title, embedded }: {
+  onClose?: () => void
+  /** 嵌入到合并图鉴时，不渲染自己的头部 */
+  embedded?: boolean
   onPick?: (skill: SkillPickItem) => void
   /** 自定义列表（默认整本战法图鉴） */
   items?: SkillPickItem[]
@@ -62,11 +64,13 @@ export default function SkillBook({ onClose, onPick, items, disabledIds, title }
 
   return (
     <div className="sb">
-      <header className="sb-hd">
-        <BackButton onClick={onClose} />
-        <span className="sb-title">{title ?? '战法图鉴'}</span>
-        <span className="sb-count">{list.length} 个</span>
-      </header>
+      {!embedded && (
+        <header className="sb-hd">
+          <BackButton onClick={() => onClose?.()} />
+          <span className="sb-title">{title ?? '战法图鉴'}</span>
+          <span className="sb-count">{list.length} 个</span>
+        </header>
+      )}
 
       <div className="sb-tools">
         <div className="sb-tabs">

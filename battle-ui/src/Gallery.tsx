@@ -9,11 +9,14 @@ import SkillBook from './SkillBook'
 import SkillDetailSheet from './SkillDetailSheet'
 import { chizhongBonus } from './traitGrowth'
 import Traits, { TRAITS } from './Traits'
+import GearBook from './GearBook'
 import { TROOPS, FAMILY_LABEL, FAMILY_LEARNABLE, TROOP_RANGE_DELTA, troopByName } from './troops'
-import { GEAR_INFO, FORGE_GROUPS } from './engine/gearextra'
+import { GEAR_INFO } from './engine/gearextra'
 import type { TreasureLoadout } from './engine/types'
+import GearMiniCard from './GearMiniCard'
 import { TROOP_LEARN } from './trooplearn'
 import { TROOP_ICON_ALIAS } from './troopicons'
+import { baseTroopName, troopVisual } from './troopvisual'
 
 const LEARNABLE = SKILLS.filter(s => !HEROES.some(h => h.mainId === s.id))
 
@@ -39,6 +42,9 @@ function Card({ h, onClick }: { h: Hero; onClick: () => void }) {
         <img className="gl-frame" src="/ui/gal/frame_clean.png" alt="" />
         <img className="gl-namebar" src={`/ui/gal/namebar_${faction}.png`} alt="" />
         <img className="gl-faction" src={`/ui/gal/dia_${faction}.png`} alt="" />
+        {h.variant && (
+          <img className="gl-variant" src={`/ui/mark/badge_${h.variant.toLowerCase()}.png`} alt={h.variant} />
+        )}
         <span
           className="gl-name"
           style={(() => {
@@ -185,23 +191,6 @@ function TroopPane({ hero, sel, onSelect }: { hero: Hero; sel: string; onSelect:
   )
 }
 
-const GEAR_KEY = 'gear-presets:v1'
-interface GearPreset { name: string; lv: number[]; forge: Record<number, number> }
-type GearPresetMap = Record<string, GearPreset[]>
-function loadGearPresets(): GearPresetMap {
-  try { return JSON.parse(localStorage.getItem(GEAR_KEY) || '{}') } catch { return {} }
-}
-function toTreasureLoadout(tierId: number, p: GearPreset): TreasureLoadout {
-  const info = GEAR_INFO[String(tierId)]
-  const idx = Object.keys(p.forge ?? {})[0]
-  const affix = idx === undefined ? null : (FORGE_GROUPS.find(g => g.id === info?.fg)?.effects[Number(idx)] ?? null)
-  return {
-    tierId,
-    lv: [p.lv?.[0] ?? 0, p.lv?.[1] ?? 0, p.lv?.[2] ?? 0],
-    forge: affix && idx !== undefined ? { name: affix.name, value: p.forge[Number(idx)] } : undefined,
-  }
-}
-
 export function HeroDetail({ hero, onClose, onPickHero, unit, onSave, onChangeHero, posLabel }: {
   hero: Hero
   onClose: () => void
@@ -232,12 +221,6 @@ export function HeroDetail({ hero, onClose, onPickHero, unit, onSave, onChangeHe
   }
   const [treasure, setTreasure] = useState<TreasureLoadout | undefined>(init?.treasure)
   const [treasurePick, setTreasurePick] = useState(false)
-  const [gearPresets] = useState<GearPresetMap>(() => loadGearPresets())
-  const gearRows = useMemo(() => Object.entries(gearPresets).flatMap(([tid, list]) => {
-    const id = Number(tid)
-    const info = GEAR_INFO[tid]
-    return info ? list.map((p, pi) => ({ id, info, p, pi })) : []
-  }), [gearPresets])
   const [traitPicking, setTraitPicking] = useState(false)
   const [chizhong, setChizhong] = useState(init?.traitId === 'chushi_chizhong')
   const [traitId, setTraitId] = useState<string | undefined>(init?.traitId)
@@ -268,11 +251,9 @@ export function HeroDetail({ hero, onClose, onPickHero, unit, onSave, onChangeHe
   const q = meta?.q ?? 'C'
 
   const [tab, setTab] = useState<'detail' | 'troop'>('detail')
-  const learnInfo = TROOP_LEARN[hero.id]
-  const baseTroopName = learnInfo ? `${learnInfo.base}兵` : `${TROOP_CN[hero.troop ?? 'archer']}兵`
-  const [troopName, setTroopName] = useState(init?.troop ?? baseTroopName)
-  const curTroop = troopByName(troopName)
-  const troopIcon = curTroop ? curTroop.icon.replace('/ui/troops/', '').replace('.png', '') : (TROOP_ICON[hero.troop ?? 'archer'] ?? 'archer_01_s')
+  const baseTroop = baseTroopName(hero)
+  const [troopName, setTroopName] = useState(init?.troop ?? baseTroop)
+  const troopIcon = troopVisual(hero, troopName).icon.replace('/ui/troops/', '').replace('.png', '')
   const sheetRef = useRef<HTMLDivElement | null>(null)
   const [lockH, setLockH] = useState<number | undefined>(undefined)
   const switchTab = (t: 'detail' | 'troop') => {
@@ -318,7 +299,7 @@ export function HeroDetail({ hero, onClose, onPickHero, unit, onSave, onChangeHe
       heroId: hero.id, level, red, points, skills, traitId: chizhong ? 'chushi_chizhong' : traitId,
       traitAlloc: traitId === 'dili' ? diliAlloc : undefined,
       traitOption, traitValue,
-      troop: troopName !== baseTroopName ? troopName : undefined,
+      troop: troopName !== baseTroop ? troopName : undefined,
       learned,
       treasure,
     })
@@ -344,7 +325,12 @@ export function HeroDetail({ hero, onClose, onPickHero, unit, onSave, onChangeHe
       <div className="gd-hd">
         <DetailPortrait id={hero.id} />
         <div>
-          <div className="gl-dname">{hero.name}</div>
+          <div className="gd-namerow">
+            <span className="gl-dname">{hero.name}</span>
+            {hero.variant && (
+              <img className="gd-variant" src={`/ui/mark/badge_${hero.variant.toLowerCase()}.png`} alt={hero.variant} />
+            )}
+          </div>
           <div className="gl-dmeta">{hero.faction} · {cost} 统率</div>
           <div className="gl-dmain" onClick={() => setTraitPicking(true)}>
             {(() => {
@@ -496,15 +482,12 @@ export function HeroDetail({ hero, onClose, onPickHero, unit, onSave, onChangeHe
           )
         })}
         <button
-          className="gd-slot grant"
+          className={'gd-slot grant' + (treasure ? ' has' : '')}
           title={treasure ? `宝物：${GEAR_INFO[String(treasure.tierId)]?.n ?? ''}` : '可授予'}
           onClick={() => { if (editing) setTreasurePick(true) }}
         >
           {treasure ? (
-            <>
-              <img className="gd-slotplus" src={`/ui/gear/${treasure.tierId}.webp`} alt="" style={{ objectFit: 'cover' }} />
-              <b className="gd-slotlab">{GEAR_INFO[String(treasure.tierId)]?.n ?? '宝物'}</b>
-            </>
+            <GearMiniCard tierId={treasure.tierId} forge={treasure.forge} size="md" />
           ) : (
             <>
               <img className="gd-slotplus" src="/ui/gal/slot_treasure.png" alt="" />
@@ -548,43 +531,12 @@ export function HeroDetail({ hero, onClose, onPickHero, unit, onSave, onChangeHe
 
 
       {treasurePick && (
-        <div className="gd-dilimask" onClick={e => { e.stopPropagation(); setTreasurePick(false) }}>
-          <div className="gd-dilipanel" onClick={e => e.stopPropagation()}>
-            <div className="gd-dilihd">
-              <b>授予宝物</b>
-              <span>来自宝物库预设</span>
-            </div>
-            {gearRows.length === 0 ? (
-              <div style={{ padding: '26px 12px', textAlign: 'center', color: '#7f8d9d', fontSize: 13, lineHeight: 1.8 }}>
-                还没有宝物预设。先到「宝物」图鉴里调好强化/锻造，点「保存」。
-              </div>
-            ) : (
-              <div className="gd-tplist">
-                {gearRows.map(({ id, info, p, pi }) => {
-                  const idx = Object.keys(p.forge ?? {})[0]
-                  const affix = idx === undefined ? null : (FORGE_GROUPS.find(g => g.id === info.fg)?.effects[Number(idx)] ?? null)
-                  return (
-                    <button key={`${id}:${pi}`} className="gd-tprow"
-                      onClick={() => { setTreasure(toTreasureLoadout(id, p)); setTreasurePick(false) }}>
-                      <img src={`/ui/gear/${id}.webp`} alt="" />
-                      <span className="gd-tpmain">
-                        <b>{info.n}</b><em>{info.q}</em>
-                        <span>{p.name}</span>
-                      </span>
-                      <span className="gd-tpsum">
-                        <span>强化 {p.lv?.slice(0, 2).join('/') || '0'}</span>
-                        <span>{affix ? `${affix.name} ${p.forge[Number(idx)]}` : '无锻造'}</span>
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-            {treasure && (
-              <button className="gd-tpclear" onClick={() => { setTreasure(undefined); setTreasurePick(false) }}>卸下宝物</button>
-            )}
-          </div>
-        </div>
+        <GearBook
+          onClose={() => setTreasurePick(false)}
+          selectedTierId={treasure?.tierId}
+          onPick={lo => { setTreasure(lo); setTreasurePick(false) }}
+          onClear={treasure ? () => { setTreasure(undefined); setTreasurePick(false) } : undefined}
+        />
       )}
 
       {optOpen && (() => {
@@ -740,7 +692,7 @@ export default function Gallery({ onClose, onPick, unit, onSave, posLabel, bare,
       )}
 
       {sel && (
-        <div className="gl-mask" onClick={() => setSel(null)}>
+        <div className="gl-mask" onClick={() => { setSel(null); if (bare) onClose?.() }}>
           <HeroDetail
             key={sel.id}
             hero={sel}

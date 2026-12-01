@@ -1,4 +1,12 @@
 import * as L from './logtext'
+import * as LOG from './logtext'
+import { TEMPLATE_TEXT } from './logtext'
+import type {
+  BattleEvent, DamageEvent, DamageModifierEvent, HealEvent,
+  StatusApplyEvent, StatusExpireEvent, TriggerChanceEvent, TriggerFailEvent,
+  EffectChanceEvent, EffectNoneEvent, RemoveEffectEvent, RemoveNoneEvent, LineEvent,
+} from './events'
+import { renderEvent } from './logrender'
 import { cn } from './logtext'
 import type { EngineBlock, EngineEffect, EngineSkill, EngineStatus, SkillKind, TreasureHookItem, TreasureLoadout } from './types'
 import { resolveTreasure, treasureBuffs, TREASURE_DEFS } from './treasure'
@@ -46,7 +54,7 @@ function num(v: unknown, d = 0): number {
 
 export interface ModEntry { who: string; skill: string; value: number }
 export interface ModDetail { up: ModEntry[]; down: ModEntry[]; upTotal: number; downTotal: number }
-export interface LogLine { text: string; detail?: ModDetail; indent?: number; skip?: boolean; section?: boolean }
+export interface LogLine { text: string; detail?: ModDetail; indent?: number; skip?: boolean; section?: boolean; /** 固定层级：0 标题/行动、1 发动判定、2 效果与数值 */ level?: number }
 
 export interface SkillStat {
   skillId: string
@@ -544,9 +552,47 @@ export class Battle {
     return names.map(n => `【${uName}】的【${skillName}】的【${n}】效果已生效。`)
   }
 
+  /** 结构化事件（供导出 / 换格式） */
+  readonly events: BattleEvent[] = []
+
+  /** 发事件：记录数据，并按渲染器输出文案 */
+  /** 长尾文案：key 为 logtext 里的模板名（如 M123），params 原样传入 */
+  say(key: string, params: unknown[], detail?: ModDetail, extra = 0) {
+    this.emit({ type: 'line', key, params } satisfies LineEvent, detail, extra)
+  }
+
+  /** 按事件类型定层级，不依赖文案内容 */
+  private levelOf(ev: BattleEvent): number {
+    switch (ev.type) {
+      case 'trigger_chance':
+      case 'trigger_fail':
+      case 'effect_chance':
+      case 'effect_none':
+        return 1
+      case 'line': {
+        const tpl = TEMPLATE_TEXT[ev.key] ?? ''
+        return /发动率|生效几率|没有发动|没有生效|攻击距离内没有目标|已存在/.test(tpl) ? 1 : 2
+      }
+      default:
+        return 2
+    }
+  }
+
+  emit(ev: BattleEvent, detail?: ModDetail, extra = 0) {
+    if (!this.capture) return
+    this.events.push(ev)
+    const level = this.levelOf(ev)
+    for (const text of renderEvent(ev)) {
+      const line: LogLine = { text, detail, indent: this.indentBase + extra, level }
+      if (!this.cur) this.cur = { round: this.round, title: '准备阶段', side: 'atk', hp: 0, lines: [] }
+      if (this.cur.lines.length < 500) this.cur.lines.push(line)
+    }
+  }
+
   note(s: string, detail?: ModDetail, extra = 0) {
     if (!this.capture) return
-    const line: LogLine = { text: s, detail, indent: this.indentBase + extra }
+    const level = s.startsWith('【') ? 2 : 0
+    const line: LogLine = { text: s, detail, indent: this.indentBase + extra, level }
     if (!this.cur) this.cur = { round: this.round, title: '准备阶段', side: 'atk', hp: 0, lines: [] }
     if (this.cur.lines.length < 500) this.cur.lines.push(line)
   }
@@ -580,25 +626,27 @@ export class Battle {
     // 行动时钟：上一次行动施加的效果，在此刻判定失效（先写日志，再切新分组）
     for (const b of u.buffs) {
       if ((b.clock ?? 'turn') !== 'turn' || b.remaining > 0) continue
-      const text = `【${u.name}】来自【${b.srcSkill}】的【${cn(b.type)}】效果已失效`
+      const expireEv = { type: 'status_expire', unitName: u.name, skill: b.srcSkill, status: cn(b.type) } satisfies StatusExpireEvent
+      if (this.capture) this.events.push(expireEv)
+      const text = renderEvent(expireEv)[0]
       if (this.cur) this.note(text)
       else if (this.capture) {
         const last = this.groups[this.groups.length - 1]
-        if (last) last.lines.push({ text, indent: 0 })
+        if (last) last.lines.push({ text, indent: 0, level: 2 })
       }
     }
     u.buffs = u.buffs.filter(b => (b.clock ?? 'turn') !== 'turn' || b.remaining > 0)
     this.flush()
     if (this.capture) this.cur = { round: this.round, title: `${u.name} 行动阶段`, side: u.side, hp: u.hp, lines: [], kind: 'turn' }
     this.inTurn = true
-    this.note(L.M016((u.name)))
+    this.say('M016', [((u.name))])
     const qy = this.treasureItem(u, '清毅')
     if (qy && this.round >= (qy.numbers[0] ?? 5) && this.round <= (qy.numbers[1] ?? 8) && !hasType(u, 'insight')) {
       u.buffs.push({
         type: 'insight', srcName: u.name, srcSkill: '宝物·清毅', kind: 'buff',
         srcUid: u.uid, amount: 1, remaining: 1, srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true,
       })
-      this.note(L.M017((u.name)), undefined, 1)
+      this.say('M017', [((u.name))], undefined, 1)
     }
     // 粮援：第 2/4/6/8 回合行动前恢复自身兵力（恢复率 60%）
     if ((u.troopTraits ?? []).includes('粮援') && this.round >= 2 && this.round <= 8 && this.round % 2 === 0) {
@@ -615,7 +663,7 @@ export class Battle {
           type: 'hesitation', srcName: u.name, srcSkill: '反计之策', srcUid: u.uid,
           kind: 'control', amount: 0, remaining: 1, srcType: 'command', srcStrategy: 0, srcHp: 0,
         })
-        this.note(L.M018((u.name)))
+        this.emit({ type: 'status_apply', toName: u.name, status: '犹豫' } satisfies StatusApplyEvent)
       }
     }
     // 时机迁移：原本回合开始的被动，改到行动时
@@ -633,9 +681,9 @@ export class Battle {
       const ramp = (sk as { roundRampingChance?: { base?: number; increment?: number } }).roundRampingChance
       if (ramp) {
         const ch = Math.max(0, Math.min(1, num(ramp.base, 1) + num(ramp.increment, 0) * (this.round - 1)))
-        this.note(L.M019((u.name), (sk.name), (Math.round(ch * 100))), undefined, 1)
+        this.emit({ type: 'trigger_chance', unitName: u.name, skill: sk.name, chance: Math.round(ch * 100) } satisfies TriggerChanceEvent, undefined, 1)
         if (this.rng() > ch) {
-          this.note(L.M020((u.name), (sk.name)), undefined, 1)
+          this.emit({ type: 'trigger_fail', unitName: u.name, skill: sk.name } satisfies TriggerFailEvent, undefined, 1)
           this.indentBase = prevIndent
           this.curSkill = prevS
           continue
@@ -697,7 +745,7 @@ export class Battle {
       const prevS8 = this.curSkill
       this.curSkill = sk.name
       for (let i = 0; i < times; i++) {
-        this.note(L.M021((u.name), (sk.name), (i + 1), (times)), undefined, 1)
+        this.say('M021', [((u.name)), ((sk.name)), ((i + 1)), ((times))], undefined, 1)
         this.heal(u, u, num(th.rate, 120))
       }
       this.curSkill = prevS8
@@ -749,7 +797,7 @@ export class Battle {
           this.onceFired.add(okey)
         }
         if (seg.rate !== undefined && this.rng() > num(seg.rate, 1)) {
-          this.note(L.M022((u.name), (sk.name)), undefined, 1)
+          this.say('M022', [((u.name)), ((sk.name))], undefined, 1)
           continue
         }
         this.output(u, this.targetsFor(u, sk), seg.output ?? [], sk.type)
@@ -779,9 +827,9 @@ export class Battle {
       const inc = (b.rateInc ?? 0) * Math.max(0, this.round - from)
       // 每回合的提升是「百分点」，直接加在乘过士气的基础值上
       const ch = Math.min(1, this.chanceWithMorale(src ?? u, b.amount ?? 1) + inc)
-      this.note(L.M023((u.name), (b.srcName), (b.srcSkill), (Math.round(ch * 100))))
+      this.say('M023', [((u.name)), ((b.srcName)), ((b.srcSkill)), ((Math.round(ch * 100)))])
       if (!src || this.rng() > ch) {
-        this.note(L.M006((b.srcName), (b.srcSkill)))
+        this.emit({ type: 'effect_none', unitName: b.srcName, skill: b.srcSkill } satisfies EffectNoneEvent)
         continue
       }
       const prevS = this.curSkill
@@ -790,7 +838,7 @@ export class Battle {
       if (b.independent) {
         for (const eff of b.output ?? []) {
           if (this.rng() > ch) {
-            this.note(L.M006((b.srcName), (b.srcSkill)), undefined, 1)
+            this.emit({ type: 'effect_none', unitName: b.srcName, skill: b.srcSkill } satisfies EffectNoneEvent, undefined, 1)
             continue
           }
           this.output(src, [u], [eff], b.srcType)
@@ -816,7 +864,7 @@ export class Battle {
         if (cfg.startRound && this.round < cfg.startRound) continue
         if (cfg.endRound && this.round > cfg.endRound) continue
         const ch = this.chanceWithMorale(e, cfg.chance === undefined ? 1 : num(cfg.chance, 1))
-        this.note(L.M024((e.name), (sk.name), (Math.round(ch * 100))), undefined, 1)
+        this.say('M024', [((e.name)), ((sk.name)), ((Math.round(ch * 100)))], undefined, 1)
         if (this.rng() > ch) continue
         const list = cfg.statuses ?? []
         if (!list.length) continue
@@ -835,7 +883,7 @@ export class Battle {
   private endTurn(u: Unit) {
     this.inTurn = false
     if (!this.capture || !this.cur) return
-    this.note(L.M025((u.name)))
+    this.say('M025', [((u.name))])
     this.cur.hp = u.hp
     this.groups.push(this.cur)
     this.cur = null
@@ -850,7 +898,7 @@ export class Battle {
     if (!u.alive) return
     u.alive = false
     u.hp = 0
-    this.note(L.M026((u.name)), undefined, indent)
+    this.say('M026', [((u.name))], undefined, indent)
   }
 
   /** 大营是否阵亡：攻方大营 = pos 0，守方大营 = pos 5 */
@@ -969,7 +1017,7 @@ export class Battle {
           srcUid: tgt.uid, amount: pl.value / 100, remaining: 1, clock: 'round',
           srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true,
         })
-        this.note(L.M027((tgt.name), (pctNum(pl.value)), (n + 1)), undefined, 1)
+        this.say('M027', [((tgt.name)), ((pctNum(pl.value))), ((n + 1))], undefined, 1)
       }
     }
     const bq = this.treasureItem(tgt, '不屈')
@@ -982,7 +1030,7 @@ export class Battle {
           srcUid: tgt.uid, amount: bq.value / 100, remaining: 1, clock: 'round',
           srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true,
         })
-        this.note(L.M028((tgt.name), (pctNum(bq.value)), (n + 1)), undefined, 1)
+        this.say('M028', [((tgt.name)), ((pctNum(bq.value))), ((n + 1))], undefined, 1)
       }
     }
     const bx = this.treasureItem(tgt, '避险')
@@ -992,7 +1040,7 @@ export class Battle {
         type: 'evasion', srcName: tgt.name, srcSkill: '宝物·避险', kind: 'buff',
         srcUid: tgt.uid, amount: 1, remaining: 999, srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true,
       })
-      this.note(L.M029((tgt.name)), undefined, 1)
+      this.say('M029', [((tgt.name))], undefined, 1)
     }
   }
 
@@ -1008,7 +1056,7 @@ export class Battle {
           srcUid: u.uid, amount: cf.value / 100, dmgType: 'physical', attackOnly: true,
           charges: 1, remaining: 999, srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true,
         })
-        this.note(L.M030((u.name), (pctNum(cf.value))), undefined, 1)
+        this.say('M030', [((u.name)), ((pctNum(cf.value)))], undefined, 1)
       }
     }
     for (const u of this.units) {
@@ -1020,9 +1068,9 @@ export class Battle {
           type: 'combo', srcName: u.name, srcSkill: '宝物·再战', kind: 'buff',
           srcUid: u.uid, amount: 1, remaining: 1, srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true,
         })
-        this.note(L.M031((u.name)), undefined, 1)
+        this.say('M031', [((u.name))], undefined, 1)
       } else {
-        this.note(L.M032((u.name)), undefined, 1)
+        this.say('M032', [((u.name))], undefined, 1)
       }
     }
   }
@@ -1065,7 +1113,7 @@ export class Battle {
           srcUid: u.uid, amount: xr.value / 100, skillTypes: ['pursuit'], remaining: 999,
           srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true, stack: true,
         })
-        this.note(L.M033((u.name), (pctNum(xr.value))), undefined, 1)
+        this.say('M033', [((u.name)), ((pctNum(xr.value)))], undefined, 1)
       } else u.treasureTotal['蓄锐'] = n
     }
     const xf = this.treasureItem(u, '选锋')
@@ -1075,7 +1123,7 @@ export class Battle {
         srcUid: u.uid, amount: xf.value / 100, dmgType: 'strategy', charges: 1, remaining: 999,
         srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true,
       })
-      this.note(L.M034((u.name), (pctNum(xf.value))), undefined, 1)
+      this.say('M034', [((u.name)), ((pctNum(xf.value)))], undefined, 1)
     }
     if (!this.treasureItem(u, '破障')) return
     const BENEFIT = new Set(['attack_buff', 'defense_buff', 'strategy_buff', 'speed_buff',
@@ -1085,7 +1133,7 @@ export class Battle {
       && (b.srcType === 'active' || b.srcType === 'pursuit'))
     if (i < 0) return
     const [gone] = tgt.buffs.splice(i, 1)
-    this.note(L.M035((u.name), (tgt.name), (cn(gone.type))), undefined, 1)
+    this.say('M035', [((u.name)), ((tgt.name)), ((cn(gone.type)))], undefined, 1)
   }
 
   /** 造成伤害后：善战叠层、穿影计数 */
@@ -1103,7 +1151,7 @@ export class Battle {
           srcUid: src.uid, amount: sz.value / 100, dmgType: kind, remaining: 999,
           srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true, stack: true,
         })
-        this.note(L.M036((src.name), (kind === 'physical' ? '攻击' : '策略'), (pctNum(sz.value)), (n + 1)), undefined, 1)
+        this.say('M036', [((src.name)), ((kind === 'physical' ? '攻击' : '策略')), ((pctNum(sz.value))), ((n + 1))], undefined, 1)
       }
     }
     const cy = this.treasureItem(src, '穿影')
@@ -1117,7 +1165,7 @@ export class Battle {
         this.curType = 'passive'
         const targets = this.candidates(src, 3, false)
         const t = targets.length ? targets[Math.floor(this.rng() * targets.length)] : null
-        this.note(L.M037((src.name), (pctNum(cy.value))), undefined, 1)
+        this.say('M037', [((src.name)), ((pctNum(cy.value)))], undefined, 1)
         if (t) this.damage(src, t, 'physical', cy.value)
         this.curSkill = prevSkill
         this.curType = prevType
@@ -1135,7 +1183,7 @@ export class Battle {
         srcUid: caster.uid, amount: jy.value / 100, dmgType: 'physical', remaining: 999,
         srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true, stack: true,
       })
-      this.note(L.M038((caster.name), (pctNum(jy.value))), undefined, 1)
+      this.say('M038', [((caster.name)), ((pctNum(jy.value)))], undefined, 1)
     }
     const gx = this.treasureItem(caster, '归心')
     if (gx) {
@@ -1160,7 +1208,7 @@ export class Battle {
       srcUid: src.uid, amount: js.value / 100, remaining: 999, charges: 1,
       srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true, stack: true,
     })
-    this.note(L.M039((tgt.name), (pctNum(js.value))), undefined, 1)
+    this.say('M039', [((tgt.name)), ((pctNum(js.value)))], undefined, 1)
   }
 
   /** 燃烧每回合首次伤害后：燮理自愈 */
@@ -1329,7 +1377,7 @@ export class Battle {
     if (src.side !== tgtIn.side && this.tryInstanceGuard(tgtIn, 'damage')) return
     let tgt = tgtIn
     if (this.curType === 'command' && tgt.buffs.some(b => b.type === 'command_immune')) {
-      this.note(L.M040((tgt.name)), undefined, 1)
+      this.say('M040', [((tgt.name))], undefined, 1)
       return
     }
     // 援护：只对普通攻击生效；分兵属于战法伤害，不能被援护
@@ -1344,19 +1392,19 @@ export class Battle {
       })
       const guard = guards[0]
       if (guard) {
-        this.note(L.M041((guard.name), (tgt.name)))
+        this.say('M041', [((guard.name)), ((tgt.name))])
         tgt = guard
       }
       this.lastBasicTarget = tgt
     }
     if (!dot) {
       // 普攻与「造成攻击伤害」要区分开，后者是战法伤害，带上伤害率
-      if (label === 'split') this.note(L.M042((src.name), (tgt.name), (attName(kind)), (Math.round(ratePct))))
-      else if (basic) this.note(L.M043((src.name), (tgt.name)))
-      else if (this.preRoundDamage) this.note(L.M044((src.name), (this.curSkill), (tgt.name), (attName(kind)), (Math.round(ratePct))))
-      else this.note(L.M045((src.name), (tgt.name), (attName(kind)), (Math.round(ratePct))))
+      if (label === 'split') this.say('M042', [((src.name)), ((tgt.name)), ((attName(kind))), ((Math.round(ratePct)))])
+      else if (basic) this.say('M043', [((src.name)), ((tgt.name))])
+      else if (this.preRoundDamage) this.say('M044', [((src.name)), ((this.curSkill)), ((tgt.name)), ((attName(kind))), ((Math.round(ratePct)))])
+      else this.say('M045', [((src.name)), ((tgt.name)), ((attName(kind))), ((Math.round(ratePct)))])
     }
-    else this.note(L.M046((tgt.name), (cn(this.curSkill || '妖术'))))
+    else this.say('M046', [((tgt.name)), ((cn(this.curSkill || '妖术')))])
 
     const baseIndent = this.indentBase
     this.indentBase = baseIndent + 1
@@ -1376,9 +1424,9 @@ export class Battle {
         const ev = tgt.buffs.find(b => b.type === 'evasion')
         if (ev) {
           tgt.buffs = tgt.buffs.filter(b => b !== ev)
-          this.note(L.M047((tgt.name)))
-          this.note(L.M048((tgt.name)))
-          this.note(L.M049((tgt.name), (tgt.hp)))
+          this.say('M047', [((tgt.name))])
+          this.say('M048', [((tgt.name))])
+          this.emit({ type: 'damage', toName: tgt.name, amount: 0, hpAfter: tgt.hp } satisfies DamageEvent)
           return
         }
       }
@@ -1423,9 +1471,14 @@ export class Battle {
         detail.downTotal = detail.down.reduce((a, b) => a + b.value, 0)
       }
       if (Math.abs(totalMod) > 0.001) {
-        this.note(L.M050((src.name), (attName(kind)), (totalMod > 0 ? '提升' : '降低'), (Math.abs(totalMod * 100).toFixed(0))), detail)
+        this.emit({
+          type: 'damage_modifier', unitName: src.name, kindLabel: attName(kind),
+          direction: totalMod > 0 ? 'up' : 'down', totalPct: Math.abs(Math.round(totalMod * 100)),
+        } satisfies DamageModifierEvent, detail)
       } else {
-        this.note(L.M051((src.name), (attName(kind))), detail)
+        this.emit({
+          type: 'damage_modifier', unitName: src.name, kindLabel: attName(kind), none: true,
+        } satisfies DamageModifierEvent, detail)
       }
       const mod = Math.max(0.1, 1 + totalMod)
 
@@ -1473,7 +1526,7 @@ export class Battle {
           if (this.rng() > num(ap.chance, 0.3)) continue
           const add = num(ap.rate, 0.5)
           dmg *= 1 + add
-          this.note(L.M052((src.name), (sk.name), (Math.round(add * 100))), undefined, 1)
+          this.say('M052', [((src.name)), ((sk.name)), ((Math.round(add * 100)))], undefined, 1)
         }
       }
       // 逐次判定的减伤（健卒不殆这类）
@@ -1482,7 +1535,7 @@ export class Battle {
         if (this.rng() > (b.hitChance ?? 1)) continue
         const before = dmg
         dmg *= (1 - Math.min(0.95, b.amount))
-        this.note(L.M053((tgt.name), (b.srcSkill), (Math.round(b.amount * 100)), (Math.round(before)), (Math.round(dmg))))
+        this.say('M053', [((tgt.name)), ((b.srcSkill)), ((Math.round(b.amount * 100))), ((Math.round(before))), ((Math.round(dmg)))])
       }
       // 策略伤害浮动（敛微穷极）
       if (kind === 'strategy') {
@@ -1494,7 +1547,7 @@ export class Battle {
           const high = num(stp.high, 100) / 100
           const f = low + this.rng() * Math.max(0, high - low)
           dmg *= f
-          this.note(L.M054((src.name), (flux.srcSkill), ((f * 100).toFixed(0))), undefined, 1)
+          this.say('M054', [((src.name)), ((flux.srcSkill)), (((f * 100).toFixed(0)))], undefined, 1)
         }
       }
 
@@ -1504,7 +1557,7 @@ export class Battle {
         ec.charges = (ec.charges ?? 0) - 1
         if (ec.charges <= 0) tgt.buffs = tgt.buffs.filter(b => b !== ec)
         if (this.rng() < ec.amount) {
-          this.note(L.M055((tgt.name), (ec.srcSkill)), undefined, 1)
+          this.say('M055', [((tgt.name)), ((ec.srcSkill))], undefined, 1)
           return
         }
       }
@@ -1515,7 +1568,7 @@ export class Battle {
         ac.layers = (ac.layers ?? 0) - 1
         const cut = num(ac.perStackRate, 0.1)
         dmg *= Math.max(0.1, 1 - cut)
-        this.note(L.M056((tgt.name), (Math.round(cut * 100)), (ac.layers)), undefined, 1)
+        this.say('M056', [((tgt.name)), ((Math.round(cut * 100))), ((ac.layers))], undefined, 1)
         // 疲兵沮意：避锐生效后 50% 令来源陷入燃烧
         const acOwner = this.units.find(x => x.uid === ac.srcUid)
         const acSkill = acOwner?.skills.find(x => x.name === ac.srcSkill)
@@ -1561,11 +1614,11 @@ export class Battle {
             for (const sh of sharers) {
               const take = Math.min(each, sh.hp)
               sh.hp -= take
-              this.note(L.M057((sh.name), (tgt.name), (take), (sh.hp)), undefined, 1)
+              this.say('M057', [((sh.name)), ((tgt.name)), ((take)), ((sh.hp))], undefined, 1)
               if (sh.hp <= 0) this.die(sh, 1)
             }
             real -= each * sharers.length
-            this.note(L.M058((tgt.name), (real)), undefined, 1)
+            this.say('M058', [((tgt.name)), ((real))], undefined, 1)
           }
         }
       }
@@ -1591,9 +1644,9 @@ export class Battle {
           if (ab.seal) {
             const total = (this.sealDebt.get(absorber.uid) ?? 0) + take
             this.sealDebt.set(absorber.uid, total)
-            this.note(L.M059((absorber.name), (take), (total)))
+            this.say('M059', [((absorber.name)), ((take)), ((total))])
           } else {
-            this.note(L.M060((absorber.name), (tgt.name), (take), (Math.max(0, absorber.hp))), undefined, 1)
+            this.say('M060', [((absorber.name)), ((tgt.name)), ((take)), ((Math.max(0, absorber.hp)))], undefined, 1)
           }
           if (ab.charges !== undefined) {
             ab.charges--
@@ -1623,10 +1676,19 @@ export class Battle {
           type: 'confusion', srcName: src.name, srcSkill: '冲锋', srcUid: src.uid,
           kind: 'control', amount: 0, remaining: 1, srcType: 'passive', srcStrategy: 0, srcHp: 0,
         })
-        this.note(L.M061((src.name), (tgt.name)))
+        this.say('M061', [((src.name)), ((tgt.name))])
       }
       tgt.wounded = Math.min(tgt.wounded + real * WOUND_RATIO, tgt.maxHp - tgt.hp)
-      this.note(L.M062((tgt.name), (real), (tgt.hp)))
+      this.emit({
+        type: 'damage',
+        toName: tgt.name,
+        amount: real,
+        hpAfter: tgt.hp,
+        fromName: src?.name,
+        skill: this.curSkill,
+        skillType: this.curType,
+        damageKind: kind,
+      } satisfies DamageEvent)
       if (src.side !== tgt.side) {
         const m = this.damageToSide.get(tgt.side) ?? new Map<number, number>()
         m.set(src.uid, (m.get(src.uid) ?? 0) + real)
@@ -1690,7 +1752,7 @@ export class Battle {
           const prevT7 = this.curType
           this.curSkill = punish.srcSkill
           this.curType = punish.srcType
-          this.note(L.M063((src.name), (punish.srcSkill)), undefined, 1)
+          this.say('M063', [((src.name)), ((punish.srcSkill))], undefined, 1)
           this.damage(owner, src, 'strategy', punish.amount)
           this.curSkill = prevS7
           this.curType = prevT7
@@ -1713,9 +1775,9 @@ export class Battle {
             const prevT6 = this.curType
             this.curSkill = sk.name
             this.curType = sk.type
-            this.note(L.M064((o.name), (sk.name), (Math.round(ch * 100))), undefined, 1)
+            this.say('M064', [((o.name)), ((sk.name)), ((Math.round(ch * 100)))], undefined, 1)
             if (this.rng() <= ch) this.output(o, [tgt], cfg.output, sk.type)
-            else this.note(L.M065((o.name), (sk.name)), undefined, 1)
+            else this.say('M065', [((o.name)), ((sk.name))], undefined, 1)
             this.curSkill = prevS6
             this.curType = prevT6
           }
@@ -1756,11 +1818,14 @@ export class Battle {
             this.lifestealShared.set(mkey, mused + 1)
             const before = tgt.morale ?? 100
             tgt.morale = Math.max(0, before - ls.moraleReduce)
-            this.note(L.M066((tgt.name), (ls.moraleReduce), (tgt.morale)), undefined, 1)
+            this.say('M066', [((tgt.name)), ((ls.moraleReduce)), ((tgt.morale))], undefined, 1)
           }
         }
         const healed = this.healFlat(src, real * (ls.rate / 100))
-        if (healed > 0) this.note(L.M067((src.name), (ls.name), (healed), (src.hp)), undefined, 1)
+        if (healed > 0) this.emit({
+          type: 'heal', fromName: src.name, toName: src.name, skill: ls.name,
+          amount: healed, hpAfter: Math.round(src.hp), source: 'lifesteal',
+        } satisfies HealEvent, undefined, 1)
       }
       if (!dot) this.decayOnHit(tgt, kind)
       if (this.curType === 'active') this.damageThisCast = true
@@ -1780,12 +1845,12 @@ export class Battle {
           if (this.triggeringSkill === sk.id) continue
           const at = this.cur ? this.cur.lines.length : 0
           const pbCh = this.chanceWithMorale(src, pb.rate)
-          this.note(L.M068((src.name), (sk.name), (Math.round(pbCh * 100))), undefined, 1)
+          this.say('M068', [((src.name)), ((sk.name)), ((Math.round(pbCh * 100)))], undefined, 1)
           if (this.rng() > pbCh) {
-            this.note(L.M069((src.name), (sk.name)), undefined, 2)
+            this.say('M069', [((src.name)), ((sk.name))], undefined, 2)
             continue
           }
-          this.note(L.M070((src.name), (src.name), (sk.name)), undefined, 1)
+          this.say('M070', [((src.name)), ((src.name)), ((sk.name))], undefined, 1)
           void at
           const prevS = this.curSkill
           const prevTrig = this.triggeringSkill
@@ -1812,7 +1877,7 @@ export class Battle {
       if (basic && tgt.alive && src.alive && this.react === 0 && !feared && !noCounter) {
         const ct = tgt.buffs.find(b => b.type === 'counter' || b.type === 'retaliate')
         if (ct && Math.abs(src.pos - tgt.pos) <= rangeOf(tgt)) {
-          this.note(L.M071((tgt.name)))
+          this.say('M071', [((tgt.name))])
           this.react++
           try { this.damage(tgt, src, 'physical', num(ct.amount, 100)) } finally { this.react-- }
         }
@@ -1845,7 +1910,7 @@ export class Battle {
     const cap = num(cfg.cap, 40)
     if (n < cap) {
       this.actLayerState.set(key, n)
-      this.note(L.M072((caster.name), (skill.name), (n)), undefined, 1)
+      this.say('M072', [((caster.name)), ((skill.name)), ((n))], undefined, 1)
       return
     }
     this.actLayerState.set(key, 0)
@@ -1858,7 +1923,7 @@ export class Battle {
     const prevO = this.curSkillObj
     this.curSkill = skill.name
     this.curSkillObj = skill
-    this.note(L.M073((caster.name), (skill.name), (cap)), undefined, 1)
+    this.say('M073', [((caster.name)), ((skill.name)), ((cap))], undefined, 1)
     this.output(caster, targets, skill.output ?? [], skill.type)
     for (const t of targets) {
       this.applyStatus(caster, t, {
@@ -1925,7 +1990,7 @@ export class Battle {
       } as EngineSkill
       const prevS = this.curSkill
       this.curSkill = sk.name
-      this.note(L.M074((owner.name), (sk.name)), undefined, 1)
+      this.say('M074', [((owner.name)), ((sk.name))], undefined, 1)
       this.output(owner, this.targetsFor(owner, shim), p.output, sk.type)
       this.curSkill = prevS
     }
@@ -1962,7 +2027,7 @@ export class Battle {
           ownerUid: owner.uid, skillId: sk.id, targetUid: target.uid, hits: 0,
           basicUsed: new Set(), activeUsed: new Set(), punished: false,
         }
-        this.note(L.M075((owner.name), (sk.name), (target.name)))
+        this.say('M075', [((owner.name)), ((sk.name)), ((target.name))])
         return
       }
     }
@@ -1977,7 +2042,7 @@ export class Battle {
     const target = this.units.find(x => x.uid === imp.targetUid && x.alive)
     if (!target) return null
     imp.basicUsed.add(u.uid)
-    this.note(L.M076((owner.name), (u.name), (target.name)), undefined, 1)
+    this.say('M076', [((owner.name)), ((u.name)), ((target.name))], undefined, 1)
     return target
   }
 
@@ -1994,7 +2059,7 @@ export class Battle {
     const target = this.units.find(x => x.uid === imp.targetUid && x.alive)
     if (!target) return null
     imp.activeUsed.add(u.uid)
-    this.note(L.M077((owner.name), (u.name), (target.name)), undefined, 1)
+    this.say('M077', [((owner.name)), ((u.name)), ((target.name))], undefined, 1)
     return target
   }
 
@@ -2042,7 +2107,7 @@ export class Battle {
         type, amount: -attr, percent: true, duration: 999, stack: true, stacks: 1, maxStacks: 99,
       } as EngineStatus, sk.type)
     }
-    this.note(L.M078((owner.name), (sk.name), (tgt.name), (need)))
+    this.say('M078', [((owner.name)), ((sk.name)), ((tgt.name)), ((need))])
     this.curSkill = prevS
   }
 
@@ -2058,9 +2123,9 @@ export class Battle {
       const skill = owner.skills.find(x => x.id === g.skillId)
       const name = skill?.name ?? '七擒七纵'
       if (ok) {
-        this.note(L.M079((owner.name), (name), (tgt.name), (kind === 'damage' ? '规避了本次伤害' : '抵御了本次控制'), (g.used), (g.count)), undefined, 1)
+        this.say('M079', [((owner.name)), ((name)), ((tgt.name)), ((kind === 'damage' ? '规避了本次伤害' : '抵御了本次控制')), ((g.used)), ((g.count))], undefined, 1)
       } else {
-        this.note(L.M080((owner.name), (name), (kind === 'damage' ? '规避' : '抵御'), (g.used), (g.count)), undefined, 1)
+        this.say('M080', [((owner.name)), ((name)), ((kind === 'damage' ? '规避' : '抵御')), ((g.used)), ((g.count))], undefined, 1)
       }
       if (g.used >= g.count) this.fireInstancePunish(g, owner, skill)
       return ok
@@ -2087,7 +2152,7 @@ export class Battle {
     const prevO = this.curSkillObj
     this.curSkill = skill?.name ?? '七擒七纵'
     this.curSkillObj = skill ?? null
-    this.note(L.M081((owner.name), (this.curSkill), (target.name)))
+    this.say('M081', [((owner.name)), ((this.curSkill)), ((target.name))])
     this.output(owner, [target], g.punish, skill?.type ?? 'command')
     this.curSkill = prevS
     this.curSkillObj = prevO
@@ -2108,7 +2173,7 @@ export class Battle {
         if (n >= need) {
           this.thresholdCounts.set(key, 0)
           this.pendingThreshold.set(key, { due: this.round + 1, ownerUid: owner.uid, skillId: sk.id })
-          this.note(L.M082((owner.name), (sk.name), (need)))
+          this.say('M082', [((owner.name)), ((sk.name)), ((need))])
         } else {
           this.thresholdCounts.set(key, n)
         }
@@ -2155,7 +2220,7 @@ export class Battle {
               clock: 'round', skillTypes: rc.skillTypes, everyCast: rc.everyCast === true,
             })
           }
-          this.note(L.M083((owner.name), (sk.name)))
+          this.say('M083', [((owner.name)), ((sk.name))])
         }
       }
     }
@@ -2179,7 +2244,7 @@ export class Battle {
         const prevO = this.curSkillObj
         this.curSkill = sk.name
         this.curSkillObj = sk
-        this.note(L.M084((owner.name), (sk.name), (cfg.keys.length)))
+        this.say('M084', [((owner.name)), ((sk.name)), ((cfg.keys.length))])
         this.output(owner, this.targetsFor(owner, sk), cfg.outputs, sk.type)
         this.curSkill = prevS
         this.curSkillObj = prevO
@@ -2221,7 +2286,7 @@ export class Battle {
         try {
           for (const n of near) {
             if (!n.alive) continue
-            this.note(L.M085((owner.name), (sk.name), (n.name)), undefined, 1)
+            this.say('M085', [((owner.name)), ((sk.name)), ((n.name))], undefined, 1)
             this.damage(src, n, 'strategy', ratePct * pct / 100)
           }
         } finally {
@@ -2281,7 +2346,7 @@ export class Battle {
         try {
           while (st.stacks >= consume && tgt.alive) {
             st.stacks -= consume
-            this.note(L.M086((owner.name), (consume)), undefined, 1)
+            this.say('M086', [((owner.name)), ((consume))], undefined, 1)
             this.damage(owner, tgt, 'physical', 100, false, true)
           }
         } finally {
@@ -2312,7 +2377,7 @@ export class Battle {
           const prevO = this.curSkillObj
           this.curSkill = sk.name
           this.curSkillObj = sk
-          this.note(L.M087((u.name), (sk.name), (t)), undefined, 1)
+          this.say('M087', [((u.name)), ((sk.name)), ((t))], undefined, 1)
           this.output(u, [u], cfg.output, sk.type)
           this.curSkill = prevS
           this.curSkillObj = prevO
@@ -2345,7 +2410,7 @@ export class Battle {
           const prevO = this.curSkillObj
           this.curSkill = sk.name
           this.curSkillObj = sk
-          this.note(L.M088((owner.name), (sk.name), (t)), undefined, 1)
+          this.say('M088', [((owner.name)), ((sk.name)), ((t))], undefined, 1)
           this.output(owner, [owner], cfg.output, sk.type)
           this.curSkill = prevS
           this.curSkillObj = prevO
@@ -2370,7 +2435,7 @@ export class Battle {
           const prevO = this.curSkillObj
           this.curSkill = sk.name
           this.curSkillObj = sk
-          this.note(L.M089((owner.name), (sk.name), (need)))
+          this.say('M089', [((owner.name)), ((sk.name)), ((need))])
           this.output(owner, this.teamTargets(owner), cfg.output, sk.type)
           this.curSkill = prevS
           this.curSkillObj = prevO
@@ -2396,7 +2461,7 @@ export class Battle {
         const prevO = this.curSkillObj
         this.curSkill = sk.name
         this.curSkillObj = sk
-        this.note(L.M090((owner.name), (sk.name), (need)))
+        this.say('M090', [((owner.name)), ((sk.name)), ((need))])
         this.output(owner, this.targetsFor(owner, sk), cfg.output, sk.type)
         this.curSkill = prevS
         this.curSkillObj = prevO
@@ -2464,7 +2529,7 @@ export class Battle {
       this.curSkillObj = prevO
     }
     this.slotBoostState.set(key, state)
-    if (picked.length) this.note(L.M091((owner.name), (skill.name), (picked.length)), undefined, 1)
+    if (picked.length) this.say('M091', [((owner.name)), ((skill.name)), ((picked.length))], undefined, 1)
   }
 
   /** 尽言直谏：被强化战法发动后，下回合可选 3 个 */
@@ -2497,7 +2562,7 @@ export class Battle {
         this.curSkill = sk.name
         this.curSkillObj = sk
         this.curSkillOwner = owner
-        this.note(L.M092((owner.name), (sk.name), (actor.name)), undefined, 1)
+        this.say('M092', [((owner.name)), ((sk.name)), ((actor.name))], undefined, 1)
         this.output(actor, [actor], cfg.output, sk.type)
         this.curSkill = prevS
         this.curSkillObj = prevO
@@ -2520,7 +2585,7 @@ export class Battle {
       const prevO = this.curSkillObj
       this.curSkill = sk.name
       this.curSkillObj = sk
-      this.note(L.M093((u.name), (sk.name), (every)))
+      this.say('M093', [((u.name)), ((sk.name)), ((every))])
       this.output(u, [u], cfg.output, sk.type)
       this.curSkill = prevS
       this.curSkillObj = prevO
@@ -2587,9 +2652,9 @@ export class Battle {
       const prevT = this.curType
       this.curSkill = sk.name
       this.curType = sk.type
-      this.note(L.M001((owner.name), (sk.name), (Math.round(ch * 100))), undefined, 1)
+      this.emit({ type: 'effect_chance', unitName: owner.name, skill: sk.name, chance: Math.round(ch * 100) } satisfies EffectChanceEvent, undefined, 1)
       if (this.rng() <= ch) this.output(owner, [tgt], cfg.output, sk.type)
-      else this.note(L.M002((owner.name), (sk.name)), undefined, 1)
+      else this.emit({ type: 'effect_none', unitName: owner.name, skill: sk.name } satisfies EffectNoneEvent, undefined, 1)
       this.curSkill = prevS
       this.curType = prevT
     }
@@ -2605,7 +2670,7 @@ export class Battle {
         if (this.round < num(cfg.startRound, 1)) continue
         const prevS = this.curSkill
         this.curSkill = sk.name
-        this.note(L.M094((owner.name), (sk.name), (cn(dot.type))), undefined, 1)
+        this.say('M094', [((owner.name)), ((sk.name)), ((cn(dot.type)))], undefined, 1)
         this.flatDotHit(tgt, dot.amount, caster.name, prevS)
         this.curSkill = prevS
       }
@@ -2622,10 +2687,24 @@ export class Battle {
       const times = Math.floor(totalMod / (tr.threshold / 100))
       for (let i = 0; i < times; i++) {
         if (!tgt.alive) break
-        if (tr.chance < 1 && this.rng() > tr.chance) continue
-        this.runMagnitudeTrigger(tr, tgt)
+        this.tryMagnitudeTrigger(tr, tgt)
       }
     }
+  }
+
+  /** 避锐治气类触发：先播报几率，再判定；失败写「没有触发」 */
+  private tryMagnitudeTrigger(
+    tr: { casterUid: number; skillName: string; output: EngineEffect[]; retain?: boolean; chance: number },
+    tgt: Unit,
+  ) {
+    if (!tgt.alive) return
+    const owner = this.units.find(u => u.uid === tr.casterUid)
+    if (owner) this.say('M023', [((tgt.name)), ((owner.name)), ((tr.skillName)), ((Math.round(tr.chance * 100)))])
+    if (tr.chance < 1 && this.rng() > tr.chance) {
+      if (owner) this.say('M195', [((owner.name)), ((tr.skillName))])
+      return
+    }
+    this.runMagnitudeTrigger(tr, tgt)
   }
 
   private runMagnitudeTrigger(tr: { casterUid: number; skillName: string; output: EngineEffect[]; retain?: boolean }, tgt: Unit) {
@@ -2636,7 +2715,7 @@ export class Battle {
     const prevT = this.curType
     this.curSkill = tr.skillName
     this.curType = 'command'
-    this.note(L.M095((owner.name), (tr.skillName), (tgt.name)), undefined, 1)
+    this.say('M095', [((owner.name)), ((tr.skillName)), ((tgt.name))], undefined, 1)
     this.output(owner, [tgt], tr.output, 'command')
     this.curSkill = prevS
     this.curType = prevT
@@ -2723,9 +2802,9 @@ export class Battle {
         const rate = this.chanceWithMorale(tgt, Math.min(1, Math.max(0, baseRate)))
         const key = `${tgt.uid}:${sk.id}`
         const first = b.firstGuaranteed === true && !this.firedOnce.has(key)
-        if (rate < 1) this.note(L.M096((tgt.name), (sk.name), (roundPct(rate))))
+        if (rate < 1) this.say('M096', [((tgt.name)), ((sk.name)), ((roundPct(rate)))])
         if (!first && this.rng() > rate) {
-          this.note(L.M097((tgt.name), (sk.name)), undefined, 1)
+          this.say('M097', [((tgt.name)), ((sk.name))], undefined, 1)
           this.curSkill = prev
           continue
         }
@@ -2795,9 +2874,9 @@ export class Battle {
         const cfg = (sk as { debuffResist?: { rate?: number; statuses?: string[] } }).debuffResist
         if (!cfg?.statuses?.includes(type)) continue
         const ch = num(cfg.rate, 0.5)
-        if (ch < 1) this.note(L.M098((owner.name), (sk.name), (Math.round(ch * 100))), undefined, 1)
+        if (ch < 1) this.say('M098', [((owner.name)), ((sk.name)), ((Math.round(ch * 100)))], undefined, 1)
         if (this.rng() > ch) continue
-        this.note(L.M099((owner.name), (sk.name), (tgt.name), (cn(type))))
+        this.say('M099', [((owner.name)), ((sk.name)), ((tgt.name)), ((cn(type)))])
         return true
       }
     }
@@ -2820,9 +2899,9 @@ export class Battle {
         const cfg = (sk as { specialDebuffBefore?: { rate?: number; output?: EngineEffect[] } }).specialDebuffBefore
         if (!cfg?.output?.length) continue
         const ch = num(cfg.rate, 0.5)
-        this.note(L.M001((owner.name), (sk.name), (Math.round(ch * 100))), undefined, 1)
+        this.emit({ type: 'effect_chance', unitName: owner.name, skill: sk.name, chance: Math.round(ch * 100) } satisfies EffectChanceEvent, undefined, 1)
         if (this.rng() > ch) {
-          this.note(L.M002((owner.name), (sk.name)), undefined, 2)
+          this.emit({ type: 'effect_none', unitName: owner.name, skill: sk.name } satisfies EffectNoneEvent, undefined, 2)
           continue
         }
         const prevS = this.curSkill
@@ -2859,9 +2938,9 @@ export class Battle {
           if (cfg.victim === 'enemy' && isAlly) continue
           if (cfg.sign && cfg.sign !== sign) continue
           const ch = num(cfg.rate, 1)
-          this.note(L.M001((owner.name), (sk.name), (Math.round(ch * 100))), undefined, 1)
+          this.emit({ type: 'effect_chance', unitName: owner.name, skill: sk.name, chance: Math.round(ch * 100) } satisfies EffectChanceEvent, undefined, 1)
           if (this.rng() > ch) {
-            this.note(L.M002((owner.name), (sk.name)), undefined, 2)
+            this.emit({ type: 'effect_none', unitName: owner.name, skill: sk.name } satisfies EffectNoneEvent, undefined, 2)
             continue
           }
           const prevS = this.curSkill
@@ -2942,7 +3021,7 @@ export class Battle {
     const cloned = { ...sub, prepare: false, triggerRate: 1 } as EngineSkill
     this.copying++
     try {
-      this.note(L.M100((caster.name), (skill.name), (sub.name)), undefined, 1)
+      this.say('M100', [((caster.name)), ((skill.name)), ((sub.name))], undefined, 1)
       this.castSkill(caster, cloned)
     } finally {
       this.copying--
@@ -2994,7 +3073,7 @@ export class Battle {
     this.curSkillObj = sk
     this.curSkillOwner = owner
     this.curSkillId = sk.id
-    this.note(L.M101((actor.name), (below), (sk.name)))
+    this.say('M101', [((actor.name)), ((below)), ((sk.name))])
     this.output(owner, this.targetsFor(owner, sk), cfg.output, sk.type)
     this.curSkill = prevS
     this.curType = prevT
@@ -3089,22 +3168,22 @@ export class Battle {
       if (!ab) continue
       const ratio = Math.min(1, 0.5 + 0.1 * (this.round - 2))
       const seal = this.sealDebt.get(u.uid) ?? 0
-      this.note(L.M102((u.name), (Math.round(ratio * 100))))
+      this.say('M102', [((u.name)), ((Math.round(ratio * 100)))])
       if (seal > 0) {
         // 玉玺累积值先拆成两部分：承担部分留在玉玺，其余由携带者承受
         const absorb = Math.min(1, Math.max(0, ab.amount))
         const taken = Math.round(seal * absorb)
         const lost = Math.max(0, Math.round(seal * (1 - absorb)))
-        this.note(L.M103((u.name), (taken), (taken)))
+        this.say('M103', [((u.name)), ((taken)), ((taken))])
         if (lost > 0) {
           u.hp = Math.max(0, u.hp - lost)
           // 与正常伤害一致：按比例产生伤兵，供治疗类效果回收
           u.wounded = Math.min(u.wounded + lost * WOUND_RATIO, u.maxHp - u.hp)
-          this.note(L.M104((u.name), (u.name), (lost), (Math.round(u.hp))))
+          this.say('M104', [((u.name)), ((u.name)), ((lost)), ((Math.round(u.hp)))])
           if (u.hp <= 0) this.die(u)
           else this.triggerHealOnHit(u)
         } else {
-          this.note(L.M105((u.name), (u.name), (u.hp)))
+          this.say('M105', [((u.name)), ((u.name)), ((u.hp))])
         }
         // 玉玺更新为承担部分，继续累计
         this.sealDebt.set(u.uid, taken)
@@ -3218,7 +3297,7 @@ export class Battle {
           type: 'damage_reduce', srcName: tgt.name, srcSkill: '兴仁', srcUid: tgt.uid, kind: 'buff',
           amount: 0.06, remaining: 1, srcType: 'passive', srcStrategy: 0, srcHp: 0,
         })
-        this.note(L.M106((tgt.name), (n + 1)))
+        this.say('M106', [((tgt.name)), ((n + 1))])
       }
     }
     if (!healer?.alive || this.inOnHeal) return
@@ -3230,7 +3309,7 @@ export class Battle {
         }).onHeal
         if (!oh?.output?.length) continue
         const ch = num(oh.rate, 1)
-        if (ch < 1) this.note(L.M107((healer.name), (sk.name), (Math.round(ch * 100))), undefined, 1)
+        if (ch < 1) this.say('M107', [((healer.name)), ((sk.name)), ((Math.round(ch * 100)))], undefined, 1)
         if (this.rng() > ch) continue
         const targets = oh.applyTo === 'allies' ? this.teamTargets(healer) : [tgt]
         const prevS = this.curSkill
@@ -3239,7 +3318,7 @@ export class Battle {
         this.curSkill = sk.name
         this.curSkillObj = sk
         this.curSkillOwner = healer
-        this.note(L.M108((healer.name), (sk.name)))
+        this.say('M108', [((healer.name)), ((sk.name))])
         this.output(healer, targets, oh.output, sk.type)
         this.curSkill = prevS
         this.curSkillObj = prevO
@@ -3279,7 +3358,10 @@ export class Battle {
     if (amount <= 0) return
     tgt.hp = Math.min(tgt.maxHp, tgt.hp + amount)
     tgt.wounded = Math.max(0, tgt.wounded - amount)
-    this.note(L.M109((src.name), (this.curSkill), (tgt.name), (amount), (tgt.hp)))
+    this.emit({
+      type: 'heal', fromName: src.name, toName: tgt.name, skill: this.curSkill,
+      amount, hpAfter: tgt.hp, source: 'skill',
+    } satisfies HealEvent)
     this.onHealed(tgt, src)
     this.treasureAfterHeal(src, tgt)
     if (this.curSkill.startsWith('宝物·')) {
@@ -3417,7 +3499,7 @@ export class Battle {
     u.buffs = u.buffs.filter(b => b !== mark)
     const pos = mark.markPos ?? '大营'
     const t = this.units.find(x => x.alive && x.side !== u.side && posName(x.pos) === pos)
-    if (t) this.note(L.M110((u.name), (t.name)), undefined, 1)
+    if (t) this.say('M110', [((u.name)), ((t.name))], undefined, 1)
     return t ?? null
   }
 
@@ -3429,14 +3511,14 @@ export class Battle {
       old.layers = (old.layers ?? 1) + 1
       old.amount = per * old.layers
       old.remaining = 1
-      this.note(L.M111((u.name), (cn(type)), (per), (old.layers)), undefined, 1)
+      this.say('M111', [((u.name)), ((cn(type))), ((per)), ((old.layers))], undefined, 1)
       return
     }
     u.buffs.push({
       type, srcName: u.name, srcSkill: skillName, kind: 'buff', srcUid: u.uid,
       amount: per, remaining: 1, srcType: 'command', srcStrategy: 0, srcHp: 0, layers: 1, maxStacks: max,
     })
-    this.note(L.M112((u.name), (cn(type)), (per)), undefined, 1)
+    this.say('M112', [((u.name)), ((cn(type))), ((per))], undefined, 1)
   }
 
   private statOfSkill(u: Unit, skillId: string, skillName: string): SkillStat {
@@ -3466,11 +3548,14 @@ export class Battle {
         if (hh) {
           const ownerForChance = this.units.find(x => x.uid === hh.srcUid)
           const ch = this.chanceWithMorale(ownerForChance ?? u, hh.chance ?? 0.5)
-          this.note(L.M113((u.name), (hh.srcSkill), (Math.round(ch * 100))))
+          this.say('M113', [((u.name)), ((hh.srcSkill)), ((Math.round(ch * 100)))])
           if (this.rng() <= ch) {
             const ownerUnit = this.units.find(x => x.uid === hh.srcUid)
             const healed = this.healFlat(u, hh.amount, ownerUnit, hh.srcSkillId ?? hh.srcSkill, hh.srcSkill)
-            this.note(L.M114((u.name), (hh.srcSkill), (u.name), (healed), (Math.round(u.hp))))
+            this.emit({
+              type: 'heal', fromName: u.name, toName: u.name, skill: hh.srcSkill,
+              amount: healed, hpAfter: Math.round(u.hp), source: 'trait',
+            } satisfies HealEvent)
             // 次数按「该战法」全队累计
             const key = `${hh.srcUid}:${hh.srcSkill}`
             hh.hits = (hh.hits ?? 0) + 1
@@ -3484,10 +3569,10 @@ export class Battle {
                   }
                 }
               }
-              this.note(L.M115((hh.srcSkill), (Math.round((hh.inc ?? 0.05) * 100))))
+              this.say('M115', [((hh.srcSkill)), ((Math.round((hh.inc ?? 0.05) * 100)))])
             }
           } else {
-            this.note(L.M116((u.name), (hh.srcSkill)))
+            this.say('M116', [((u.name)), ((hh.srcSkill))])
           }
         }
       }
@@ -3518,14 +3603,14 @@ export class Battle {
             if ((old.layers ?? 1) >= max) continue
             old.amount += rate
             old.layers = (old.layers ?? 1) + 1
-            this.note(L.M117((src.name), (attName(kind)), (rate >= 0 ? '提高' : '降低'), (Math.abs(Math.round(rate * 100))), (old.layers)), undefined, 1)
+            this.say('M117', [((src.name)), ((attName(kind))), ((rate >= 0 ? '提高' : '降低')), ((Math.abs(Math.round(rate * 100)))), ((old.layers))], undefined, 1)
           } else {
             src.buffs.push({
               type: 'damage_boost', srcName: owner.name, srcSkill: sk.name, kind: 'buff', srcUid: owner.uid,
               amount: rate, remaining: 999, srcType: 'command', srcStrategy: 0, srcHp: 0,
               dmgType, layers: 1, maxStacks: max,
             })
-            this.note(L.M118((src.name), (attName(kind)), (rate >= 0 ? '提高' : '降低'), (Math.abs(Math.round(rate * 100)))), undefined, 1)
+            this.say('M118', [((src.name)), ((attName(kind))), ((rate >= 0 ? '提高' : '降低')), ((Math.abs(Math.round(rate * 100))))], undefined, 1)
           }
         }
       }
@@ -3542,7 +3627,7 @@ export class Battle {
   private noteChance(caster: Unit, skillName: string, effects: EngineEffect[] | undefined) {
     const withChance = (effects ?? []).find(e => e.chance !== undefined)
     if (!withChance) return
-    this.note(L.M119((caster.name), (skillName), (roundPct(num(withChance.chance, 1)))), undefined, -1)
+    this.say('M119', [((caster.name)), ((skillName)), ((roundPct(num(withChance.chance, 1))))], undefined, -1)
   }
 
   /** 动态发动率：未生效则+1，生效后清零 */
@@ -3703,9 +3788,9 @@ export class Battle {
 
   private applyStatus(caster: Unit, tgt: Unit, st: EngineStatus, srcType: SkillKind) {
     const chance = st.chance === undefined ? 1 : num(st.chance, 1)
-    if (chance < 1) this.note(L.M120((tgt.name), (caster.name), (this.curSkill), (roundPct(chance))))
+    if (chance < 1) this.say('M120', [((tgt.name)), ((caster.name)), ((this.curSkill)), ((roundPct(chance)))])
     if (this.rng() > chance) {
-      if (chance < 1) this.note(L.M121((caster.name), (this.curSkill), (tgt.name)), undefined, 1)
+      if (chance < 1) this.say('M121', [((caster.name)), ((this.curSkill)), ((tgt.name))], undefined, 1)
       return
     }
     let type = String(st.type)
@@ -3759,33 +3844,33 @@ export class Battle {
 
     if (CONTROL.has(type)) duration += this.treasureControlBonus(caster, type)
     if ((type === 'confusion' || type === 'rampage') && tgt.treasureItems?.some(x => x.name === '坚毅' && this.round <= x.value)) {
-      this.note(L.M122((tgt.name), (cn(type))), undefined, 1)
+      this.say('M122', [((tgt.name)), ((cn(type)))], undefined, 1)
       return
     }
 
     // 洞察：免疫混乱、暴走、犹豫、怯战、挑衅（不看优先级，直接拦截）
     const INSIGHT_IMMUNE = new Set(['confusion', 'rampage', 'hesitation', 'cowardice', 'taunt'])
     if (INSIGHT_IMMUNE.has(type) && !type.startsWith('self_') && tgt.buffs.some(b => b.type === 'insight')) {
-      this.note(L.M123((tgt.name), (cn(type))), undefined, 1)
+      this.say('M123', [((tgt.name)), ((cn(type)))], undefined, 1)
       return
     }
 
     // 无视指挥：指挥级的增益/减益都不吃（按来源类型判定，迟发的指挥状态也拦）
     if (((this.curType as string) === 'command' || srcType === 'command')
       && tgt.buffs.some(b => b.type === 'command_immune')) {
-      this.note(L.M124((tgt.name), (this.curSkill)), undefined, 1)
+      this.say('M124', [((tgt.name)), ((this.curSkill))], undefined, 1)
       return
     }
 
     // 免疫围困：不可回复兵力无法施加
     if (type === 'siege' && tgt.buffs.some(b => b.type === 'siege_immune')) {
-      this.note(L.M125((tgt.name)), undefined, 1)
+      this.say('M125', [((tgt.name))], undefined, 1)
       return
     }
 
     // 免疫怯战：只免疫怯战
     if (type === 'cowardice' && tgt.buffs.some(b => b.type === 'cowardice_immune')) {
-      this.note(L.M126((tgt.name)), undefined, 1)
+      this.say('M126', [((tgt.name))], undefined, 1)
       return
     }
 
@@ -3794,7 +3879,7 @@ export class Battle {
       const before = tgt.morale ?? 100
       const add = Math.round(num(st.amount, 0))
       tgt.morale = Math.max(0, Math.min(200, before + add))
-      this.note(L.M127((tgt.name), (add >= 0 ? '提升' : '下降'), (Math.abs(add)), (tgt.morale)), undefined, 1)
+      this.say('M127', [((tgt.name)), ((add >= 0 ? '提升' : '下降')), ((Math.abs(add))), ((tgt.morale))], undefined, 1)
       if (add > 0) this.fireMoraleRaise(tgt)
       return
     }
@@ -3807,7 +3892,10 @@ export class Battle {
         type, srcName: caster.name, srcSkill: this.curSkill, kind: 'control', clock: this.inTurn ? 'turn' : 'round', srcUid: caster.uid,
         amount: 0, remaining: duration, srcType, srcStrategy: 0, srcHp: 0,
       })
-      this.note(L.M007((caster.name), (this.curSkill), (tgt.name), (cn(type))))
+      this.emit({
+        type: 'status_apply', fromName: caster.name, skill: this.curSkill,
+        toName: tgt.name, status: cn(type),
+      } satisfies StatusApplyEvent)
       const zw = this.treasureItem(caster, '阵舞')
       if (zw && caster.female && this.curSkillObj?.id === caster.skills[0]?.id) {
         for (const tp of ['damage_taken_physical', 'damage_taken_strategy']) {
@@ -3817,7 +3905,7 @@ export class Battle {
             srcType: 'passive', srcStrategy: 0, srcHp: 0, treasure: true,
           })
         }
-        this.note(L.M128((tgt.name), (pctNum(zw.value))), undefined, 1)
+        this.say('M128', [((tgt.name)), ((pctNum(zw.value)))], undefined, 1)
       }
       // 控制扩散：携带者施加控制时，额外对一个目标生效
       if (caster.buffs.some(b => b.type === 'control_spread') && this.spreading === 0 &&
@@ -3831,7 +3919,7 @@ export class Battle {
             clock: this.inTurn ? 'turn' : 'round', amount: 0, remaining: duration,
             srcType, srcStrategy: 0, srcHp: 0,
           })
-          this.note(L.M008((extra.name), (cn(type)), (this.curSkill)), undefined, 1)
+          this.say('M008', [((extra.name)), ((cn(type))), ((this.curSkill))], undefined, 1)
         }
       }
       return
@@ -3844,7 +3932,7 @@ export class Battle {
       if (old && det) {
         const times = Math.max(1, old.remaining)
         const snapSrc = { ...tgt, hp: old.srcHp, base: { ...tgt.base, strategy: old.srcStrategy } } as Unit
-        this.note(L.M129((caster.name), (this.curSkill), (cn(type)), (times)), undefined, 1)
+        this.say('M129', [((caster.name)), ((this.curSkill)), ((cn(type))), ((times))], undefined, 1)
         tgt.buffs = tgt.buffs.filter(x => x !== old)
         for (let i = 0; i < times; i++) {
           if (!tgt.alive) break
@@ -3873,16 +3961,22 @@ export class Battle {
             const dt = dt0.up.length || dt0.down.length ? dt0 : undefined
             const dn = attName(this.lastDotKind)
             if (Math.abs(this.lastDotMod) > 0.001) {
-              this.note(L.M009((caster.name), (dn), (this.lastDotMod > 0 ? '提升' : '降低'), (Math.abs(this.lastDotMod * 100).toFixed(0))), dt, 1)
+              this.emit({
+                type: 'damage_modifier', unitName: caster.name, kindLabel: dn,
+                direction: this.lastDotMod > 0 ? 'up' : 'down', totalPct: Math.abs(Math.round(this.lastDotMod * 100)),
+              } satisfies DamageModifierEvent, dt, 1)
             } else {
-              this.note(L.M010((caster.name), (dn)), dt, 1)
+              this.say('M010', [((caster.name)), ((dn))], dt, 1)
             }
           }
-          this.note(L.M130((caster.name), (this.curSkill), (t.name), (cn(type)), (dur)), undefined, 1)
+          this.emit({
+            type: 'status_apply', fromName: caster.name, skill: this.curSkill,
+            toName: t.name, status: cn(type), rounds: dur,
+          } satisfies StatusApplyEvent, undefined, 1)
           if (det.moraleDrop) {
             const before = t.morale ?? 100
             t.morale = Math.max(0, before - num(det.moraleDrop, 0))
-            this.note(L.M131((t.name), (before - t.morale), (t.morale)), undefined, 1)
+            this.say('M131', [((t.name)), ((before - t.morale)), ((t.morale))], undefined, 1)
           }
         }
         return
@@ -3897,7 +3991,7 @@ export class Battle {
         clearBuffsOnTick: (st as { clearBuffsOnTick?: boolean }).clearBuffsOnTick === true,
       }
       if (old) {
-        if (amount <= old.amount) { this.note(L.M132((tgt.name), (cn(type)))); return }
+        if (amount <= old.amount) { this.say('M132', [((tgt.name)), ((cn(type)))]); return }
         Object.assign(old, b)
       } else tgt.buffs.push(b)
       {
@@ -3905,12 +3999,18 @@ export class Battle {
         const dt = dt0.up.length || dt0.down.length ? dt0 : undefined
         const dn = attName(this.lastDotKind)
         if (Math.abs(this.lastDotMod) > 0.001) {
-          this.note(L.M009((caster.name), (dn), (this.lastDotMod > 0 ? '提升' : '降低'), (Math.abs(this.lastDotMod * 100).toFixed(0))), dt, 1)
+          this.emit({
+            type: 'damage_modifier', unitName: caster.name, kindLabel: dn,
+            direction: this.lastDotMod > 0 ? 'up' : 'down', totalPct: Math.abs(Math.round(this.lastDotMod * 100)),
+          } satisfies DamageModifierEvent, dt, 1)
         } else {
-          this.note(L.M010((caster.name), (dn)), dt, 1)
+          this.say('M010', [((caster.name)), ((dn))], dt, 1)
         }
       }
-      this.note(L.M007((caster.name), (this.curSkill), (tgt.name), (cn(type))))
+      this.emit({
+        type: 'status_apply', fromName: caster.name, skill: this.curSkill,
+        toName: tgt.name, status: cn(type),
+      } satisfies StatusApplyEvent)
       this.fireExtraTickOnDotApply(caster, tgt, b)
       // 控制扩散：携带者施加控制时，额外对一个目标生效
       if (caster.buffs.some(b => b.type === 'control_spread') && this.spreading === 0 &&
@@ -3924,7 +4024,7 @@ export class Battle {
             clock: this.inTurn ? 'turn' : 'round', amount: 0, remaining: duration,
             srcType, srcStrategy: 0, srcHp: 0,
           })
-          this.note(L.M008((extra.name), (cn(type)), (this.curSkill)), undefined, 1)
+          this.say('M008', [((extra.name)), ((cn(type))), ((this.curSkill))], undefined, 1)
         }
       }
       return
@@ -3955,18 +4055,18 @@ export class Battle {
           const cap = maxStacks ?? 99
           const cur = match.layers ?? 1
           if (cur >= cap) {
-            this.note(L.M133((tgt.name), (this.curSkill)))
+            this.say('M133', [((tgt.name)), ((this.curSkill))])
             return
           }
           const add = Math.min(stackStep, cap - cur)
           match.layers = cur + add
           match.amount += (amount || 0) * add
           match.remaining = Math.max(match.remaining, duration)
-          for (const line of this.describe(tgt.name, type, match.amount, dmgType, st.skillTypes as string[] | undefined)) this.note(this.withSrc(caster, line))
+          for (const line of this.describe(tgt.name, type, match.amount, dmgType, st.skillTypes as string[] | undefined)) this.note(this.withSrc(caster, line), undefined, 1)
         } else {
           match.amount = Math.max(match.amount, amount || 1)
           match.remaining = Math.max(match.remaining, duration)
-          for (const line of this.describe(tgt.name, type, match.amount, dmgType)) this.note(this.withSrc(caster, line) + '（刷新）')
+          for (const line of this.describe(tgt.name, type, match.amount, dmgType)) this.note(this.withSrc(caster, line) + '（刷新）', undefined, 1)
         }
         return
       }
@@ -3993,7 +4093,7 @@ export class Battle {
           }
           match.amount = amount || 1
           match.remaining = duration
-          for (const line of this.describe(tgt.name, type, match.amount, dmgType)) this.note(this.withSrc(caster, line) + '（覆盖）')
+          for (const line of this.describe(tgt.name, type, match.amount, dmgType)) this.note(this.withSrc(caster, line) + '（覆盖）', undefined, 1)
           return
         }
       }
@@ -4034,7 +4134,7 @@ export class Battle {
     })
     for (const line of this.describe(tgt.name, type, amount || 1, dmgType, st.skillTypes as string[] | undefined)) {
       const text = this.withSrc(caster, line)
-      this.note(text, undefined, this.chanceApplied ? 1 - this.hookBump : 0)
+      this.note(text, undefined, 1)
     }
   }
 
@@ -4076,7 +4176,7 @@ export class Battle {
             : eff.kind === 'strategy_damage' ? '策略伤害'
               : eff.kind === 'grant_cover' ? '援护'
                 : eff.kind === 'heal' ? '恢复' : cn(String(eff.kind))
-        this.note(L.M134((this.curSkill), (name)), undefined, 1 - this.hookBump)
+        this.say('M134', [((this.curSkill)), ((name))], undefined, 1 - this.hookBump)
         return
       }
       this.chanceApplied = true
@@ -4093,7 +4193,7 @@ export class Battle {
           const b = this.triggerUpBonus.get(eff as object) ?? new Map<number, number>()
           b.set(caster.uid, (b.get(caster.uid) ?? 0) + inc)
           this.triggerUpBonus.set(eff as object, b)
-          this.note(L.M135((caster.name), (this.curSkill), (inc)), undefined, 1)
+          this.say('M135', [((caster.name)), ((this.curSkill)), ((inc))], undefined, 1)
         }
       }
     }
@@ -4120,12 +4220,12 @@ export class Battle {
       }
       case 'chance_group': {
         const rate = this.effChance(caster, num(eff.chance, 1))
-        this.note(L.M136((caster.name), (this.curSkill), (Math.round(rate * 100))), undefined, -1)
+        this.say('M136', [((caster.name)), ((this.curSkill)), ((Math.round(rate * 100)))], undefined, -1)
         if (this.rng() > rate) {
-          this.note(L.M011((caster.name), (this.curSkill)))
+          this.emit({ type: 'effect_none', unitName: caster.name, skill: this.curSkill } satisfies EffectNoneEvent)
           return
         }
-        this.note(L.M137((caster.name), (this.curSkill)))
+        this.say('M137', [((caster.name)), ((this.curSkill))])
         for (const o of (eff.outputs as EngineEffect[] | undefined) ?? []) this.applyEffect(caster, targets, o, srcType)
         break
       }
@@ -4273,9 +4373,9 @@ export class Battle {
               ?? (st as { roundRampingChance?: { base?: number; increment?: number } }).roundRampingChance
             if (ramp) {
               const ch = Math.max(0, Math.min(1, num(ramp.base, 1) + num(ramp.increment, 0) * (this.round - 1)))
-              this.note(L.M138((caster.name), (this.curSkill), (Math.round(ch * 100))), undefined, 1)
+              this.say('M138', [((caster.name)), ((this.curSkill)), ((Math.round(ch * 100)))], undefined, 1)
               if (this.rng() > ch) {
-                this.note(L.M011((caster.name), (this.curSkill)), undefined, 2)
+                this.emit({ type: 'effect_none', unitName: caster.name, skill: this.curSkill } satisfies EffectNoneEvent, undefined, 2)
                 continue
               }
             }
@@ -4289,7 +4389,7 @@ export class Battle {
         // 镇静：永不冲突，受到时立即结算
         const prio = CLEANSE_AS_ACTIVE.has(this.curSkillId) ? PRIO.active : PRIO[srcType]
         for (const t of targets) {
-          this.note(L.M139((t.name), (caster.name), (this.curSkill)))
+          this.say('M139', [((t.name)), ((caster.name)), ((this.curSkill))])
           const gone: string[] = []
           t.buffs = t.buffs.filter(b => {
             if (b.treasure) return true   // 宝物效果不可被移除
@@ -4301,8 +4401,8 @@ export class Battle {
             gone.push(cn(b.type))
             return false
           })
-          if (gone.length === 0) this.note(L.M003((t.name)), undefined, 1)
-          else this.note(L.M012((t.name), (gone.join('、'))), undefined, 1)
+          if (gone.length === 0) this.emit({ type: 'remove_none', unitName: t.name } satisfies RemoveNoneEvent, undefined, 1)
+          else this.emit({ type: 'remove_effect', unitName: t.name, removed: gone.join('、') } satisfies RemoveEffectEvent, undefined, 1)
         }
         break
       }
@@ -4313,7 +4413,7 @@ export class Battle {
             type: 'punish_mark', srcName: caster.name, srcSkill: this.curSkill, kind: 'buff',
             srcUid: caster.uid, amount: rate, remaining: 999, srcType, srcStrategy: 0, srcHp: 0, charges: 1,
           })
-          this.note(L.M140((t.name), (Math.round(rate))), undefined, 1)
+          this.say('M140', [((t.name)), ((Math.round(rate)))], undefined, 1)
         }
         break
       }
@@ -4324,7 +4424,7 @@ export class Battle {
           for (const d of dots) {
             const dmg = Math.max(1, Math.round(d.amount * Math.max(1, d.remaining)))
             t.hp = Math.max(0, t.hp - dmg)
-            this.note(L.M141((t.name), (dmg), (t.hp)), undefined, 1)
+            this.say('M141', [((t.name)), ((dmg)), ((t.hp))], undefined, 1)
             if (t.hp <= 0) this.die(t, 1)
           }
           t.buffs = t.buffs.filter(b => b.type !== 'sorcery')
@@ -4341,7 +4441,7 @@ export class Battle {
             srcUid: caster.uid, amount: ch, remaining: 999, srcType, srcStrategy: 0, srcHp: 0,
             markPos: pos, charges: 1,
           })
-          this.note(L.M142((t.name), (Math.round(ch * 100)), (pos)), undefined, 1)
+          this.say('M142', [((t.name)), ((Math.round(ch * 100))), ((pos))], undefined, 1)
         }
         break
       }
@@ -4354,7 +4454,7 @@ export class Battle {
             dueUid: toSelf ? caster.uid : t.uid, casterUid: caster.uid,
             output: outs, srcType, skillName: this.curSkill, selfBound: toSelf, round: this.round,
           })
-          this.note(L.M143((t.name), (this.curSkill)), undefined, 1)
+          this.say('M143', [((t.name)), ((this.curSkill))], undefined, 1)
         }
         break
       }
@@ -4377,8 +4477,8 @@ export class Battle {
             gone.push(cn(b.type))
             return false
           })
-          if (gone.length) this.note(L.M144((t.name), (want.join('、')), (gone.join('、'))), undefined, 1)
-          else this.note(L.M003((t.name)), undefined, 1)
+          if (gone.length) this.say('M144', [((t.name)), ((want.join('、'))), ((gone.join('、')))], undefined, 1)
+          else this.emit({ type: 'remove_none', unitName: t.name } satisfies RemoveNoneEvent, undefined, 1)
         }
         break
       }
@@ -4390,7 +4490,7 @@ export class Battle {
         // 只能清除「优先级不高于自身」的增益：追击(1) 清不掉指挥/被动
         const prio = CLEANSE_AS_ACTIVE.has(this.curSkillId) ? PRIO.active : PRIO[srcType]
         for (const t of targets) {
-          this.note(L.M145((t.name), (caster.name), (this.curSkill)))
+          this.say('M145', [((t.name)), ((caster.name)), ((this.curSkill))])
           const gone: string[] = []
           t.buffs = t.buffs.filter(b => {
             if (b.treasure) return true   // 宝物效果不可被移除
@@ -4399,8 +4499,8 @@ export class Battle {
             gone.push(cn(b.type))
             return false
           })
-          if (gone.length === 0) this.note(L.M003((t.name)), undefined, 1)
-          else this.note(L.M012((t.name), (gone.join('、'))), undefined, 1)
+          if (gone.length === 0) this.emit({ type: 'remove_none', unitName: t.name } satisfies RemoveNoneEvent, undefined, 1)
+          else this.emit({ type: 'remove_effect', unitName: t.name, removed: gone.join('、') } satisfies RemoveEffectEvent, undefined, 1)
         }
         break
       }
@@ -4447,7 +4547,9 @@ export class Battle {
             srcUid: caster.uid, amount, remaining: 999, srcType, srcStrategy: 0, srcHp: 0,
             chance: base, every, inc, hits: 0,
           })
-          this.note(L.M146((t.name), (this.curSkill)), undefined, 1)
+          this.emit({
+            type: 'status_apply', toName: t.name, skill: this.curSkill, applied: true,
+          } satisfies StatusApplyEvent, undefined, 1)
         }
         break
       }
@@ -4538,12 +4640,12 @@ export class Battle {
 
   private castSkill(caster: Unit, skill: EngineSkill, forceTarget?: Unit) {
     if (!this.teamConditionOk(caster, skill)) {
-      this.note(L.M147((caster.name), (skill.name)), undefined, 1)
+      this.say('M147', [((caster.name)), ((skill.name))], undefined, 1)
       return
     }
     if ((skill as { settleOnFirstRound?: boolean }).settleOnFirstRound && this.round === 0) {
       this.pendingSettleFirst.push({ ownerUid: caster.uid, skillId: skill.id })
-      this.note(L.M148((caster.name), (skill.name)), undefined, 1)
+      this.say('M148', [((caster.name)), ((skill.name))], undefined, 1)
       return
     }
     if ((skill as { actLayer?: unknown }).actLayer) {
@@ -4560,7 +4662,7 @@ export class Battle {
       caster.treasureUsed?.add('迸发')
       const extra = this.candidates(caster, rangeOf(caster), false).find(x => !targets.includes(x))
       if (extra) {
-        this.note(L.M149((caster.name), (extra.name)), undefined, 1)
+        this.say('M149', [((caster.name)), ((extra.name))], undefined, 1)
         this.castSkill(caster, skill, extra)
       }
     }
@@ -4596,7 +4698,10 @@ export class Battle {
           count: num(ig.count, 7), rate: num(ig.rate, 0.5),
           allies: new Set(targets.map(t => t.uid)), punish: ig.punish ?? [],
         })
-        this.note(L.M150((caster.name), (skill.name), (num(ig.count, 7))), undefined, 1)
+        this.emit({
+          type: 'status_apply', toName: caster.name, skill: skill.name, applied: true,
+          charges: num(ig.count, 7),
+        } satisfies StatusApplyEvent, undefined, 1)
       }
     }
     const ohCfg = (skill as { onHurt?: { victim?: string } }).onHurt
@@ -4627,7 +4732,7 @@ export class Battle {
       const ohObj = (skill as { onHurt?: { output?: unknown } }).onHurt
       if (skill.type === 'command' && ohObj && !Array.isArray(ohObj) && !ohObj.output) {
         // 反击型指挥（盲侯奋勇）：output 是受击后的载荷，不在准备回合执行
-        this.note(L.M151((caster.name), (skill.name)), undefined, prevIndent)
+        this.say('M151', [((caster.name)), ((skill.name))], undefined, prevIndent)
         return
       }
       const rr = patch?.roundRepeat ?? (skill as { roundRepeat?: { startRound?: number; endRound?: number; rate?: number | number[] } }).roundRepeat
@@ -4671,10 +4776,12 @@ export class Battle {
             rateInc: num((rr as { rateIncrementPerRound?: number }).rateIncrementPerRound, 0),
             independent: (rr as { independentRolls?: boolean }).independentRolls === true,
           })
-          this.note(L.M152((t.name), (names.join('】【'))), undefined, 1)
+          this.emit({
+            type: 'status_apply', toName: t.name, skill: names.join('】【'), applied: true, prep: true,
+          } satisfies StatusApplyEvent, undefined, 1)
         }
         if ((this.cur ? this.cur.lines.length : 0) > before) {
-          this.cur?.lines.splice(before, 0, { text: `【${caster.name}】发动【${skill.name}】！`, indent: prevIndent })
+          this.cur?.lines.splice(before, 0, { text: `【${caster.name}】发动【${skill.name}】！`, indent: prevIndent, level: 1 })
         }
         return
       }
@@ -4699,7 +4806,7 @@ export class Battle {
         this.curSkill = skill.name
         this.curSkillObj = skill
         this.curSkillOwner = caster
-        this.note(L.M153((caster.name), (skill.name)), undefined, 1)
+        this.say('M153', [((caster.name)), ((skill.name))], undefined, 1)
         this.output(caster, [t], rb.output, skill.type)
         this.curSkill = prevS
         this.curSkillObj = prevO
@@ -4732,7 +4839,7 @@ export class Battle {
       if (rep) {
         const rr = num(rep.recastRate, 1)
         if (rr < 1 && this.rng() > rr) {
-          this.note(L.M154((caster.name), (skill.name)), undefined, 1)
+          this.say('M154', [((caster.name)), ((skill.name))], undefined, 1)
         } else {
           if (!rep.everyCast) caster.buffs = caster.buffs.filter(b => b !== rep)
           this.repeating = true
@@ -4740,7 +4847,7 @@ export class Battle {
           const prevIgnore = this.forceIgnoreStrategy
           this.damageScale = rep.amount > 0 && rep.amount < 1 ? rep.amount : 0.5
           this.forceIgnoreStrategy = num(rep.ignoreStrategyPct, 0)
-          this.note(L.M155((caster.name), (skill.name)))
+          this.say('M155', [((caster.name)), ((skill.name))])
           try {
             this.castSkill(caster, skill)
           } finally {
@@ -4818,12 +4925,17 @@ export class Battle {
       const oh2 = (skill as { onHurt?: { victim?: string } }).onHurt
       if (tmt2) {
         for (const t of targets) {
-          this.note(L.M156((t.name), (skill.name), (num(tmt2.endRound, 4))), undefined, 1)
+          this.emit({
+            type: 'status_apply', toName: t.name, skill: skill.name, applied: true,
+            duration: num(tmt2.endRound, 4),
+          } satisfies StatusApplyEvent, undefined, 1)
         }
         produced = 1
       } else if (oh2 && !Array.isArray(oh2) && oh2.victim === 'locked') {
         for (const t of targets) {
-          this.note(L.M157((t.name), (skill.name)), undefined, 1)
+          this.emit({
+            type: 'status_apply', toName: t.name, skill: skill.name, applied: true,
+          } satisfies StatusApplyEvent, undefined, 1)
         }
         produced = 1
       }
@@ -4835,6 +4947,7 @@ export class Battle {
         ? `【${caster.name}】的【${skill.name}】已生效。`
         : `【${caster.name}】发动【${skill.name}】！${this.rateStatSuffix(caster, skill)}`,
       indent: prevIndent,
+      level: 1,
     })
     const ck = `${caster.uid}:${skill.id}`
     this.skillCasts.set(ck, (this.skillCasts.get(ck) ?? 0) + 1)
@@ -4859,7 +4972,7 @@ export class Battle {
             const prevO = this.curSkillObj
             this.curSkill = s2.name
             this.curSkillObj = s2
-            this.note(L.M158((caster.name), (s2.name), (max)))
+            this.say('M158', [((caster.name)), ((s2.name)), ((max))])
             this.output(caster, this.targetsFor(caster, s2), cfg.triggerOutput, s2.type)
             this.curSkill = prevS
             this.curSkillObj = prevO
@@ -4870,7 +4983,7 @@ export class Battle {
             const types = list.map(x => String((x as { type?: string }).type ?? ''))
             const before = caster.buffs.length
             caster.buffs = caster.buffs.filter(b => !(b.srcSkill === s2.name && types.includes(b.type)))
-            if (caster.buffs.length < before) this.note(L.M159((caster.name), (s2.name)), undefined, 1)
+            if (caster.buffs.length < before) this.say('M159', [((caster.name)), ((s2.name))], undefined, 1)
           }
         } else {
           this.mainStack.set(key, stack)
@@ -4910,7 +5023,7 @@ export class Battle {
       for (const b of list) {
         b.remaining--
         if (b.remaining <= 0 && b.srcName) {
-          this.note(L.M160((u.name), (b.srcName), (b.srcSkill), (cn(b.type))))
+          this.say('M160', [((u.name)), ((b.srcName)), ((b.srcSkill)), ((cn(b.type)))])
         }
       }
       u.buffs = u.buffs.filter(b => b.clock !== 'round' || b.remaining > 0)
@@ -4955,8 +5068,11 @@ export class Battle {
     const dmg = Math.max(1, Math.round(dmgIn))
     u.hp = Math.max(0, u.hp - dmg)
     u.wounded = Math.min(u.wounded + dmg * WOUND_RATIO, u.maxHp - u.hp)
-    this.note(L.M161((srcName), (srcSkill), (u.name), (dmg)))
-    this.note(L.M162((u.name), (dmg), (u.hp)), undefined, 1)
+    this.say('M161', [((srcName)), ((srcSkill)), ((u.name)), ((dmg))])
+    this.emit({
+      type: 'damage', toName: u.name, amount: dmg, hpAfter: u.hp,
+      fromName: srcName, skill: srcSkill, damageKind: 'dot',
+    } satisfies DamageEvent, undefined, 1)
     if (u.hp <= 0) this.die(u)
   }
 
@@ -4991,7 +5107,7 @@ export class Battle {
           gone.push(cn(x.type))
           return false
         })
-        if (gone.length) this.note(L.M163((u.name), (cn(b.type)), (gone.join('、'))), undefined, 1)
+        if (gone.length) this.say('M163', [((u.name)), ((cn(b.type))), ((gone.join('、')))], undefined, 1)
       }
       // 木械：受妖术/恐慌/动摇 -30%，受火攻/燃烧 +15%
       let k = (u.troopTraits ?? []).includes('木械')
@@ -5025,7 +5141,7 @@ export class Battle {
           type: 'rampage', srcName: u.name, srcSkill: '惧火', kind: 'control',
           srcUid: u.uid, amount: 0, remaining: 2, srcType: 'passive', srcStrategy: 0, srcHp: 0,
         } as Buff)
-        this.note(L.M164((u.name)))
+        this.say('M164', [((u.name))])
       }
     }
   }
@@ -5061,8 +5177,8 @@ export class Battle {
             type: 'command_immune', srcName: u.name, srcSkill: s.name, srcUid: u.uid,
             kind: 'buff', amount: 1, remaining: 999, srcType: 'passive', srcStrategy: 0, srcHp: 0,
           })
-          this.note(L.M165((u.name), (s.name)))
-          this.note(L.M166((u.name)), undefined, 1)
+          this.say('M165', [((u.name)), ((s.name))])
+          this.say('M166', [((u.name))], undefined, 1)
         }
         if (s.initialOutput && s.type !== 'command') {
           const prevS = this.curSkill
@@ -5112,7 +5228,7 @@ export class Battle {
             type: f, srcName: u.name, srcSkill: sk.name, srcUid: u.uid,
             kind: 'buff', amount: 1, remaining: 999, srcType: sk.type, srcStrategy: 0, srcHp: 0,
           })
-          this.note(L.M167((u.name), (sk.name)))
+          this.say('M167', [((u.name)), ((sk.name))])
         }
       }
     }
@@ -5140,7 +5256,7 @@ export class Battle {
         // 主战法非主动时，本战法不生效（乘间击隙这类）
         if ((s as unknown as { afterMainActiveStacks?: unknown }).afterMainActiveStacks
           && (u.skills[0] as unknown as { type?: string } | undefined)?.type !== 'active') {
-          this.note(L.M168((u.name), (s.name)))
+          this.say('M168', [((u.name)), ((s.name))])
           continue
         }
         if (s.type === 'command' && s.phase === 'prep') this.castSkill(u, s)
@@ -5158,7 +5274,7 @@ export class Battle {
       const hb = SKILL_PATCHES[sk.id]?.hpBoost
       if (!hb) continue
       if (SKILL_PATCHES[sk.id]?.requireMainDamage && !this.mainHasDamage(u)) {
-        this.note(L.M169((u.name), (sk.name)), undefined, 1)
+        this.say('M169', [((u.name)), ((sk.name))], undefined, 1)
         continue
       }
       const pct = (u.hp / u.maxHp) * 100
@@ -5170,7 +5286,7 @@ export class Battle {
       this.hpBoostFired.set(key, fired)
       const prevS = this.curSkill
       this.curSkill = sk.name
-      this.note(L.M170((u.name), (crossed.join('%、')), (sk.name), (Math.round(hb.boost * 100))), undefined, 1)
+      this.say('M170', [((u.name)), ((crossed.join('%、'))), ((sk.name)), ((Math.round(hb.boost * 100)))], undefined, 1)
       this.applyStatus(u, u, { type: 'trigger_boost', rate: hb.boost, duration: 1 } as EngineStatus, 'passive')
       this.curSkill = prevS
     }
@@ -5192,9 +5308,9 @@ export class Battle {
     const confused = hasBuff(u, 'confusion')
     const silent = hasBuff(u, 'hesitation') || hasBuff(u, 'self_hesitation')
     const coward = hasBuff(u, 'cowardice') || hasBuff(u, 'self_cowardice')
-    if (confused) this.note(L.M171((u.name)))
-    else if (silent) this.note(L.M172((u.name)))
-    if (coward) this.note(L.M173((u.name)))
+    if (confused) this.say('M171', [((u.name))])
+    else if (silent) this.say('M172', [((u.name))])
+    if (coward) this.say('M173', [((u.name))])
 
     // 指挥·回合型：每回合行动时判定一次
     if (!confused) {
@@ -5208,11 +5324,11 @@ export class Battle {
         // 由友军行动触发的指挥（ally_*）不该由自己每回合凭空释放
         if (s.roundTrigger && s.roundTrigger !== 'on_act') continue
         const rate = this.castRate(u, Math.min(1, s.triggerRate ?? 1), s)
-        this.note(L.M004((u.name), (s.name), (Math.round(rate * 100))))
+        this.emit({ type: 'trigger_chance', unitName: u.name, skill: s.name, chance: Math.round(rate * 100) } satisfies TriggerChanceEvent)
         const ok = this.rng() < rate
         this.markRateResult(u, s, ok)
         if (ok) this.castSkill(u, s)
-        else this.note(L.M005((u.name), (s.name)), undefined, 1)
+        else this.emit({ type: 'trigger_fail', unitName: u.name, skill: s.name } satisfies TriggerFailEvent, undefined, 1)
       }
     }
 
@@ -5232,8 +5348,8 @@ export class Battle {
           this.castSkill(u, sk3)
         }
         const rate = this.castRate(u, Math.min(1, s.triggerRate ?? 1), s)
-        this.note(L.M004((u.name), (s.name), (Math.round(rate * 100))))
-        if (this.rng() >= rate) { this.markRateResult(u, s, false); this.note(L.M005((u.name), (s.name)), undefined, 1); continue }
+        this.emit({ type: 'trigger_chance', unitName: u.name, skill: s.name, chance: Math.round(rate * 100) } satisfies TriggerChanceEvent)
+        if (this.rng() >= rate) { this.markRateResult(u, s, false); this.emit({ type: 'trigger_fail', unitName: u.name, skill: s.name } satisfies TriggerFailEvent, undefined, 1); continue }
         this.markRateResult(u, s, true)
         if (s.prepare) {
           // 试图发动准备主战法时触发（谋定后动）
@@ -5255,7 +5371,7 @@ export class Battle {
             } else if ((!jp.mainSkillOnly || isMain) && this.rng() <= jp.amount) {
               const skip = num(jp.turns, 1)
               turns = Math.max(0, turns - skip)
-              this.note(L.M174((u.name), (s.name), (skip)), undefined, 1)
+              this.say('M174', [((u.name)), ((s.name)), ((skip))], undefined, 1)
               if (jp.charges !== undefined) {
                 jp.charges--
                 if (jp.charges <= 0) u.buffs = u.buffs.filter(b => b !== jp)
@@ -5267,7 +5383,7 @@ export class Battle {
             continue
           }
           u.pending.push({ due: this.round + turns, skill: s })
-          this.note(L.M175((this.round), (u.name), (s.name), (turns)))
+          this.say('M175', [((this.round)), ((u.name)), ((s.name)), ((turns))])
         } else {
           this.castSkill(u, s)
         }
@@ -5280,14 +5396,14 @@ export class Battle {
       const lianShe = (u.troopTraits ?? []).includes('连射')
         && (this.round === 1 || this.rng() < 0.3)
       const jin = this.treasureItem(u, '劲弩')
-      if (jin && this.round === 1) this.note(L.M176((u.name)), undefined, 1)
+      if (jin && this.round === 1) this.say('M176', [((u.name))], undefined, 1)
       const hits = jin && this.round === 1 ? 0 : 1 + (hasType(u, 'combo') ? 1 : 0) + (lianShe ? 1 : 0)
-      if (lianShe) this.note(L.M177((u.name)))
+      if (lianShe) this.say('M177', [((u.name))])
       let tgt = this.pickBasicTarget(u)
       for (let h = 0; h < hits; h++) {
         if (!tgt || !tgt.alive) tgt = this.pickBasicTarget(u)
         if (!tgt) {
-          if (h === 0) this.note(L.M013((u.name)))
+          if (h === 0) this.say('M013', [((u.name))])
           break
         }
         const prevT = this.curType
@@ -5306,7 +5422,7 @@ export class Battle {
             this.curType = prevT
           }
           this.curSkill = prevSkill
-          if (all.length) this.note(L.M178((u.name)), undefined, 1)
+          if (all.length) this.say('M178', [((u.name))], undefined, 1)
         }
         // 毒矢：普攻后随机挂动摇/恐慌/妖术（伤害率 80%，1 回合）
         if ((u.troopTraits ?? []).includes('毒矢') && tgt.alive) {
@@ -5315,13 +5431,13 @@ export class Battle {
             type: pickT, srcName: u.name, srcSkill: '毒矢', srcUid: u.uid, kind: 'dot',
             amount: 80, remaining: 1, srcType: 'passive', srcStrategy: statOf(u, 'strategy'), srcHp: u.hp,
           })
-          this.note(L.M179((u.name), (tgt.name), (cn(pickT))))
+          this.say('M179', [((u.name)), ((tgt.name)), ((cn(pickT)))])
         }
         // 点燃：普攻后额外触发一次目标身上的燃烧
         if ((u.troopTraits ?? []).includes('点燃') && tgt.alive) {
           const burns = tgt.buffs.filter(b => b.kind === 'dot' && b.type === 'burning')
           for (const b of burns) {
-            this.note(L.M180((u.name)))
+            this.say('M180', [((u.name))])
             const bsrc = { ...u, hp: b.srcHp, base: { ...u.base, strategy: b.srcStrategy } } as Unit
             this.damage(bsrc, tgt, 'strategy', b.amount, true)
           }
@@ -5333,7 +5449,7 @@ export class Battle {
             type: 'block_heal', srcName: u.name, srcSkill: '绝援', srcUid: u.uid, kind: 'control',
             amount: 0, remaining: 1, srcType: 'passive', srcStrategy: 0, srcHp: 0,
           })
-          this.note(L.M181((u.name), (tgt.name)))
+          this.say('M181', [((u.name)), ((tgt.name))])
         }
         for (const sk of u.skills) this.bumpCounter(u, sk.id, sk.name, 'basicAttack')
         this.bumpAllyEvent(u, 'allyActive')
@@ -5347,9 +5463,9 @@ export class Battle {
           if (ob.endRound !== undefined && this.round > num(ob.endRound, 8)) continue
           if (!tgt.alive) continue
           const ch = num(ob.rate, 1)
-          this.note(L.M014((u.name), (s.name), (Math.round(ch * 100))), undefined, 1)
+          this.emit({ type: 'effect_chance', unitName: u.name, skill: s.name, chance: Math.round(ch * 100) } satisfies EffectChanceEvent, undefined, 1)
           if (this.rng() > ch) {
-            this.note(L.M015((u.name), (s.name)), undefined, 2)
+            this.emit({ type: 'effect_none', unitName: u.name, skill: s.name } satisfies EffectNoneEvent, undefined, 2)
             continue
           }
           const prevS = this.curSkill
@@ -5372,9 +5488,9 @@ export class Battle {
           if (!bp?.output?.length || !tgt.alive) continue
           if (bp.targetFactionNotSelf && tgt.faction === u.faction) continue
           const ch = num(bp.rate, 1)
-          this.note(L.M014((u.name), (s.name), (Math.round(ch * 100))), undefined, 1)
+          this.emit({ type: 'effect_chance', unitName: u.name, skill: s.name, chance: Math.round(ch * 100) } satisfies EffectChanceEvent, undefined, 1)
           if (this.rng() > ch) {
-            this.note(L.M015((u.name), (s.name)), undefined, 2)
+            this.emit({ type: 'effect_none', unitName: u.name, skill: s.name } satisfies EffectNoneEvent, undefined, 2)
             continue
           }
           const prevS = this.curSkill
@@ -5397,7 +5513,7 @@ export class Battle {
           const around = this.units.filter(x =>
             x.alive && x.side !== u.side && x !== scTgt && Math.abs(x.pos - scTgt.pos) <= 1)
           for (const n of around) {
-            this.note(L.M182((u.name), (n.name)))
+            this.say('M182', [((u.name)), ((n.name))])
             this.damage(u, n, 'physical', 40, false, true, 'split')
           }
         }
@@ -5406,7 +5522,7 @@ export class Battle {
           const near = this.units.filter(x =>
             x.alive && x.side !== u.side && x !== jiSheTgt && Math.abs(x.pos - jiSheTgt.pos) <= 1)
           for (const n of near) {
-            this.note(L.M183((u.name), (n.name)))
+            this.say('M183', [((u.name)), ((n.name))])
             this.damage(u, n, 'physical', 50, false, true, 'split')
           }
         }
@@ -5446,11 +5562,11 @@ export class Battle {
           this.bumpAttemptEvery(u)
           this.bumpAllyActEvery(u)
           const rate = this.castRate(u, Math.min(1, s.triggerRate ?? 1), s)
-          this.note(L.M004((u.name), (s.name), (Math.round(rate * 100))))
+          this.emit({ type: 'trigger_chance', unitName: u.name, skill: s.name, chance: Math.round(rate * 100) } satisfies TriggerChanceEvent)
           // 疾击其后例外：每段伤害率与目标都独立判定，不锁定本次普攻目标
           const pursuitTgt = this.lastBasicTarget ?? tgt
           if (this.rng() < rate) this.castSkill(u, s, s.id === 'jiji_qihou' ? undefined : pursuitTgt)
-          else this.note(L.M005((u.name), (s.name)), undefined, 1)
+          else this.emit({ type: 'trigger_fail', unitName: u.name, skill: s.name } satisfies TriggerFailEvent, undefined, 1)
           if (!this.still(u)) return
         }
       }
@@ -5471,11 +5587,11 @@ export class Battle {
       try {
         rt = resolveTreasure(u.treasure)
       } catch (err) {
-        this.note(L.M184((u.name), ((err as Error).message)))
+        this.say('M184', [((u.name)), (((err as Error).message))])
         continue
       }
       if (rt.policy) {
-        this.note(L.M185((u.name), (rt.name)))
+        this.say('M185', [((u.name)), ((rt.name))])
         continue
       }
       u.treasureItems = [
@@ -5512,7 +5628,7 @@ export class Battle {
           percent: st.percent === true,
           charges: st.charges === undefined ? undefined : num(st.charges, 1),
         })
-        this.note(L.M186((u.name), (p.name), (u.name), (p.desc)))
+        this.say('M186', [((u.name)), ((p.name)), ((u.name)), ((p.desc))])
       }
     }
     this.endSection()
@@ -5549,7 +5665,7 @@ export class Battle {
         type: 'insight', srcName: '设施', srcSkill: '军机营', kind: 'buff', srcUid: insightTarget.uid,
         amount: 0, remaining: 1, srcType: 'passive', srcStrategy: 0, srcHp: 0,
       })
-      this.note(L.M187((insightTarget.name)), undefined, 1)
+      this.say('M187', [((insightTarget.name))], undefined, 1)
 
       // 疾风营：我军全体首回合速度 +10
       this.note(camps[1].label)
@@ -5559,7 +5675,7 @@ export class Battle {
           type: 'speed_buff', srcName: '设施', srcSkill: '疾风营', kind: 'buff', srcUid: u.uid,
           amount: 10, remaining: 1, srcType: 'passive', srcStrategy: 0, srcHp: 0,
         })
-        this.note(L.M188((u.name), (statOf(u, 'speed').toFixed(1))), undefined, 1)
+        this.say('M188', [((u.name)), ((statOf(u, 'speed').toFixed(1)))], undefined, 1)
       }
 
       // 尚武营：我军单体首次伤害无视兵种相克
@@ -5569,7 +5685,7 @@ export class Battle {
         type: 'ignore_troop_counter', srcName: '设施', srcSkill: '尚武营', kind: 'buff', srcUid: wuTarget.uid,
         amount: 0, remaining: 999, srcType: 'passive', srcStrategy: 0, srcHp: 0, charges: 1,
       })
-      this.note(L.M189((wuTarget.name)), undefined, 1)
+      this.emit({ type: 'status_apply', toName: wuTarget.name, skill: '无视兵种相克(设施)', applied: true } satisfies StatusApplyEvent, undefined, 1)
 
       // 铁壁营：我军单体 100% 规避首次伤害
       const tieTarget = team[Math.floor(this.rng() * team.length)]
@@ -5578,7 +5694,7 @@ export class Battle {
         type: 'evasion', srcName: '设施', srcSkill: '铁壁营', kind: 'buff', srcUid: tieTarget.uid,
         amount: 0, remaining: 999, srcType: 'passive', srcStrategy: 0, srcHp: 0, charges: 1,
       })
-      this.note(L.M190((tieTarget.name)), undefined, 1)
+      this.emit({ type: 'status_apply', toName: tieTarget.name, skill: '规避(设施)', applied: true } satisfies StatusApplyEvent, undefined, 1)
     }
     this.endSection()
   }
@@ -5594,7 +5710,7 @@ export class Battle {
       const [faction, n] = [...count.entries()].sort((a, b) => b[1] - a[1])[0] ?? ['', 0]
       if (n < 2) continue
       const pct = n >= 3 ? 10 : 8
-      this.note(L.M191((side === 'atk' ? '攻方' : '防方'), (n), (faction), (pct)))
+      this.say('M191', [((side === 'atk' ? '攻方' : '防方')), ((n)), ((faction)), ((pct))])
       for (const u of team.filter(x => x.faction === faction)) {
         for (const type of ['attack_buff', 'defense_buff', 'strategy_buff', 'speed_buff']) {
           u.buffs.push({
@@ -5625,7 +5741,7 @@ export class Battle {
           type: 'command_immune', srcName: u.name, srcSkill: '野性', srcUid: u.uid,
           kind: 'buff', amount: 1, remaining: 999, srcType: 'passive', srcStrategy: 0, srcHp: 0,
         })
-        this.note(L.M192((u.name)), undefined, 1)
+        this.say('M192', [((u.name))], undefined, 1)
       }
       if (st('疾行')) add('priority', 0, 3, '疾行')
       if (st('先发')) add('priority', 0, 2, '先发')
@@ -5646,7 +5762,7 @@ export class Battle {
         for (const t of u.traitLog ?? []) {
           if (seen.has(t.name)) continue
           seen.add(t.name)
-          this.note(L.M193((u.name), (t.name)))
+          this.say('M193', [((u.name)), ((t.name))])
           for (const line of t.lines) this.note(line)
         }
       }
@@ -5672,7 +5788,7 @@ export class Battle {
         if (!rule || n < 2) continue
         const pct = n >= rule.at ? 10 : 5
         const names = rule.attrs.map(a => a[1]).join('、')
-        this.note(L.M194((side === 'atk' ? '攻方' : '防方'), (n), (rule.label), (names), (pct)))
+        this.say('M194', [((side === 'atk' ? '攻方' : '防方')), ((n)), ((rule.label)), ((names)), ((pct))])
         for (const u of team.filter(x => x.troop === troop)) {
           for (const [type] of rule.attrs) {
             u.buffs.push({
@@ -5790,7 +5906,7 @@ export class Battle {
     if (slot === null) {
       const pool = this.candidates(u, rangeOf(u), hasBuff(u, 'rampage'))
       const tgt = pool.length ? pool[Math.floor(this.rng() * pool.length)] : null
-      if (!tgt) this.note(L.M013((u.name)))
+      if (!tgt) this.say('M013', [((u.name))])
       if (tgt) {
         const prevT = this.curType
         this.curType = 'basic' as typeof this.curType
@@ -5835,7 +5951,7 @@ export class Battle {
           if (!u.alive || !tr.allies.has(u.uid)) continue
           const mark = u.buffs.find(b => b.type === 'birui_mark' && b.srcUid === tr.casterUid)
           if (!mark) continue
-          this.runMagnitudeTrigger(tr, u)
+          this.tryMagnitudeTrigger(tr, u)
         }
       }
       this.tickRoundClock()
@@ -5864,7 +5980,7 @@ export class Battle {
   }
 }
 
-export function runBattle(seed: number, ours: UnitSeed[], foes: UnitSeed[], capture = false): { win: Win; log: string[]; groups: LogGroup[]; stats: BattleStats; final: { name: string; side: 'atk' | 'def'; pos: number; hp: number; maxHp: number; alive: boolean; morale: number; wounded: number }[] } {
+export function runBattle(seed: number, ours: UnitSeed[], foes: UnitSeed[], capture = false): { win: Win; log: string[]; groups: LogGroup[]; stats: BattleStats; events: BattleEvent[]; final: { name: string; side: 'atk' | 'def'; pos: number; hp: number; maxHp: number; alive: boolean; morale: number; wounded: number }[] } {
   const b = new Battle(seed, ours, foes, capture)
   const win = b.run()
   if (b.cur) { b.cur.hp = 0; b.groups.push(b.cur); b.cur = null }
@@ -5872,5 +5988,5 @@ export function runBattle(seed: number, ours: UnitSeed[], foes: UnitSeed[], capt
     name: u.name, side: u.side, pos: u.pos, hp: Math.max(0, Math.round(u.hp)),
     maxHp: u.maxHp, alive: u.alive, morale: u.morale ?? 100, wounded: Math.round(u.wounded),
   }))
-  return { win, log: b.log, groups: b.groups, final, stats: b.getStats() }
+  return { win, log: b.log, groups: b.groups, final, stats: b.getStats(), events: b.events }
 }

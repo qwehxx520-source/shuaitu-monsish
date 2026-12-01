@@ -33,7 +33,7 @@ export const TRAITS: Trait[] = [
 /** 已实装的特性：出师·持重 + 昂扬/审慎 + 砥砺 */
 const IMPLEMENTED = new Set(['chushi_chizhong', 'dili', 'angyang_gong', 'angyang_mou', 'shenshen_gong', 'shenshen_mou', 'zongheng', 'jingjin'])
 
-export default function Traits({ onClose, onSelect, onRemove, appliedId, selectable }: {
+export default function Traits({ onClose, onSelect, onRemove, appliedId, selectable, embedded }: {
   onClose?: () => void
   /** 应用到当前武将 */
   onSelect?: (t: Trait) => void
@@ -42,48 +42,52 @@ export default function Traits({ onClose, onSelect, onRemove, appliedId, selecta
   /** 当前武将已应用的特性 id */
   appliedId?: string
   selectable?: boolean
+  /** 嵌入到合并图鉴时，不渲染自己的头部 */
+  embedded?: boolean
 }) {
   const [sel, setSel] = useState<Trait | null>(null)
 
   return (
-    <div className="tb">
-      <header className="tb-hd">
-        {onClose && <BackButton onClick={onClose} />}
-        <span className="tb-title">{selectable ? '特性图鉴 · 选择' : '特性'}</span>
-        <span className="tb-count">{TRAITS.length}</span>
-      </header>
+    <div className="tr">
+      {!embedded && (
+        <header className="tr-hd">
+          {onClose && <BackButton onClick={onClose} />}
+          <span className="tr-title">{selectable ? '特性图鉴 · 选择' : '特性'}</span>
+          <span className="tr-count">{TRAITS.length}</span>
+        </header>
+      )}
 
-      <div className="tb-grid">
+      <div className="tr-grid">
         {TRAITS.map(t => (
-          <button key={t.id} className={'tb-card' + (appliedId === t.id ? ' on' : '')}
+          <button key={t.id} className={'tr-card' + (appliedId === t.id ? ' on' : '')}
             onClick={() => setSel(t)}>
             <img src={`/ui/traits/${t.img}.webp`} alt={t.name}
               onError={e => { (e.currentTarget as HTMLImageElement).src = `/ui/traits/${t.img}.png` }} />
-            <span className="tb-vlabel">{t.short}</span>
+            <span className="tr-vlabel">{t.short}</span>
           </button>
         ))}
       </div>
 
       {sel && (
-        <div className="tb-mask" onClick={() => setSel(null)}>
-          <div className="tb-sheet" onClick={e => e.stopPropagation()}>
-            <button className="tb-x" onClick={() => setSel(null)} aria-label="关闭">×</button>
-            <img className="tb-art" src={`/ui/traits/${sel.img}.webp`} alt={sel.name}
+        <div className="tr-mask" onClick={() => setSel(null)}>
+          <div className="tr-sheet" onClick={e => e.stopPropagation()}>
+            <button className="tr-x" onClick={() => setSel(null)} aria-label="关闭">×</button>
+            <img className="tr-art" src={`/ui/traits/${sel.img}.webp`} alt={sel.name}
               onError={e => { (e.currentTarget as HTMLImageElement).src = `/ui/traits/${sel.img}.png` }} />
-            <div className="tb-name">{sel.name}</div>
-            <div className="tb-tag">{sel.group}</div>
-            <p className="tb-desc">{sel.desc}</p>
-            {sel.note && <p className="tb-note">{sel.note}</p>}
+            <div className="tr-name">{sel.name}</div>
+            <div className="tr-tag">{sel.group}</div>
+            <p className="tr-desc">{sel.desc}</p>
+            {sel.note && <p className="tr-note">{sel.note}</p>}
             {selectable && (
-              <div className="tb-acts">
+              <div className="tr-acts">
                 <button
-                  className="tb-apply"
+                  className="tr-apply"
                   disabled={!IMPLEMENTED.has(sel.id) || !onSelect}
                   onClick={() => { onSelect?.(sel); setSel(null) }}
                 >
                   {IMPLEMENTED.has(sel.id) ? '应用到当前武将' : '暂未实装'}
                 </button>
-                <button className="tb-remove" disabled={!onRemove} onClick={() => { onRemove?.(); setSel(null) }}>
+                <button className="tr-remove" disabled={!onRemove} onClick={() => { onRemove?.(); setSel(null) }}>
                   卸下
                 </button>
               </div>

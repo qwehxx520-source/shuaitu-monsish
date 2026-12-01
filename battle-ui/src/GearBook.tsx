@@ -3,6 +3,8 @@ import { GEAR_GROUPS, GEAR_QUALITY_COLOR, topTier, type GearGroup, type GearTier
 import { GEAR_INFO, FORGE_GROUPS, type GearInfo } from './engine/gearextra'
 import './gear-book.css'
 import BackButton from './BackButton'
+import { AFFIX_LABEL, affixTier } from './gearLabels'
+import type { TreasureLoadout } from './engine/types'
 
 const TYPES = ['全部', '弓', '长兵', '刀', '剑', '扇', '其他'] as const
 
@@ -58,7 +60,29 @@ function savePresets(m: PresetMap) {
   try { localStorage.setItem(PRESET_KEY, JSON.stringify(m)) } catch { /* 忽略 */ }
 }
 
-export default function GearBook({ onClose }: { onClose: () => void }) {
+/** 预设 → 战斗用宝物配置 */
+export function presetToLoadout(tierId: number, p: Preset, inf: GearInfo): TreasureLoadout {
+  const idx = Object.keys(p.forge ?? {})[0]
+  const ef = idx === undefined
+    ? null
+    : (FORGE_GROUPS.find(g => g.id === inf.fg)?.effects ?? [])[Number(idx)]
+  return {
+    tierId,
+    lv: [p.lv?.[0] ?? 0, p.lv?.[1] ?? 0, p.lv?.[2] ?? 0],
+    forge: ef && idx !== undefined ? { name: ef.name, value: p.forge[Number(idx)] } : undefined,
+  }
+}
+
+export default function GearBook({ onClose, onPick, selectedTierId, onClear }: {
+  onClose: () => void
+  /** 选择模式：点卡片直接选中并回传 */
+  onPick?: (loadout: TreasureLoadout) => void
+  /** 选择模式下已穿戴的宝物，用于高亮 */
+  selectedTierId?: number
+  /** 选择模式下允许卸下 */
+  onClear?: () => void
+}) {
+  const picking = !!onPick
   const [type, setType] = useState<(typeof TYPES)[number]>('全部')
   const [q, setQ] = useState('')
   const [sel, setSel] = useState<GearGroup | null>(null)
@@ -69,7 +93,7 @@ export default function GearBook({ onClose }: { onClose: () => void }) {
   const [presets, setPresets] = useState<PresetMap>(() => loadPresets())
   const [presetIdx, setPresetIdx] = useState(-1)
   const [showPresets, setShowPresets] = useState(false)
-  const [view, setView] = useState<'book' | 'lib'>('book')
+  const [view, setView] = useState<'book' | 'lib'>(picking ? 'lib' : 'book')
   const [readOnly, setReadOnly] = useState(false)
   const [roName, setRoName] = useState('')
 
@@ -156,36 +180,25 @@ export default function GearBook({ onClose }: { onClose: () => void }) {
     setPresets(next); savePresets(next)
   }
 
-  /** 宝物库里的一条摘要：强化次数 / 锻造词条 */
-  const presetLv = (p: Preset, inf: GearInfo) => {
-    const n = inf.q === '精品' ? 1 : 2
-    const parts = inf.e.slice(0, n).map((ef, i) => `${ef.name}+${p.lv?.[i] ?? 0}`)
-    return parts.join(' / ') || '0'
-  }
-  const presetForge = (p: Preset, inf: GearInfo) => {
-    const idxs = Object.keys(p.forge ?? {})
-    if (!idxs.length) return '无'
-    const pool = FORGE_GROUPS.find(g => g.id === inf.fg)?.effects ?? []
-    return idxs.map(i => {
-      const ef = pool[Number(i)]
-      if (!ef) return '—'
-      const r = parseRange(ef.text)
-      return r ? `${ef.name} ${p.forge[Number(i)]}${r.pct ? '%' : ''}` : ef.name
-    }).join(' / ')
+  const affixOf = (p: Preset, inf: GearInfo) => {
+    const idx = Object.keys(p.forge ?? {})[0]
+    if (idx === undefined) return null
+    const ef = (FORGE_GROUPS.find(g => g.id === inf.fg)?.effects ?? [])[Number(idx)]
+    return ef ? { name: ef.name, value: p.forge[Number(idx)] } : null
   }
 
   return (
     <div className="gb">
       <header className="gb-hd">
         <BackButton onClick={onClose} />
-        <span className="gb-title">宝物图鉴</span>
+        <span className="gb-title">{picking ? '选择宝物' : '宝物图鉴'}</span>
         <span className="gb-count">{view === 'book' ? `${list.length} / ${GEAR_GROUPS.length}` : lib.length}</span>
       </header>
 
-      <div className="gb-views">
+      {!picking && <div className="gb-views">
         <button className={view === 'book' ? 'on' : ''} onClick={() => { setView('book'); setQ(''); setSel(null); setReadOnly(false); setRoName('') }}>图鉴</button>
         <button className={view === 'lib' ? 'on' : ''} onClick={() => { setView('lib'); setQ(''); setSel(null); setReadOnly(false); setRoName('') }}>宝物库{libAll.length > 0 ? ` ${libAll.length}` : ''}</button>
-      </div>
+      </div>}
 
       {view === 'book' ? (
       <>
@@ -233,29 +246,45 @@ export default function GearBook({ onClose }: { onClose: () => void }) {
             )}
             {lib.map(e => {
               const color = GEAR_QUALITY_COLOR[e.tier.q] ?? '#888'
+              const aff = affixOf(e.preset, e.info)
               return (
-                <div key={e.key} className="gb-librow">
-                  <button className="gb-libopen" onClick={() => openPreset(e)}>
-                    <span className="gb-libicon" style={{ borderColor: color }}>
-                      {e.tier.ok ? <img src={`/ui/gear/${e.tier.id}.webp`} alt="" loading="lazy" /> : <i>缺图</i>}
+                <div
+                  key={e.key}
+                  className={'gb-tcard' + (picking && selectedTierId === e.tier.id ? ' on' : '')}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    if (picking) onPick?.(presetToLoadout(e.tier.id, e.preset, e.info))
+                    else openPreset(e)
+                  }}
+                  onKeyDown={ev => {
+                    if (ev.key !== 'Enter') return
+                    if (picking) onPick?.(presetToLoadout(e.tier.id, e.preset, e.info))
+                    else openPreset(e)
+                  }}
+                >
+                  <div className="gb-tart">
+                    {e.tier.ok ? <img src={`/ui/gear/${e.tier.id}.webp`} alt="" loading="lazy" /> : <i>缺图</i>}
+                    <em className="gb-tq" style={{ color, borderColor: color }}>{e.tier.q}</em>
+                    <span className="gb-tacts">
+                      <button onClick={ev => { ev.stopPropagation(); renamePreset(e) }}>改</button>
+                      <button className="danger" onClick={ev => { ev.stopPropagation(); removePreset(e) }}>删</button>
                     </span>
-                    <span className="gb-libmain">
-                      <span className="gb-libname">{e.tier.name}<em style={{ color }}>{e.tier.q}</em></span>
-                      <span className="gb-libpreset">{e.preset.name}</span>
-                    </span>
-                    <span className="gb-libsum">
-                      <span>强化 {presetLv(e.preset, e.info)}</span>
-                      <span>锻造 {presetForge(e.preset, e.info)}</span>
-                    </span>
-                  </button>
-                  <span className="gb-libacts">
-                    <button onClick={() => renamePreset(e)}>重命名</button>
-                    <button className="danger" onClick={() => removePreset(e)}>删除</button>
-                  </span>
+                    {aff && (
+                      <b
+                        className="gb-ttag"
+                        style={{ backgroundImage: `url(${AFFIX_LABEL[affixTier(aff.name, aff.value)]})` }}
+                      >{aff.name}</b>
+                    )}
+                  </div>
+                  <div className="gb-tbar"><b>{e.tier.name}</b></div>
                 </div>
               )
             })}
           </div>
+          {picking && onClear && selectedTierId !== undefined && (
+            <button className="gb-tpclear" onClick={onClear}>卸下当前宝物</button>
+          )}
         </>
       )}
 

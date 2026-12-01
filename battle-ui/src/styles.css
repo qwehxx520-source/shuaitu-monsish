@@ -445,6 +445,12 @@ body {
   display: flex; flex-direction: column;
   max-width: 440px; margin: 0 auto;
 }
+@font-face {
+  font-family: 'FZLBJW';
+  src: url('/ui/fonts/fzlbjw-v2.woff2') format('woff2');
+  font-display: swap;
+}
+
 .rp-hd {
   display: flex; align-items: center;
   padding: 6px 14px 10px; border-bottom: 1px solid rgba(27,34,45,.7);
@@ -462,7 +468,7 @@ body {
 .rp-nav-sep { width: 1px; height: 10px; background: rgba(120,140,165,.35); margin: 0 6px; flex: none; }
 .rp-nav-item button {
   border: 0; background: transparent; color: #b9c6d8;
-  font-family: 'Noto Serif SC', serif; font-size: 12px; letter-spacing: 0;
+  font-family: 'FZLBJW', serif; font-size: 12px; letter-spacing: 0;
   padding: 4px 2px; min-width: 18px; min-height: 26px; line-height: 1;
 }
 .rp-nav-item button:active { color: #f0c96a; }
@@ -477,7 +483,7 @@ body {
 .rp-back::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
 .rp-back:active { transform: scale(.94); }
 .rp-title {
-  flex: 1; text-align: center; font-family: 'Noto Serif SC', serif;
+  flex: 1; text-align: center; font-family: 'FZLBJW', serif;
   font-size: 18px; color: #f2ece0; letter-spacing: 2px;
   margin-top: -2px;
 }
@@ -753,3 +759,23 @@ button.gl-pickhero:disabled, button.sb-pick:disabled { opacity: .45; }
 
 /* 统计：宝物行 */
 .stt-type.g宝 { background: #c9a25e; }
+
+/* 小号宝物卡（武将详情 / 队伍配置） */
+.gear-mini { position: relative; display: flex; flex-direction: column; width: 64px; overflow: hidden; background: #0d131a; }
+.gear-mini img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.gear-mini-name {
+  height: 20px; display: flex; align-items: center; justify-content: center;
+  background: url('/ui/gear/namebar.png') center / 100% 100% no-repeat;
+  color: #f5e6cc; font-size: 11px; line-height: 1; letter-spacing: .5px;
+  text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; padding: 0 2px;
+}
+.gear-mini-tag {
+  position: absolute; left: 3px; bottom: 21px; width: 54px; height: 17px;
+  background: center / 100% 100% no-repeat; color: #fff; font-size: 9px; font-weight: 400;
+  display: flex; align-items: center; justify-content: center;
+  text-shadow: 0 1px 2px #000; overflow: hidden;
+}
+.gear-mini.sm { width: 46px; }
+.gear-mini.md .gear-mini-name { font-size: 10px; color: #f5e6cc; }
+.gear-mini.sm .gear-mini-name { height: 16px; font-size: 8px; color: #f5e6cc; }
+.gear-mini.sm .gear-mini-tag { left: 2px; bottom: 17px; width: 38px; height: 12px; font-size: 7px; }

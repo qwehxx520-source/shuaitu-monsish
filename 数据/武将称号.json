@@ -1,0 +1,2582 @@
+{
+ "meta": {
+  "generated": "2026-12-01",
+  "source": "https://stzb.163.com/card_list.html（武将库）加载的 hero_extra.json?gameid=g10",
+  "endpoint": "https://g0.gph.netease.com/ngsocial/community/stzb/cfg/hero_extra.json?gameid=g10",
+  "fetched": "2026-12-01",
+  "valueSource": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+  "rule": {
+   "activation": "同一部队中配置 3 名名称互不相同的武将，且这 3 人都在该组合的成员表内（按 名称+阵营 匹配）时激活；同名武将（含 SP/XP 变体）不能重复计数。",
+   "nameDistinct": true,
+   "tier": "加成数值随参与武将的稀有度变化，官网不提供数值",
+   "tiers": [
+    "3x5",
+    "2x5+1x4",
+    "1x5+2x4",
+    "3x4",
+    "..."
+   ],
+   "allFiveStar": "本仓库武将名册目前全部为五星，因此实际只用 3x5 档"
+  },
+  "notes": [
+   "官方 group 字段只写属性名，不写数值。",
+   "reference 里的数值来自 2023-11 玩家盘点，标 verified 的才经过游戏内截图核对。",
+   "官网“加成属性”与盘点数值偶尔不一致（如驰马西凉写攻心/速度，盘点写速度/防御），接入前需按游戏内逐条核对。",
+   "攻城（siege）不在战斗属性里，先只做展示，不参与伤害计算。"
+  ]
+ },
+ "statKeys": {
+  "攻击": "attack",
+  "防御": "defense",
+  "谋略": "strategy",
+  "速度": "speed",
+  "攻城": "siege"
+ },
+ "summary": {
+  "total": 42,
+  "fieldable": 26,
+  "withReference": 20,
+  "missingReference": [
+   "行刺太师",
+   "潜龙在渊",
+   "母仪天下",
+   "东吴老将",
+   "三国智将",
+   "不忘初心"
+  ]
+ },
+ "titles": [
+  {
+   "id": 1,
+   "name": "桃园结义",
+   "members": [
+    {
+     "name": "关羽",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0072"
+     ]
+    },
+    {
+     "name": "张飞",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0014"
+     ]
+    },
+    {
+     "name": "刘备",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0108"
+     ]
+    },
+    {
+     "name": "关羽",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0044"
+     ]
+    },
+    {
+     "name": "刘备",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0140"
+     ]
+    }
+   ],
+   "attrs": [
+    "防御"
+   ],
+   "stats": [
+    "defense"
+   ],
+   "specials": [],
+   "localNames": [
+    "关羽",
+    "张飞",
+    "刘备"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "defense": 40
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 2,
+   "name": "三足鼎立",
+   "members": [
+    {
+     "name": "孙权",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0054",
+      "0119"
+     ]
+    },
+    {
+     "name": "曹操",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0041"
+     ]
+    },
+    {
+     "name": "刘备",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0108"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击",
+    "防御",
+    "谋略",
+    "速度",
+    "攻城"
+   ],
+   "stats": [
+    "attack",
+    "defense",
+    "strategy",
+    "speed",
+    "siege"
+   ],
+   "specials": [],
+   "localNames": [
+    "孙权",
+    "曹操",
+    "刘备"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "attack": 25,
+     "defense": 25,
+     "strategy": 25,
+     "speed": 25,
+     "siege": 25
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 3,
+   "name": "惧内",
+   "members": [
+    {
+     "name": "孙尚香",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0134"
+     ]
+    },
+    {
+     "name": "张春华",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0139"
+     ]
+    },
+    {
+     "name": "王异",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0114"
+     ]
+    },
+    {
+     "name": "祝融夫人",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0160",
+      "0159"
+     ]
+    },
+    {
+     "name": "孙尚香",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0135"
+     ]
+    },
+    {
+     "name": "祝融夫人",
+     "faction": "蜀",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "前锋受到攻击伤害降低",
+    "前锋受到策略攻击伤害降低"
+   ],
+   "stats": [],
+   "specials": [
+    "前锋受到攻击伤害降低",
+    "前锋受到策略攻击伤害降低"
+   ],
+   "localNames": [
+    "孙尚香",
+    "张春华",
+    "王异",
+    "祝融夫人"
+   ],
+   "missingNames": [
+    "祝融夫人(蜀)"
+   ],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {},
+    "special": [
+     {
+      "kind": "damage_reduce",
+      "position": "前锋",
+      "dmgType": "physical",
+      "amount": 18,
+      "unit": "percent"
+     },
+     {
+      "kind": "damage_reduce",
+      "position": "前锋",
+      "dmgType": "strategy",
+      "amount": 18,
+      "unit": "percent"
+     }
+    ],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 4,
+   "name": "末路尽忠",
+   "members": [
+    {
+     "name": "朱儁",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0081"
+     ]
+    },
+    {
+     "name": "皇甫嵩",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0075"
+     ]
+    },
+    {
+     "name": "卢植",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0174",
+      "0173"
+     ]
+    },
+    {
+     "name": "张奂",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "防御",
+    "速度",
+    "镇静"
+   ],
+   "stats": [
+    "defense",
+    "speed"
+   ],
+   "specials": [
+    "镇静"
+   ],
+   "localNames": [
+    "朱儁",
+    "皇甫嵩",
+    "卢植"
+   ],
+   "missingNames": [
+    "张奂(汉)"
+   ],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "defense": 18,
+     "speed": 18
+    },
+    "special": [
+     {
+      "kind": "cleanse",
+      "round": 3,
+      "skillTypes": [
+       "active",
+       "pursuit"
+      ],
+      "desc": "第3回合武将行动前移除主动及追击战法负面效果"
+     }
+    ],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 5,
+   "name": "行刺太师",
+   "members": [
+    {
+     "name": "曹操",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0020"
+     ]
+    },
+    {
+     "name": "董卓",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0026"
+     ]
+    },
+    {
+     "name": "貂蝉",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0144"
+     ]
+    },
+    {
+     "name": "董卓",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0048"
+     ]
+    },
+    {
+     "name": "王允",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0162"
+     ]
+    }
+   ],
+   "attrs": [
+    "速度",
+    "【连环计】发动率提高"
+   ],
+   "stats": [
+    "speed"
+   ],
+   "specials": [
+    "【连环计】发动率提高"
+   ],
+   "localNames": [
+    "曹操",
+    "董卓",
+    "貂蝉",
+    "王允"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": null
+  },
+  {
+   "id": 6,
+   "name": "潜龙在渊",
+   "members": [
+    {
+     "name": "刘备",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0140"
+     ]
+    },
+    {
+     "name": "孙坚",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0025"
+     ]
+    },
+    {
+     "name": "曹操",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0020"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击"
+   ],
+   "stats": [
+    "attack"
+   ],
+   "specials": [],
+   "localNames": [
+    "刘备",
+    "孙坚",
+    "曹操"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": null
+  },
+  {
+   "id": 7,
+   "name": "温侯无双",
+   "members": [
+    {
+     "name": "张辽",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "貂蝉",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0144"
+     ]
+    },
+    {
+     "name": "吕布",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0104"
+     ]
+    },
+    {
+     "name": "吕姬",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0118"
+     ]
+    },
+    {
+     "name": "高顺",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0091"
+     ]
+    },
+    {
+     "name": "貂蝉",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0137"
+     ]
+    },
+    {
+     "name": "陈宫",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0030"
+     ]
+    },
+    {
+     "name": "吕布",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0012"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击"
+   ],
+   "stats": [
+    "attack"
+   ],
+   "specials": [],
+   "localNames": [
+    "貂蝉",
+    "吕布",
+    "吕姬",
+    "高顺",
+    "陈宫"
+   ],
+   "missingNames": [
+    "张辽(群)"
+   ],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "attack": 32
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 8,
+   "name": "驰马西凉",
+   "members": [
+    {
+     "name": "马腾",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0138"
+     ]
+    },
+    {
+     "name": "马云禄",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0152"
+     ]
+    },
+    {
+     "name": "马超",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0027"
+     ]
+    },
+    {
+     "name": "马岱",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0065"
+     ]
+    },
+    {
+     "name": "马超",
+     "faction": "蜀",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "速度",
+    "攻心"
+   ],
+   "stats": [
+    "speed"
+   ],
+   "specials": [
+    "攻心"
+   ],
+   "localNames": [
+    "马腾",
+    "马云禄",
+    "马超",
+    "马岱"
+   ],
+   "missingNames": [
+    "马超(蜀)"
+   ],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "speed": 22,
+     "defense": 18
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": "官网“加成属性”写速度、攻心；盘点写速度、防御，需游戏内核对"
+   }
+  },
+  {
+   "id": 9,
+   "name": "五虎上将",
+   "members": [
+    {
+     "name": "关羽",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0044"
+     ]
+    },
+    {
+     "name": "张飞",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0014"
+     ]
+    },
+    {
+     "name": "赵云",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0024",
+      "0023"
+     ]
+    },
+    {
+     "name": "马超",
+     "faction": "蜀",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "黄忠",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0008",
+      "0077"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击"
+   ],
+   "stats": [
+    "attack"
+   ],
+   "specials": [],
+   "localNames": [
+    "关羽",
+    "张飞",
+    "赵云",
+    "黄忠"
+   ],
+   "missingNames": [
+    "马超(蜀)"
+   ],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "attack": 35
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 10,
+   "name": "蜀之智",
+   "members": [
+    {
+     "name": "庞统",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0005"
+     ]
+    },
+    {
+     "name": "徐庶",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0047"
+     ]
+    },
+    {
+     "name": "诸葛亮",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0016",
+      "0022"
+     ]
+    },
+    {
+     "name": "法正",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0112"
+     ]
+    }
+   ],
+   "attrs": [
+    "谋略"
+   ],
+   "stats": [
+    "strategy"
+   ],
+   "specials": [],
+   "localNames": [
+    "庞统",
+    "徐庶",
+    "诸葛亮",
+    "法正"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "strategy": 35
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": "2023-12 官网平衡性调整提过该组合谋略，数值可能已变"
+   }
+  },
+  {
+   "id": 11,
+   "name": "母仪天下",
+   "members": [
+    {
+     "name": "丁夫人",
+     "faction": "魏",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "甘皇后",
+     "faction": "蜀",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "何太后",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0111"
+     ]
+    },
+    {
+     "name": "吴夫人",
+     "faction": "吴",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "郭皇后",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0133"
+     ]
+    },
+    {
+     "name": "阴丽华",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0126"
+     ]
+    },
+    {
+     "name": "卫子夫",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0101"
+     ]
+    }
+   ],
+   "attrs": [
+    "谋略",
+    "速度"
+   ],
+   "stats": [
+    "strategy",
+    "speed"
+   ],
+   "specials": [],
+   "localNames": [
+    "何太后",
+    "郭皇后",
+    "阴丽华",
+    "卫子夫"
+   ],
+   "missingNames": [
+    "丁夫人(魏)",
+    "甘皇后(蜀)",
+    "吴夫人(吴)"
+   ],
+   "fieldable": true,
+   "reference": null
+  },
+  {
+   "id": 12,
+   "name": "纵横江海",
+   "members": [
+    {
+     "name": "徐盛",
+     "faction": "吴",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "周泰",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0100"
+     ]
+    },
+    {
+     "name": "甘宁",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0055"
+     ]
+    }
+   ],
+   "attrs": [
+    "防御",
+    "速度"
+   ],
+   "stats": [
+    "defense",
+    "speed"
+   ],
+   "specials": [],
+   "localNames": [
+    "周泰",
+    "甘宁"
+   ],
+   "missingNames": [
+    "徐盛(吴)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 13,
+   "name": "枭雄父子",
+   "members": [
+    {
+     "name": "孙策",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0049"
+     ]
+    },
+    {
+     "name": "孙坚",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0107"
+     ]
+    },
+    {
+     "name": "孙权",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0054",
+      "0119"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击"
+   ],
+   "stats": [
+    "attack"
+   ],
+   "specials": [],
+   "localNames": [
+    "孙策",
+    "孙坚",
+    "孙权"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "attack": 39
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 14,
+   "name": "东吴大都督",
+   "members": [
+    {
+     "name": "陆逊",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0002",
+      "0015"
+     ]
+    },
+    {
+     "name": "吕蒙",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0037"
+     ]
+    },
+    {
+     "name": "周瑜",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0093",
+      "0053"
+     ]
+    },
+    {
+     "name": "鲁肃",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0057"
+     ]
+    }
+   ],
+   "attrs": [
+    "谋略",
+    "速度"
+   ],
+   "stats": [
+    "strategy",
+    "speed"
+   ],
+   "specials": [],
+   "localNames": [
+    "陆逊",
+    "吕蒙",
+    "周瑜",
+    "鲁肃"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "strategy": 20,
+     "speed": 19
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 15,
+   "name": "二乔",
+   "members": [
+    {
+     "name": "小乔",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0148"
+     ]
+    },
+    {
+     "name": "孙策",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0049"
+     ]
+    },
+    {
+     "name": "周瑜",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0093",
+      "0053"
+     ]
+    },
+    {
+     "name": "大乔",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0157"
+     ]
+    },
+    {
+     "name": "小乔＆大乔",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0150"
+     ]
+    }
+   ],
+   "attrs": [
+    "谋略"
+   ],
+   "stats": [
+    "strategy"
+   ],
+   "specials": [],
+   "localNames": [
+    "小乔",
+    "孙策",
+    "周瑜",
+    "大乔",
+    "小乔＆大乔"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "strategy": 33
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 16,
+   "name": "献帝父子",
+   "members": [
+    {
+     "name": "灵帝",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0103"
+     ]
+    },
+    {
+     "name": "王美人",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "献帝",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0147"
+     ]
+    }
+   ],
+   "attrs": [
+    "防御"
+   ],
+   "stats": [
+    "defense"
+   ],
+   "specials": [],
+   "localNames": [
+    "灵帝",
+    "献帝"
+   ],
+   "missingNames": [
+    "王美人(汉)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 17,
+   "name": "黄巾强将",
+   "members": [
+    {
+     "name": "周仓",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "张曼成",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "管亥",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "攻城",
+    "攻击距离提高"
+   ],
+   "stats": [
+    "siege"
+   ],
+   "specials": [
+    "攻击距离提高"
+   ],
+   "localNames": [],
+   "missingNames": [
+    "周仓(群)",
+    "张曼成(群)",
+    "管亥(群)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 18,
+   "name": "河北四庭柱",
+   "members": [
+    {
+     "name": "高览",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "文丑",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "颜良",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "张郃",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0082"
+     ]
+    },
+    {
+     "name": "颜良＆文丑",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0006"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击",
+    "防御"
+   ],
+   "stats": [
+    "attack",
+    "defense"
+   ],
+   "specials": [],
+   "localNames": [
+    "张郃",
+    "颜良＆文丑"
+   ],
+   "missingNames": [
+    "高览(群)",
+    "文丑(群)",
+    "颜良(群)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 19,
+   "name": "魏武强将",
+   "members": [
+    {
+     "name": "夏侯渊",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0079",
+      "0078"
+     ]
+    },
+    {
+     "name": "曹仁",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0063"
+     ]
+    },
+    {
+     "name": "夏侯惇",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0036"
+     ]
+    },
+    {
+     "name": "曹洪",
+     "faction": "魏",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "攻击",
+    "速度"
+   ],
+   "stats": [
+    "attack",
+    "speed"
+   ],
+   "specials": [],
+   "localNames": [
+    "夏侯渊",
+    "曹仁",
+    "夏侯惇"
+   ],
+   "missingNames": [
+    "曹洪(魏)"
+   ],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "attack": 22,
+     "speed": 23
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 20,
+   "name": "魏之智",
+   "members": [
+    {
+     "name": "程昱",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0004"
+     ]
+    },
+    {
+     "name": "郭嘉",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0034"
+     ]
+    },
+    {
+     "name": "荀彧",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0110"
+     ]
+    },
+    {
+     "name": "荀攸",
+     "faction": "魏",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "贾诩",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0038"
+     ]
+    }
+   ],
+   "attrs": [
+    "谋略"
+   ],
+   "stats": [
+    "strategy"
+   ],
+   "specials": [],
+   "localNames": [
+    "程昱",
+    "郭嘉",
+    "荀彧",
+    "贾诩"
+   ],
+   "missingNames": [
+    "荀攸(魏)"
+   ],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "strategy": 32
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": "2026-11-30 游戏内截图核对",
+    "note": null
+   }
+  },
+  {
+   "id": 21,
+   "name": "苦肉计",
+   "members": [
+    {
+     "name": "黄盖",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0009"
+     ]
+    },
+    {
+     "name": "甘宁",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0055"
+     ]
+    },
+    {
+     "name": "周瑜",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0093",
+      "0053"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击",
+    "防御"
+   ],
+   "stats": [
+    "attack",
+    "defense"
+   ],
+   "specials": [],
+   "localNames": [
+    "黄盖",
+    "甘宁",
+    "周瑜"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "attack": 20,
+     "defense": 20
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 22,
+   "name": "东吴老将",
+   "members": [
+    {
+     "name": "蒋钦",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0080"
+     ]
+    },
+    {
+     "name": "黄盖",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0009"
+     ]
+    },
+    {
+     "name": "韩当",
+     "faction": "吴",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "程普",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0094"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击",
+    "防御"
+   ],
+   "stats": [
+    "attack",
+    "defense"
+   ],
+   "specials": [],
+   "localNames": [
+    "蒋钦",
+    "黄盖",
+    "程普"
+   ],
+   "missingNames": [
+    "韩当(吴)"
+   ],
+   "fieldable": true,
+   "reference": null
+  },
+  {
+   "id": 23,
+   "name": "旗本八骑",
+   "members": [
+    {
+     "name": "马玩",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "李堪",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "张横",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "杨秋",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "侯选",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "程银",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "成宜",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "梁兴",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "速度",
+    "攻击距离提高"
+   ],
+   "stats": [
+    "speed"
+   ],
+   "specials": [
+    "攻击距离提高"
+   ],
+   "localNames": [],
+   "missingNames": [
+    "马玩(群)",
+    "李堪(群)",
+    "张横(群)",
+    "杨秋(群)",
+    "侯选(群)",
+    "程银(群)",
+    "成宜(群)",
+    "梁兴(群)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 24,
+   "name": "汉朝皇族",
+   "members": [
+    {
+     "name": "少帝",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "灵帝",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0103"
+     ]
+    },
+    {
+     "name": "献帝",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0147"
+     ]
+    }
+   ],
+   "attrs": [
+    "防御"
+   ],
+   "stats": [
+    "defense"
+   ],
+   "specials": [],
+   "localNames": [
+    "灵帝",
+    "献帝"
+   ],
+   "missingNames": [
+    "少帝(汉)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 25,
+   "name": "少帝父子",
+   "members": [
+    {
+     "name": "少帝",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "灵帝",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0103"
+     ]
+    },
+    {
+     "name": "何太后",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0111"
+     ]
+    }
+   ],
+   "attrs": [
+    "防御"
+   ],
+   "stats": [
+    "defense"
+   ],
+   "specials": [],
+   "localNames": [
+    "灵帝",
+    "何太后"
+   ],
+   "missingNames": [
+    "少帝(汉)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 26,
+   "name": "苍天已死",
+   "members": [
+    {
+     "name": "张宝",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0170"
+     ]
+    },
+    {
+     "name": "张梁",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0076"
+     ]
+    },
+    {
+     "name": "张角",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0122",
+      "0121"
+     ]
+    }
+   ],
+   "attrs": [
+    "谋略",
+    "【黄天当立】发动率提高"
+   ],
+   "stats": [
+    "strategy"
+   ],
+   "specials": [
+    "【黄天当立】发动率提高"
+   ],
+   "localNames": [
+    "张宝",
+    "张梁",
+    "张角"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "strategy": 24
+    },
+    "special": [
+     {
+      "kind": "trigger_boost",
+      "skill": "黄天当立",
+      "amount": 10,
+      "unit": "percent"
+     }
+    ],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 27,
+   "name": "老当益壮",
+   "members": [
+    {
+     "name": "黄忠",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0008",
+      "0077"
+     ]
+    },
+    {
+     "name": "黄盖",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0009"
+     ]
+    },
+    {
+     "name": "严颜",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0073"
+     ]
+    }
+   ],
+   "attrs": [
+    "防御",
+    "攻城"
+   ],
+   "stats": [
+    "defense",
+    "siege"
+   ],
+   "specials": [],
+   "localNames": [
+    "黄忠",
+    "黄盖",
+    "严颜"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "siege": 43,
+     "defense": 29
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 28,
+   "name": "孟德之子",
+   "members": [
+    {
+     "name": "曹植",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0123"
+     ]
+    },
+    {
+     "name": "曹彰",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0086"
+     ]
+    },
+    {
+     "name": "曹丕",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0085"
+     ]
+    },
+    {
+     "name": "曹昂",
+     "faction": "魏",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "攻击",
+    "谋略"
+   ],
+   "stats": [
+    "attack",
+    "strategy"
+   ],
+   "specials": [],
+   "localNames": [
+    "曹植",
+    "曹彰",
+    "曹丕"
+   ],
+   "missingNames": [
+    "曹昂(魏)"
+   ],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "attack": 23,
+     "strategy": 23
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 29,
+   "name": "吴之智",
+   "members": [
+    {
+     "name": "张昭",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0092"
+     ]
+    },
+    {
+     "name": "鲁肃",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0057"
+     ]
+    },
+    {
+     "name": "陆逊",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0002",
+      "0015"
+     ]
+    }
+   ],
+   "attrs": [
+    "谋略"
+   ],
+   "stats": [
+    "strategy"
+   ],
+   "specials": [],
+   "localNames": [
+    "张昭",
+    "鲁肃",
+    "陆逊"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "strategy": 33
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 30,
+   "name": "南蛮王者",
+   "members": [
+    {
+     "name": "花鬘",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "祝融夫人",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0160",
+      "0159"
+     ]
+    },
+    {
+     "name": "孟优",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "孟获",
+     "faction": "群",
+     "local": true,
+     "heroIds": [
+      "0021"
+     ]
+    },
+    {
+     "name": "祝融夫人",
+     "faction": "蜀",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "攻击",
+    "防御"
+   ],
+   "stats": [
+    "attack",
+    "defense"
+   ],
+   "specials": [],
+   "localNames": [
+    "祝融夫人",
+    "孟获"
+   ],
+   "missingNames": [
+    "花鬘(群)",
+    "孟优(群)",
+    "祝融夫人(蜀)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 31,
+   "name": "偏安一隅",
+   "members": [
+    {
+     "name": "刘表",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0096"
+     ]
+    },
+    {
+     "name": "刘焉",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "刘虞",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "防御"
+   ],
+   "stats": [
+    "defense"
+   ],
+   "specials": [],
+   "localNames": [
+    "刘表"
+   ],
+   "missingNames": [
+    "刘焉(汉)",
+    "刘虞(汉)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 32,
+   "name": "五子良将",
+   "members": [
+    {
+     "name": "于禁",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0028"
+     ]
+    },
+    {
+     "name": "徐晃",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0066"
+     ]
+    },
+    {
+     "name": "张辽",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0033"
+     ]
+    },
+    {
+     "name": "乐进",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0052"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击"
+   ],
+   "stats": [
+    "attack"
+   ],
+   "specials": [],
+   "localNames": [
+    "于禁",
+    "徐晃",
+    "张辽",
+    "乐进"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "attack": 29
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": "2022 年资料为 25，需核对现版本"
+   }
+  },
+  {
+   "id": 33,
+   "name": "汉朝官军",
+   "members": [
+    {
+     "name": "何进",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "朱儁",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0081"
+     ]
+    },
+    {
+     "name": "皇甫嵩",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0075"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击"
+   ],
+   "stats": [
+    "attack"
+   ],
+   "specials": [],
+   "localNames": [
+    "朱儁",
+    "皇甫嵩"
+   ],
+   "missingNames": [
+    "何进(汉)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 34,
+   "name": "宦官斗外戚",
+   "members": [
+    {
+     "name": "何进",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "何太后",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0111"
+     ]
+    },
+    {
+     "name": "十常侍",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0010"
+     ]
+    }
+   ],
+   "attrs": [
+    "攻击距离提高"
+   ],
+   "stats": [],
+   "specials": [
+    "攻击距离提高"
+   ],
+   "localNames": [
+    "何太后",
+    "十常侍"
+   ],
+   "missingNames": [
+    "何进(汉)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 35,
+   "name": "三国智将",
+   "members": [
+    {
+     "name": "法正",
+     "faction": "蜀",
+     "local": true,
+     "heroIds": [
+      "0112"
+     ]
+    },
+    {
+     "name": "鲁肃",
+     "faction": "吴",
+     "local": true,
+     "heroIds": [
+      "0057"
+     ]
+    },
+    {
+     "name": "程昱",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0004"
+     ]
+    }
+   ],
+   "attrs": [
+    "谋略"
+   ],
+   "stats": [
+    "strategy"
+   ],
+   "specials": [],
+   "localNames": [
+    "法正",
+    "鲁肃",
+    "程昱"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": null
+  },
+  {
+   "id": 36,
+   "name": "汉朝仕官",
+   "members": [
+    {
+     "name": "王允",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0162"
+     ]
+    },
+    {
+     "name": "刘虞",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "王烈",
+     "faction": "汉",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "防御",
+    "速度"
+   ],
+   "stats": [
+    "defense",
+    "speed"
+   ],
+   "specials": [],
+   "localNames": [
+    "王允"
+   ],
+   "missingNames": [
+    "刘虞(汉)",
+    "王烈(汉)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 37,
+   "name": "司马氏霸府",
+   "members": [
+    {
+     "name": "司马昭",
+     "faction": "晋",
+     "local": true,
+     "heroIds": [
+      "0069"
+     ]
+    },
+    {
+     "name": "司马师",
+     "faction": "晋",
+     "local": true,
+     "heroIds": [
+      "0042"
+     ]
+    },
+    {
+     "name": "司马懿",
+     "faction": "魏",
+     "local": true,
+     "heroIds": [
+      "0045"
+     ]
+    },
+    {
+     "name": "司马炎",
+     "faction": "晋",
+     "local": true,
+     "heroIds": [
+      "0059"
+     ]
+    },
+    {
+     "name": "司马攸",
+     "faction": "晋",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "司马懿",
+     "faction": "晋",
+     "local": true,
+     "heroIds": [
+      "0083"
+     ]
+    }
+   ],
+   "attrs": [
+    "防御",
+    "谋略"
+   ],
+   "stats": [
+    "defense",
+    "strategy"
+   ],
+   "specials": [],
+   "localNames": [
+    "司马昭",
+    "司马师",
+    "司马懿",
+    "司马炎"
+   ],
+   "missingNames": [
+    "司马攸(晋)"
+   ],
+   "fieldable": true,
+   "reference": {
+    "tier": "3x5",
+    "stats": {
+     "defense": 17,
+     "strategy": 19
+    },
+    "special": [],
+    "source": "https://ds.163.com/article/656922077a8f06000103bafc/（大神 @军师团漫步《一文盘点率土所有武将称号组合及推荐队伍》2023-11-27）",
+    "verified": null,
+    "note": null
+   }
+  },
+  {
+   "id": 38,
+   "name": "竹林七贤",
+   "members": [
+    {
+     "name": "阮籍",
+     "faction": "魏",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "刘伶",
+     "faction": "晋",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "嵇康",
+     "faction": "魏",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "山涛",
+     "faction": "晋",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "向秀",
+     "faction": "晋",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "阮咸",
+     "faction": "晋",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "王戎",
+     "faction": "晋",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "谋略",
+    "规避"
+   ],
+   "stats": [
+    "strategy"
+   ],
+   "specials": [
+    "规避"
+   ],
+   "localNames": [],
+   "missingNames": [
+    "阮籍(魏)",
+    "刘伶(晋)",
+    "嵇康(魏)",
+    "山涛(晋)",
+    "向秀(晋)",
+    "阮咸(晋)",
+    "王戎(晋)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 39,
+   "name": "一门虎将",
+   "members": [
+    {
+     "name": "文虎",
+     "faction": "晋",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "文鸯",
+     "faction": "晋",
+     "local": true,
+     "heroIds": [
+      "0043"
+     ]
+    },
+    {
+     "name": "文钦",
+     "faction": "魏",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "攻击"
+   ],
+   "stats": [
+    "attack"
+   ],
+   "specials": [],
+   "localNames": [
+    "文鸯"
+   ],
+   "missingNames": [
+    "文虎(晋)",
+    "文钦(魏)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 40,
+   "name": "黄巾游勇",
+   "members": [
+    {
+     "name": "马元义",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "裴元绍",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "程远志",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "邓茂",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "攻击",
+    "防御",
+    "速度",
+    "攻城"
+   ],
+   "stats": [
+    "attack",
+    "defense",
+    "speed",
+    "siege"
+   ],
+   "specials": [],
+   "localNames": [],
+   "missingNames": [
+    "马元义(群)",
+    "裴元绍(群)",
+    "程远志(群)",
+    "邓茂(群)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 41,
+   "name": "勾心斗角",
+   "members": [
+    {
+     "name": "郭图",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "许攸",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    },
+    {
+     "name": "审配",
+     "faction": "群",
+     "local": false,
+     "heroIds": []
+    }
+   ],
+   "attrs": [
+    "谋略",
+    "攻击距离提高"
+   ],
+   "stats": [
+    "strategy"
+   ],
+   "specials": [
+    "攻击距离提高"
+   ],
+   "localNames": [],
+   "missingNames": [
+    "郭图(群)",
+    "许攸(群)",
+    "审配(群)"
+   ],
+   "fieldable": false,
+   "reference": null
+  },
+  {
+   "id": 42,
+   "name": "不忘初心",
+   "members": [
+    {
+     "name": "孙坚",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0025"
+     ]
+    },
+    {
+     "name": "曹操",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0020"
+     ]
+    },
+    {
+     "name": "刘备",
+     "faction": "汉",
+     "local": true,
+     "heroIds": [
+      "0140"
+     ]
+    }
+   ],
+   "attrs": [
+    "防御",
+    "【举义诛暴】发动率提高"
+   ],
+   "stats": [
+    "defense"
+   ],
+   "specials": [
+    "【举义诛暴】发动率提高"
+   ],
+   "localNames": [
+    "孙坚",
+    "曹操",
+    "刘备"
+   ],
+   "missingNames": [],
+   "fieldable": true,
+   "reference": null
+  }
+ ]
+}

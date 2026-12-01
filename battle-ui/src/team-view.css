@@ -8,7 +8,7 @@
   padding: 12px 14px; border-bottom: 1px solid rgba(26,35,46,.55);
 }
 .tv-title {
-  flex: 1; text-align: center; font-family: 'Noto Serif SC', serif;
+  flex: 1; text-align: center; font-family: 'FZLBJW', serif;
   font-size: 17px; color: #e2e9f2; letter-spacing: 2px;
 }
 .tv-config {
@@ -128,7 +128,7 @@
 .tv-cfgpanel { padding: 16px 14px 40px; }
 .tv-cfghd { display: flex; align-items: center; margin-bottom: 14px; }
 .tv-cfghd span {
-  flex: 1; text-align: center; font-family: 'Noto Serif SC', serif;
+  flex: 1; text-align: center; font-family: 'FZLBJW', serif;
   font-size: 18px; color: #e2e9f2; letter-spacing: 3px;
 }
 .tv-cfghd button { background: none; border: 0; color: #c1504a; font-size: 24px; line-height: 1; }
@@ -408,3 +408,6 @@
 }
 .iter-vp:active { cursor: grabbing; }
 .iter-canvas { transform-origin: 0 0; will-change: transform; }
+
+/* 队伍配置：宝物小卡 */
+.tv-tslot { flex: 0 0 46px; padding: 0; border: 0; background: none; }
