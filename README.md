@@ -23,4 +23,4 @@
 
 ## 下载
 
-安装包见 [Releases](https://github.com/qwehxx520-source/shuaitu-sim/releases)。
+安装包见 [Releases](https://github.com/qwehxx520-source/shuaitu-monsish/releases)。
